@@ -681,7 +681,7 @@ def test_demo_is_reproducible_and_does_not_claim_slack_delivery():
         encoding="utf-8"
     )
 
-    assert "https://ns7jp.github.io/demo.html" in guide
+    assert "https://ns7jp.github.io/learning-notes/demo.html" in guide
     assert "実操作の連続録画は未公開" in guide
     assert "実操作の連続録画ではありません" in guide
     assert "Slack実配信ではありません" in guide
