@@ -14,8 +14,8 @@ Ubuntu / Docker Compose 上で監視対象アプリと Prometheus / Grafana / Lo
 | --- | --- |
 | **できること（手元の VM で本人が操作、AI の手順案内あり）** | ① Ubuntu の初期構築（固定 IP・SSH 鍵認証・UFW・時刻同期）と設定ミスからの復旧　② Prometheus / Grafana / Alertmanager での監視と、停止 → 通知 → 復旧の一巡　③ Docker Compose 上のアプリ・Nginx の停止と復旧、「どこまで正常か」の切り分け |
 | **Windows Server でやったこと（同上）** | AD の構築（必須 31 項目 PASS）・2 台目の DC と複製・System State 復元、WSUS の構築と過剰承認の原因調査 |
-| **まだできていないこと** | AI を使わない独力での再現、WSUS の通し再試験（現在 `FAIL`）、AD 復元の修正手順（`-authsysvol`）の再試験、24 時間稼働、外部環境（VPS / AWS）・HTTPS・Slack 等の実通知 |
-| **次にやること** | ① AD を AI なしで作り直す（[記録用紙](docs/evidence/2026-12-06-independent-rerun-ad-rebuild.md)）　② その AD で WSUS 通し再試験と AD 復元の再試験　③ VPS で 1 日だけ動かして削除する（[最小コース](docs/real-environment-validation-plan.md#最小コースvps-で-1-日だけ動かして削除する)） |
+| **まだできていないこと** | AI を使わない独力での再現、本人が書いたコード、ユーザー・cron・ディスク等の日常業務とネットワーク切り分けの本人実習、WSUS の通し再試験（現在 `FAIL`）、AD 復元の修正手順（`-authsysvol`）の再試験、24 時間稼働、外部環境（VPS / AWS）・HTTPS・Slack 等の実通知 |
+| **次にやること** | ① AD を AI なしで作り直す（[記録用紙](docs/evidence/2026-12-06-independent-rerun-ad-rebuild.md)）　② その AD で WSUS 通し再試験と AD 復元の再試験　③ VPS で 1 日だけ動かして削除する（[最小コース](docs/real-environment-validation-plan.md#最小コースvps-で-1-日だけ動かして削除する)）　④ Linux の日常業務・ネットワークの切り分け・自作スクリプトの[実習 3 本](docs/next-practice/README.md) |
 | **面接で話せること** | [想定問答と資格計画](docs/interview-qa.md)（本人の回答が記録にあるものは原文で引用） |
 
 ## 構成と稼働画面
