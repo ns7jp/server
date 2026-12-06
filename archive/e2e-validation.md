@@ -88,7 +88,7 @@ bash scripts/e2e/run-full-stack.sh \
 - `IT-12` はrunnerと別Docker namespaceを使ったVM内/境界検証です。実際の管理端末、
   組織DNS、security groupを含む検証は
   [network実機検証手順](build-package/09-network-validation-procedure.md)で別途採録します。
-- [公開中の証跡リプレイ](https://ns7jp.github.io/demo.html)は保存済みscreen shot/logの再構成です。
+- [公開中の証跡リプレイ](https://ns7jp.github.io/learning-notes/demo.html)は保存済みscreen shot/logの再構成です。
   実操作の連続録画とは区別し、後者は実際に収録・公開するまで「未公開」です。
 
 ## backup / restore の安全策

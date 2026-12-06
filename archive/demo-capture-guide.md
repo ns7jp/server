@@ -3,7 +3,7 @@
 採用担当者が短時間で「設計書だけでなく実際に動かした」と判断できるよう、
 `構築証跡 → 稼働確認 → 通知経路 → 障害注入 → 自動復旧` を一つのデモにします。
 
-> **公開デモ:** [2分15秒の保存済み実測証跡リプレイ](https://ns7jp.github.io/demo.html)を
+> **公開デモ:** [2分15秒の保存済み実測証跡リプレイ](https://ns7jp.github.io/learning-notes/demo.html)を
 > 公開しています。これは2026-08-18/19のscreen shotとD-1 logを時系列に再構成した映像で、
 > 実操作の連続録画ではありません。実操作の連続録画は未公開です。成功したGitHub Actions
 > artifactの`demo.cast`は、workflow内で実行したterminal sessionとして別に扱います。
