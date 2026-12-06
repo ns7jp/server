@@ -10,8 +10,8 @@
 | 優先度 | 対象 | 使う文書・下書き | 完了条件（クローズ基準） | 現在 |
 | --- | --- | --- | --- | --- |
 | 1（最優先） | AI 不使用の独力再現（Ubuntu 初期構築＋SSH 復旧） | [独力再現の手引き](independent-rerun-guide.md) / [実施用下書き](evidence/2026-10-25-independent-rerun-ubuntu-initial-build.md) | 手順書・`man`・公式資料のみで新規 VM の初期構築と `sshd -t` 復旧を完走し、詰まった箇所と解決過程を本人の言葉で記録して台帳へ登録 | NOT RUN |
-| 2（次点） | 修正後手順の実機再試験クローズ（AD 復元 or WSUS の 1 件） | [AD 構築手順書 14 節](build-package-ad/05-build-procedure.md) / [WSUS 構築手順書](build-package-wsus/05-build-procedure.md) | 既存の未検証・`FAIL` 項目のうち 1 件を実機 VM で再試験し、新日付の証跡（実出力・判定・画面）を残して [失敗から学んだ代表事例](lessons-learned.md) を更新 | NOT RUN |
-| 3（任意・クラウド志望向け） | 外部環境（VPS / AWS）1 回通し配備 → 削除 | [AWS 設計](aws-architecture.md) / [コスト計画](cost-report.md) | 予算上限と停止条件を決めたうえで 1 台配備し、ファイアウォール・HTTPS・外部通知（Slack 等）を実測後、`destroy` と実費確定まで記録 | NOT RUN |
+| 2（次点） | 修正後手順の実機再試験クローズ（AD 復元 or WSUS の 1 件） | [AD 作り直しの記録用紙](evidence/2026-12-06-independent-rerun-ad-rebuild.md) / [AD 構築手順書 14 節](build-package-ad/05-build-procedure.md) / [WSUS 単一 DC 手順](build-package-wsus/single-dc-lab-procedure.md) | 既存の未検証・`FAIL` 項目のうち 1 件を実機 VM で再試験し、新日付の証跡（実出力・判定・画面）を残して [失敗から学んだ代表事例](lessons-learned.md) を更新 | NOT RUN |
+| 3（任意・クラウド志望向け） | 外部環境（VPS / AWS）1 回通し配備 → 削除 | [最小コース](#最小コースvps-で-1-日だけ動かして削除する) / [AWS 設計](aws-architecture.md) / [コスト計画](cost-report.md) | 予算上限と停止条件を決めたうえで 1 台配備し、ファイアウォール・HTTPS・外部通知（Slack 等）を実測後、`destroy` と実費確定まで記録 | NOT RUN |
 
 ## まず一つの構成で確認する
 
@@ -43,6 +43,25 @@ AI が独立5サービスでこの一巡を実施した結果と再実行用の�
 
 原画像・生ログはリポジトリ未収録です。これらは別環境の部分結果であり、既存 VM の利用再開、
 独力再現、下表の全体構成の合格を示すものではありません。Phase 表の判定は変更しません。
+
+## 最小コース：VPS で 1 日だけ動かして削除する
+
+上の優先度 3 を、いちばん小さく閉じるためのコースです。Ansible の全体適用や 72 時間試験は含めません。
+**状態: NOT RUN。** 業者・プラン・予算は本人が決め、決まるまで始めません。
+
+| 段階 | やること | 証跡に残すもの | 現在 |
+| --- | --- | --- | --- |
+| 0. 決める | 業者とプラン（Ubuntu 24.04、メモリ 2 GB 程度）、費用の上限、削除する日時を先に書く | 決めた内容と書いた時刻 | NOT RUN |
+| 1. 作る | 鍵認証だけで SSH 接続、パスワード認証と root ログインを無効化、UFW は SSH を自分の接続元だけ許可 | `sshd -t` の終了コード、`ufw status verbose` | NOT RUN |
+| 2. 動かす | `git clone` → 対象 commit を記録 → `docker compose up -d`。各ポートは既定の `127.0.0.1` のまま、確認は SSH トンネル越しに行う | `docker compose ps`、`curl` の HTTP コード | NOT RUN |
+| 3. 外から確かめる | 自宅の PC から公開ポートを確かめ、SSH 以外が開いていないことを見る | 外からの確認結果（IP は伏せる） | NOT RUN |
+| 4. 通知 | Slack の Incoming Webhook を Git の外に置き、`compose.slack.yaml.example` で app を止めて FIRING、戻して RESOLVED を受信する | Slack の受信画面（受信時刻つき） | NOT RUN |
+| 5. 1 日置く | `sudo ./scripts/ops/acceptance-check.sh --mode soak --hours 24 --project-dir "$PWD"` を `tmux` の中で完走させる（既定の配置先は `/opt/server-monitor`） | soak の結果ファイル | NOT RUN |
+| 6. 消す | VPS を削除し、請求画面で実費を確かめる | 削除の画面、実費 | NOT RUN |
+
+HTTPS は、独自ドメインを持っている場合だけ追加します（Let's Encrypt の証明書を取り、外部からの HTTPS と HTTP→HTTPS の転送を確かめる）。
+ドメインがない場合は「HTTPS は対象外」と書き、上の 0〜6 だけで完了とします。
+各段階の記録は [採録チェックリスト](evidence/templates/raw-capture-checklist.md) に沿って残します。
 
 ## Definition of Done
 

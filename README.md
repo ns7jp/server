@@ -8,6 +8,16 @@
 **Linux サーバーの構築・運用監視・障害対応を目指し、「構築 → 動作確認 → 異常検知 → 切り分け → 復旧」を一通り手を動かして学ぶ個人インフララボです。**
 Ubuntu / Docker Compose 上で監視対象アプリと Prometheus / Grafana / Loki / Alertmanager を動かし、並行して Windows Server（Active Directory / WSUS）の構築・運用も学習しています。
 
+## 1 画面で読む：できること・まだできないこと・次にやること
+
+| | 内容 |
+| --- | --- |
+| **できること（手元の VM で本人が操作、AI の手順案内あり）** | ① Ubuntu の初期構築（固定 IP・SSH 鍵認証・UFW・時刻同期）と設定ミスからの復旧　② Prometheus / Grafana / Alertmanager での監視と、停止 → 通知 → 復旧の一巡　③ Docker Compose 上のアプリ・Nginx の停止と復旧、「どこまで正常か」の切り分け |
+| **Windows Server でやったこと（同上）** | AD の構築（必須 31 項目 PASS）・2 台目の DC と複製・System State 復元、WSUS の構築と過剰承認の原因調査 |
+| **まだできていないこと** | AI を使わない独力での再現、WSUS の通し再試験（現在 `FAIL`）、AD 復元の修正手順（`-authsysvol`）の再試験、24 時間稼働、外部環境（VPS / AWS）・HTTPS・Slack 等の実通知 |
+| **次にやること** | ① AD を AI なしで作り直す（[記録用紙](docs/evidence/2026-12-06-independent-rerun-ad-rebuild.md)）　② その AD で WSUS 通し再試験と AD 復元の再試験　③ VPS で 1 日だけ動かして削除する（[最小コース](docs/real-environment-validation-plan.md#最小コースvps-で-1-日だけ動かして削除する)） |
+| **面接で話せること** | [想定問答と資格計画](docs/interview-qa.md)（本人の回答が記録にあるものは原文で引用） |
+
 ## 構成と稼働画面
 
 ```mermaid
@@ -34,7 +44,7 @@ Linux 上のサービスを Docker Compose で起動する構成です。ログ�
 
 ## 採用ご担当者向け：手元の VM で確認した代表 3 事例
 
-以下の 3 本は、本人が手元の Hyper-V VM を操作し、操作時の原画像（SHA-256 付き）を残している代表記録です（AI の利用範囲や未確認事項は下部の[検証範囲・AI 利用・今後の課題](#ai-の利用について)にまとめています）。
+以下の 3 本は、本人が手元の Hyper-V VM を操作し、操作時の原画像（SHA-256 付き）を残している代表記録です。AI の利用範囲は下部の[検証範囲・AI 利用](#ai-の利用について)にまとめています。
 
 ### 1. Linux 初期構築と SSH 設定不備からの復旧（Ubuntu）
 
@@ -83,16 +93,13 @@ bash scripts/learning/check-prerequisites.sh --minimal
 
 <a id="ai-の利用について"></a>
 
-## 検証範囲・AI 利用・今後の課題
+## 検証範囲・AI 利用
 
 このリポジトリでは、**「実装が存在すること」「CI / AI が検証したこと」「本人が実機で確認したこと」を混同しない**方針で記録を分けています。
 
 - **AI の利用範囲**: 文書・コード・テスト生成および手元 VM 操作時の手順案内に AI を利用しています。AI が直接操作した記録は本人の操作経験に含めません（内訳：[支援の内訳](docs/project-reference.md#ai-の利用について)）。
-- **本人の操作記録の前提**: 上記の代表 3 事例を含む VM 実習は、AI の手順案内を受けながら本人が操作・画面確認した個人学習であり、業務経験や独力再現・本番復旧時間を保証するものではありません。11 月の KVM 実習は原画像・生ログ未収録です。
-- **現在の未完了項目（今後の重点課題）**:
-  1. AI を使わない独力再現の完走（[独力再現の手引き](docs/independent-rerun-guide.md)／[実施用下書き](docs/evidence/2026-10-25-independent-rerun-ubuntu-initial-build.md)）
-  2. AD 復元・WSUS の手順修正後の実機再試験クローズ
-  3. 外部環境（VPS / AWS）での配備・HTTPS・Slack 等の実通知・24 時間以上の稼働・別 VM 復元
+- **本人の操作記録の前提**: 代表 3 事例を含む VM 実習は、AI の手順案内を受けて本人が操作・画面確認した個人学習です。業務経験や独力再現を示すものではありません。11 月の KVM 実習は原画像・生ログ未収録で、次回からは[採録チェックリスト](docs/evidence/templates/raw-capture-checklist.md)で保存します。
+- **未完了項目**は上の「1 画面で読む」の表に集約しています。独力再現は[手引き](docs/independent-rerun-guide.md)、外部環境は[実測計画](docs/real-environment-validation-plan.md)に沿って進めます。
 - 実施日・環境・判定ごとの境界は [実習一覧と確認範囲](docs/validation-summary.md)、今後の実行計画は [実測計画](docs/real-environment-validation-plan.md) にまとめています。
 
 <details>
