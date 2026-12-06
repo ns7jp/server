@@ -52,7 +52,7 @@ services:
       # 実ホストでは ZABBIX_SERVER_BIND_ADDRESS をzbx-01のinterface addressへ上書きする。
       # 送信元制限はUFWでは行えない（Dockerが公開したportはUFWが制御するhostのINPUT chainを
       # 経由しないため）。DOCKER-USER iptables chainでmonitor-01のIPだけを許可する
-      # （archive/build-package-zabbix/04-network-ip-plan.md、docs/security.md参照）。
+      # （archive/build-package-zabbix/04-network-ip-plan.md、archive/security.md参照）。
       - "${ZABBIX_SERVER_BIND_ADDRESS:-127.0.0.1}:10051:10051"
     volumes:
       - zabbix_server_data:/var/lib/zabbix

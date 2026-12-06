@@ -1,7 +1,7 @@
 ---
 # RHEL 系のみ。既定は enforcing を維持する。
 # permissive / disabled へ落とす場合は inventory で明示し、その理由を
-# 変更管理（docs/change-management.md）に残す方針。
+# 変更管理（archive/change-management.md）に残す方針。
 - name: Read the current SELinux state
   ansible.builtin.command: getenforce
   register: common_selinux_current

@@ -1,6 +1,6 @@
 # SM-ZBX-001 Zabbix監視基盤構築案件パック用の追加Item設定例。
 #
-# server-monitor アプリの /healthz は既存パック(docs/build-package/04-network-ip-plan.md)の
+# server-monitor アプリの /healthz は既存パック(archive/build-package/04-network-ip-plan.md)の
 # 設計により 127.0.0.1 限定で外部非公開になっている。zbx-01 の Zabbix Server はネットワーク
 # 越しに直接probeできないため、monitor-01自身のZabbix Agent2にUserParameterを追加し、
 # ホスト内部からcurlした結果をItemとして送る。設計の背景は

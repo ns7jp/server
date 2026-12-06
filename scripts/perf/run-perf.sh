@@ -35,7 +35,7 @@ NO_COMPOSE=0
 # /healthz が 200 を返すまで待つ上限秒（安全装置）。
 readonly HEALTH_WAIT_SECONDS=120
 
-# SLO（docs/slo.md）。値は変更しません。load.py に渡して各段の合否判定に使います。
+# SLO（archive/slo.md）。値は変更しません。load.py に渡して各段の合否判定に使います。
 readonly SLO_P95_MS=500
 readonly SLO_ERROR_RATE=0.01
 
