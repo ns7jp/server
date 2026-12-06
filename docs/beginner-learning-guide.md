@@ -33,7 +33,7 @@
 
 | 今の状態 | 次に開く場所 |
 | --- | --- |
-| Linux 環境がない / VM の作り方が分からない | [環境構築ガイド](https://github.com/ns7jp/ns7jp.github.io/blob/main/learning-docs/environment-setup.md)で自分の PC の分岐を選び、Ubuntu のターミナルを開けたらこの節へ戻る |
+| Linux 環境がない / VM の作り方が分からない | [環境構築ガイド](https://github.com/ns7jp/learning-notes/blob/main/learning-docs/environment-setup.md)で自分の PC の分岐を選び、Ubuntu のターミナルを開けたらこの節へ戻る |
 | Ubuntu は使えるが Docker がない | この下の基本ツールと Docker 導入へ進む |
 | 前回の `.env` と秘密値が残っている | 同じ clone で前提診断を行い、Step 3-2 から再開する |
 
