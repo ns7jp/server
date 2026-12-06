@@ -3,6 +3,16 @@
 この文書は、CIやAI支援sessionの結果を、本人管理のVPS / VM / AWSでの実績へ読み替えず、
 同じ順序で再実行するための計画である。**この文書を追加しただけでは一項目もPASSにならない。**
 
+## ポートフォリオ強化のための最優先 3 本（本人が実機で閉じる項目）
+
+新しい機能や手順書を増やす前に、以下の 3 本（いずれも AI が代行できず、本人の実機操作が必要な項目）を優先順に着手する。
+
+| 優先度 | 対象 | 使う文書・下書き | 完了条件（クローズ基準） | 現在 |
+| --- | --- | --- | --- | --- |
+| 1（最優先） | AI 不使用の独力再現（Ubuntu 初期構築＋SSH 復旧） | [独力再現の手引き](independent-rerun-guide.md) / [実施用下書き](evidence/2026-10-25-independent-rerun-ubuntu-initial-build.md) | 手順書・`man`・公式資料のみで新規 VM の初期構築と `sshd -t` 復旧を完走し、詰まった箇所と解決過程を本人の言葉で記録して台帳へ登録 | NOT RUN |
+| 2（次点） | 修正後手順の実機再試験クローズ（AD 復元 or WSUS の 1 件） | [AD 構築手順書 14 節](build-package-ad/05-build-procedure.md) / [WSUS 構築手順書](build-package-wsus/05-build-procedure.md) | 既存の未検証・`FAIL` 項目のうち 1 件を実機 VM で再試験し、新日付の証跡（実出力・判定・画面）を残して [失敗から学んだ代表事例](lessons-learned.md) を更新 | NOT RUN |
+| 3（任意・クラウド志望向け） | 外部環境（VPS / AWS）1 回通し配備 → 削除 | [AWS 設計](aws-architecture.md) / [コスト計画](cost-report.md) | 予算上限と停止条件を決めたうえで 1 台配備し、ファイアウォール・HTTPS・外部通知（Slack 等）を実測後、`destroy` と実費確定まで記録 | NOT RUN |
+
 ## まず一つの構成で確認する
 
 この計画で対象とする既存 VM `ubuntu-practice01` での追加実習は、2026-11-05 時点では未実施です。
