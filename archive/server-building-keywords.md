@@ -573,7 +573,7 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
 - **一言**: controllerは指示する側、managed nodeは設定される側。
 - **意味**: Ansible commandを実行する端末と、SSH接続されるtarget hostを分けます。
   どちらでcommandを実行するかを手順書で確認します。
-- **このリポジトリ**: `docs/deployment-ansible.md`が実行場所を説明します。
+- **このリポジトリ**: `archive/deployment-ansible.md`が実行場所を説明します。
 - **確認**: `ansible-inventory -i <inventory> --graph`
 
 ### inventory
@@ -743,7 +743,7 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
 - **一言**: Lokiはログ保存、Alloyは収集・転送、LogQLは検索。
 - **意味**: Alloyがhost/container logsを集めてLokiへ送り、GrafanaからLogQLで調べます。
   収集・保存・表示を別の役割として覚えます。
-- **このリポジトリ**: `deploy/alloy/`、`deploy/loki/`、`docs/loki-queries.md`があります。
+- **このリポジトリ**: `deploy/alloy/`、`deploy/loki/`、`archive/loki-queries.md`があります。
 - **確認**: Grafana ExploreでLoki datasourceを選び、限定した時間範囲を検索します。
 
 ### Alertmanagerとalert
@@ -768,7 +768,7 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
 - **意味**: 例として、成功率というSLIに99.5%というSLOを設定します。SLAは未達時の
   対応を含む契約であり、個人ラボのSLOと混同しません。
 - **このリポジトリ**: `/healthz`成功率、latency、alert到達時間をSLIにします。
-- **確認**: [`docs/slo.md`](slo.md)の定義とqueryを対応付けます。
+- **確認**: [`archive/slo.md`](slo.md)の定義とqueryを対応付けます。
 
 ### error budget
 
@@ -860,7 +860,7 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
 - **意味**: backup fileが存在するだけでは復旧できる証明になりません。checksum、保存先、
   retention、restore手順、復元後の整合性を確認します。
 - **このリポジトリ**: Prometheus、Grafana、Loki volumeのbackup/restore手順があります。
-- **確認**: [`docs/backup-restore.md`](backup-restore.md)の対象と復元判定を確認します。
+- **確認**: [`archive/backup-restore.md`](backup-restore.md)の対象と復元判定を確認します。
 
 ### RTOとRPO
 
@@ -876,7 +876,7 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
 - **意味**: 影響、開始時刻、検知、暫定対応、復旧、原因、再発防止を記録します。
   個人の責任追及ではなくsystem改善へつなげます。
 - **このリポジトリ**: CPU高負荷演習と障害注入logがあります。
-- **確認**: `docs/incidents/`と`docs/drills/logs/`を読み比べます。
+- **確認**: `archive/incidents/`と`docs/drills/logs/`を読み比べます。
 
 ### runbook
 
@@ -900,7 +900,7 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
 - **意味**: 単なるfileの上書きではなく、対象version、data互換性、秘密値、実行順序、
   戻した後のhealthを計画します。
 - **このリポジトリ**: immutableなcommit SHAを使うGit配備rollback手順があります。
-- **確認**: [`docs/build-package/08-change-rollback-plan.md`](build-package/08-change-rollback-plan.md)
+- **確認**: [`archive/build-package/08-change-rollback-plan.md`](build-package/08-change-rollback-plan.md)
 
 ### change management
 
@@ -932,7 +932,7 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
 - **一言**: 要件は必要なこと、基本設計は全体方針、詳細設計は実装可能な具体値。
 - **意味**: 「何を満たすか」から「どう作るか」へ段階的に具体化します。
   設計値と実際の結果に差があれば記録します。
-- **このリポジトリ**: `docs/build-package/00`から`02`へ工程順に整理しています。
+- **このリポジトリ**: `archive/build-package/00`から`02`へ工程順に整理しています。
 - **確認**: 要件IDが設計とtest IDへつながっているか確認します。
 
 ### NFR（非機能要件）
@@ -941,9 +941,9 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
 - **意味**: 「監視画面が見られる」は機能要件、「管理UIをloopbackだけにbindする」
   「2回目の適用で差分が出ない」はNFRです。曖昧になりやすいため、ID、判定方法、
   対応するtest IDを対にして初めて合否を判定できます。
-- **このリポジトリ**: `docs/build-package/00-requirements.md`にNFR-01（再現性）からの表があり、
+- **このリポジトリ**: `archive/build-package/00-requirements.md`にNFR-01（再現性）からの表があり、
   各NFRが受け入れ試験IDへつながります。
-- **確認**: `grep -n "NFR-" docs/build-package/00-requirements.md`
+- **確認**: `grep -n "NFR-" archive/build-package/00-requirements.md`
 
 ### Gate（工程ゲート）
 
@@ -952,7 +952,7 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
   前の条件を満たさないまま先へ進まないための関門です。表の右端は現在の状態で、
   文書が揃っただけの段階と、実測で通過した段階を区別します。
 - **このリポジトリ**: 各案件パックのREADMEに「工程ゲート」表があり、冒頭の表の「引き渡し判定」列と対応します。
-- **確認**: `grep -n "工程ゲート" docs/build-package/README.md`
+- **確認**: `grep -n "工程ゲート" archive/build-package/README.md`
 
 ### parameter sheet
 
@@ -968,8 +968,8 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
 - **意味**: 同じ値が複数の文書へ写ると、どれが正しいか分からなくなります。設計値の正本は
   構成codeとparameter sheet、実行結果の正本は日付付きevidenceと決めておきます。
   試験仕様書のような様式は原本を空のまま保ち、結果は複製した日付付きファイルへ記入します。
-- **このリポジトリ**: `docs/build-package/03-parameter-sheet.md`が設計値の索引、`docs/evidence/`が結果の正本です。
-- **確認**: `grep -n "正本" docs/build-package/00-requirements.md`
+- **このリポジトリ**: `archive/build-package/03-parameter-sheet.md`が設計値の索引、`docs/evidence/`が結果の正本です。
+- **確認**: `grep -n "正本" archive/build-package/00-requirements.md`
 
 ### test specificationとacceptance criteria
 
@@ -1054,7 +1054,7 @@ Targets画面で収集状態を確認する」と説明します。当日、翌�
   状態です。実案件の承認者や日時が未定なら`NOT SET`、必須testが未実施で引き渡せない工程
   ゲートは`NOT READY`と書き、「未定」を「完了」に見せません。
 - **このリポジトリ**: 各案件パックREADMEの工程ゲート表と、冒頭の引き渡し判定欄で使います。
-- **確認**: `grep -n "NOT SET\|NOT READY" docs/build-package/README.md`
+- **確認**: `grep -n "NOT SET\|NOT READY" archive/build-package/README.md`
 
 ### evidenceとartifact
 
@@ -1136,7 +1136,7 @@ AWS実環境での稼働実績ではありません。
 
 ## 10. Active Directory（AD）の基礎
 
-この節は`docs/build-package-ad/`（AD サーバー構築案件パック、案件ID`SM-AD-001`）を読むための用語です。
+この節は`archive/build-package-ad/`（AD サーバー構築案件パック、案件ID`SM-AD-001`）を読むための用語です。
 このリポジトリではAD自体をまだ実機構築していないため、以下は**設計・手順書上の例**であり、
 実機での稼働実績ではありません。実測と未実測の境界は[案件パックREADME](build-package-ad/README.md)を参照してください。
 
@@ -1237,8 +1237,8 @@ AWS実環境での稼働実績ではありません。
 
 ## 11. Zabbix監視基盤の基礎
 
-この節は`docs/build-package-zabbix/`（Zabbix監視基盤構築案件パック、案件ID`SM-ZBX-001`）を
-読むための用語です。既存のPrometheus/Grafanaスタック（`docs/build-package/`）とは別に、
+この節は`archive/build-package-zabbix/`（Zabbix監視基盤構築案件パック、案件ID`SM-ZBX-001`）を
+読むための用語です。既存のPrometheus/Grafanaスタック（`archive/build-package/`）とは別に、
 同じ監視対象ホスト`monitor-01`を独立した2本目の経路であるZabbixからも監視できるようにする
 設計・手順書上の例であり、実機での稼働実績ではありません。実測と未実測の境界は
 [案件パックREADME](build-package-zabbix/README.md)を参照してください。
@@ -1327,7 +1327,7 @@ AWS実環境での稼働実績ではありません。
 
 ## 12. Windows Server監視対象ホストの基礎
 
-この節は`docs/build-package-windows/`（Windowsサーバー構築案件パック、案件ID`SM-WIN-001`）を
+この節は`archive/build-package-windows/`（Windowsサーバー構築案件パック、案件ID`SM-WIN-001`）を
 読むための用語です。このリポジトリではWindows Server自体をまだ実機構築していないため、
 以下は**設計・手順書上の例**であり、実機での稼働実績ではありません。実測と未実測の境界は
 [案件パックREADME](build-package-windows/README.md)を参照してください。より丁寧な解説と
@@ -1397,7 +1397,7 @@ AWS実環境での稼働実績ではありません。
 
 ## 13. Ansible自動化基盤の基礎
 
-この節は`docs/build-package-ansible/`（Ansible自動化基盤構築案件パック、案件ID`SM-ANS-001`）を
+この節は`archive/build-package-ansible/`（Ansible自動化基盤構築案件パック、案件ID`SM-ANS-001`）を
 読むための用語です。role・冪等性・handler・Molecule自体の説明は「[5. AnsibleとTerraform](#5-ansibleとterraform)」に
 あるため、ここでは本パック固有の用語だけを扱います。より丁寧な解説と、Ansibleの設計を
 覚えるための5つの概念は[案件パック初心者ガイド（Ansible版）](build-package-ansible/beginner-guide.md)にあります。
@@ -1431,7 +1431,7 @@ AWS実環境での稼働実績ではありません。
 
 ## 14. WSUS（更新プログラム集中管理）の基礎
 
-この節は`docs/build-package-wsus/`（WSUS版案件パック、案件ID`SM-WSUS-001`）を読むための
+この節は`archive/build-package-wsus/`（WSUS版案件パック、案件ID`SM-WSUS-001`）を読むための
 用語です。ドメイン参加・GPO・メンバーサーバーといったAD側の用語は
 「[10. Active Directory の基礎](#10-active-directoryadの基礎)」にあります。より丁寧な解説は
 [案件パック初心者ガイド（WSUS版）](build-package-wsus/beginner-guide.md)にあります。

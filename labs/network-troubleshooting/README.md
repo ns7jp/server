@@ -36,5 +36,5 @@ docker compose down
 
 ## 実ホスト検証との境界
 
-このラボは Docker network の障害再現であり、実 VM の NIC、default gateway、外部 DNS、待受 address、UFW を検証しません。実ホストは [`docs/build-package/09-network-validation-procedure.md`](../../archive/build-package/09-network-validation-procedure.md)を実行し、別の結果票へ記録します。
+このラボは Docker network の障害再現であり、実 VM の NIC、default gateway、外部 DNS、待受 address、UFW を検証しません。実ホストは [`archive/build-package/09-network-validation-procedure.md`](../../archive/build-package/09-network-validation-procedure.md)を実行し、別の結果票へ記録します。
 

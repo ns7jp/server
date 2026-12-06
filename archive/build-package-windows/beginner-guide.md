@@ -4,7 +4,7 @@
 > **ゴール**: 12 個の文書を読む前に、案件パック全体の地図と、Windows 特有の言い回しを頭に入れる
 > **所要時間の目安**: 20〜30 分（暗記ではなく、地図を持つことが目的）
 
-このディレクトリ（[`docs/build-package-windows/`](README.md)）には、要件定義から引き渡しまでの
+このディレクトリ（[`archive/build-package-windows/`](README.md)）には、要件定義から引き渡しまでの
 文書が 12 個並んでいます。既存の中央監視基盤（案件ID `SM-LAB-001`、正本は
 [Linux版案件パック](../build-package/README.md)）に、Windows Server を新しい監視対象ホストとして
 追加登録する案件と見立てたものです。
@@ -58,7 +58,7 @@
 
 このリポジトリには、すでに 1 本の案件パックがあります。1 本目は
 [Linux版案件パック](../build-package/README.md)（案件ID `SM-LAB-001`）で、Ubuntu Server
-1 台へ監視基盤そのものを構築する案件でした。`docs/build-package-windows/` は**2 本目**の
+1 台へ監視基盤そのものを構築する案件でした。`archive/build-package-windows/` は**2 本目**の
 案件パックで、案件 ID は `SM-WIN-001` です。
 
 1 本目との一番大きな違いは、**このパックが「監視基盤そのものを新しく作る」案件ではない**点です。

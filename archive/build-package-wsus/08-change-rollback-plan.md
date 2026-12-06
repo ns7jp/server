@@ -2,7 +2,7 @@
 
 ## 1. 位置づけ
 
-一般的な変更区分とPR運用は[`docs/change-management.md`](../change-management.md)を正本とします。本書は本案件(案件ID`SM-WSUS-001`、対象ホスト`wsus-01`)固有の変更計画・実施記録票です。
+一般的な変更区分とPR運用は[`archive/change-management.md`](../change-management.md)を正本とします。本書は本案件(案件ID`SM-WSUS-001`、対象ホスト`wsus-01`)固有の変更計画・実施記録票です。
 
 Windows対応Ansible roleが`ansible/roles`に無く、Linux版([`08-change-rollback-plan.md`](../build-package/08-change-rollback-plan.md))のcommit SHA基準再配備は使えないため、[Windows版](../build-package-windows/08-change-rollback-plan.md)・[AD版](../build-package-ad/08-change-rollback-plan.md)と同じ優先順位を採ります(詳細は[詳細設計書](02-detailed-design.md)「バックアップ・ロールバック」節)。最優先はVM/ハイパーバイザーのスナップショット復元、無ければFirewall・GPO(`Backup-GPO`)のエクスポートと承認ルール・コンピューターグループの記録値からの手動復元、データ破損時はSUSDB(WID)・コンテンツストアからの復元です。
 

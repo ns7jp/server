@@ -11,10 +11,10 @@ EC2 ホストが応答しなくなった状態を再現し、**AWS Backup の re
 | 頻度 | 四半期 |
 | 想定時間 | 2 時間（操作 60 分 + 検証 30 分 + 振り返り 30 分） |
 | 環境 | `terraform/environments/staging`で作る短時間AWS staging（**本番では実施しない**） |
-| RTO 目標 | **60 分以内**（[docs/backup-restore.md](../backup-restore.md) 参照）|
+| RTO 目標 | **60 分以内**（[archive/backup-restore.md](../backup-restore.md) 参照）|
 | RPO 目標 | **24 時間以内**（AWS Backup 日次プラン） |
 | 関連ランブック | [restore-from-snapshot.md](./restore-from-snapshot.md) |
-| 関連 SLO | 可用性 99.5%（[docs/slo.md](../slo.md)）|
+| 関連 SLO | 可用性 99.5%（[archive/slo.md](../slo.md)）|
 
 ## 2. 事前準備
 
@@ -92,10 +92,10 @@ OS/EBS破損の再現実績とは主張しません。異常時は復元元EC2�
 - AWS Backup の Restore Job がパラメータ不足で失敗する（IAM、KMS、サブネット ID）
 - 復元先 EC2 が古いセキュリティグループに紐付き、ALB から到達できない
 - Ansible Vault のパスワードが本人の環境にしかなく、操作役が複数いると詰まる
-- スナップ命名がばらばらで最新の特定に時間がかかる → [docs/backup-naming.md](../backup-naming.md) 改訂
+- スナップ命名がばらばらで最新の特定に時間がかかる → [archive/backup-naming.md](../backup-naming.md) 改訂
 
 ## 8. 振り返り
 
 [docs/drill-template.md](../../docs/drill-template.md) のフォーマットで
 `docs/drills/logs/YYYY-MM-DD-D-2.md` に記録。改善アクションは Issue or PR を起こし、
-翌月の SLO レビュー（[docs/roadmap/slo-reviews/](./slo-reviews/)）で進捗を確認する。
+翌月の SLO レビュー（[archive/roadmap/slo-reviews/](./slo-reviews/)）で進捗を確認する。

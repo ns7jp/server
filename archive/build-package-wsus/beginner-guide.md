@@ -4,7 +4,7 @@
 > **ゴール**: 12個の文書を読む前に、案件パック全体の地図と、WSUS特有の言い回しを頭に入れる
 > **所要時間の目安**: 25〜35分（暗記ではなく、地図を持つことが目的）
 
-このディレクトリ（[`docs/build-package-wsus/`](README.md)）には、要件定義から引き渡しまでの
+このディレクトリ（[`archive/build-package-wsus/`](README.md)）には、要件定義から引き渡しまでの
 文書が12個並んでいます。既存のActive Directoryドメイン（`corp.example.test`）へWSUS
 （Windows Server Update Services。更新プログラムを集中配信するMicrosoft製サーバー）を
 1台追加し、グループポリシーで更新プログラムを集中管理する案件と見立てたものです。構成も

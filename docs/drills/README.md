@@ -125,9 +125,9 @@ flowchart TD
 
 | 項目 | ドキュメント |
 | --- | --- |
-| Slack 周知 / 状態遷移 | [docs/incident-comms.md](../../archive/incident-comms.md) |
+| Slack 周知 / 状態遷移 | [archive/incident-comms.md](../../archive/incident-comms.md) |
 | 演習ログのテンプレ | [docs/drill-template.md](../drill-template.md) |
-| スナップショット命名規則 | [docs/backup-naming.md](../../archive/backup-naming.md) |
+| スナップショット命名規則 | [archive/backup-naming.md](../../archive/backup-naming.md) |
 
 ## 3. 推奨実施タイミング
 
@@ -143,6 +143,6 @@ flowchart TD
 ## 4. 完了条件と紐付け
 
 - 「実機で 1 回成功」したシナリオは DoD の対応項目をチェックする
-  （[docs/backup-restore.md](../../archive/backup-restore.md) の演習履歴セクション）。
+  （[archive/backup-restore.md](../../archive/backup-restore.md) の演習履歴セクション）。
 - 演習で見つかった改善アクションは、必ず GitHub Issue or PR に紐付け、月次レビューで
   クローズ状況を確認する。

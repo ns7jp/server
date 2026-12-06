@@ -23,7 +23,7 @@
 
 **trapper**(`10051/tcp`)は、`monitor-01`のZabbix Agent2がactive checkでpushしてくる値を受け取る受け口です。push元の`monitor-01`は`zbx-01`とは別ホストのため、bindを`127.0.0.1`に固定するとAgent2からの接続そのものが成立しません。trapperは「監視系ポートのうち唯一、他ホストからの着信を受ける必要があるport」であり、bind addressだけで守る設計は使えません。そこでbindはゆるく(interface address全体で)受けたうえで、送信元を`monitor-01`のIPだけに制限し、それ以外の送信元を拒否します。
 
-**この送信元制限はUFWでは実現できません。** Dockerの`ports:`で公開したportは、Dockerが管理するiptablesの`DOCKER`chain・`FORWARD`chainを経由し、UFWが主に制御するhostの`INPUT`chainを経由しないためです。[`docs/security.md`](../security.md)にも「UFWは意図を記録するがDocker NATの防御境界とは主張しない」と明記されており、これはtrapperにもそのまま当てはまります。`sudo ufw allow from <IP> to any port 10051`のようなルールを追加しても、実際にはUFWを経由しない経路で任意の送信元から10051へ到達できてしまうため、これを送信元制限として扱いません。
+**この送信元制限はUFWでは実現できません。** Dockerの`ports:`で公開したportは、Dockerが管理するiptablesの`DOCKER`chain・`FORWARD`chainを経由し、UFWが主に制御するhostの`INPUT`chainを経由しないためです。[`archive/security.md`](../security.md)にも「UFWは意図を記録するがDocker NATの防御境界とは主張しない」と明記されており、これはtrapperにもそのまま当てはまります。`sudo ufw allow from <IP> to any port 10051`のようなルールを追加しても、実際にはUFWを経由しない経路で任意の送信元から10051へ到達できてしまうため、これを送信元制限として扱いません。
 
 そこで本パックは、Docker自身が公式に推奨する**`DOCKER-USER`chain**へ直接iptablesルールを追加し、`monitor-01`のIP以外からの10051/tcpへの接続をDockerの自動生成ルールより手前で拒否します。`DOCKER-USER`chainはDockerデーモン起動時に作成され、Dockerが`ports:`から自動生成する許可ルールより先に評価されるchainで、Docker自身の公式ドキュメントが「公開したportへの接続を制限する」ための正しい挿入位置として示しています。UFWはSSHなど、Dockerが公開していないportの既定deny incoming運用に引き続き使い、trapperの送信元制限だけは`DOCKER-USER`chainを正本とします。具体的なコマンドと永続化(`netfilter-persistent`)の手順は[構築手順書](05-build-procedure.md)の「2.3 DOCKER-USER chainでのtrapper送信元制限」(Docker Engine導入後に実施)を参照してください。
 

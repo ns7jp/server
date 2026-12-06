@@ -93,7 +93,7 @@
 
 参照先の書き方の例:
 
-- `docs/build-package/09-network-validation-procedure.md` の 4 節・手順 3（行 120 付近）
+- `archive/build-package/09-network-validation-procedure.md` の 4 節・手順 3（行 120 付近）
 - `man ss` の `DESCRIPTION` 節 / `man 5 dhcpd.conf` の `lease-time` の項
 - 公式ドキュメント（URL と見出し）
 

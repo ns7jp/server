@@ -1,4 +1,4 @@
-# docs/build-package-windows のログ集約経路(FR-05)向けopt-inオーバーレイ。
+# archive/build-package-windows のログ集約経路(FR-05)向けopt-inオーバーレイ。
 # `docker compose -f compose.yaml -f compose.loki-push.yaml.example up` のように
 # 明示的に指定したときだけ有効になり、既定のcompose.yamlには一切影響しない。
 #

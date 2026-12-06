@@ -104,7 +104,7 @@
 | 成果物 | 対象版 / 保存先 | 受領確認 |
 | --- | --- | --- |
 | 構成コード（`ansible/roles/dhcp_server/`、`ansible/playbooks/dhcp.yml`） | 40桁commit SHA: `NOT SET` | NOT SET |
-| 設計・パラメータ | `docs/build-package-dhcp/` | NOT SET |
+| 設計・パラメータ | `archive/build-package-dhcp/` | NOT SET |
 | 試験結果・実行ログ | `NOT SET` | NOT SET |
 | 運用ランブック | [引き渡しチェックリスト](07-handover-checklist.md)の運用クイックリファレンス | NOT SET |
 | backup / restore手順 | `dhcpd.conf`とリースDB（`/var/lib/dhcp/dhcpd.leases`）のバックアップ・復元手順（[詳細設計書](02-detailed-design.md)） | NOT SET |

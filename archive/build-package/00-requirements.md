@@ -27,7 +27,7 @@
 | FR-02 | CPU、memory、disk、アプリのメトリクスを Prometheus で収集できること | IT-03、IT-05 | `deploy/prometheus/` |
 | FR-03 | ホスト・コンテナのログを Loki へ集約し、Grafana から検索できること | IT-07 | `deploy/alloy/`、`deploy/loki/` |
 | FR-04 | 監視ルールの異常を Alertmanager へ送り、設定した経路で確認できること | IT-08 | `deploy/prometheus/rules.yml`、`deploy/alertmanager/` |
-| FR-05 | 監視データを日次バックアップし、別 volume へ復元できること | IT-10 | `ansible/roles/backup/`、[`docs/backup-restore.md`](../backup-restore.md) |
+| FR-05 | 監視データを日次バックアップし、別 volume へ復元できること | IT-10 | `ansible/roles/backup/`、[`archive/backup-restore.md`](../backup-restore.md) |
 | FR-06 | プロセス停止を検知し、復旧と正常性確認までの時間を記録できること | IT-09 | `scripts/drills/`、`docs/drills/` |
 | FR-07 | 管理端末からサービスまでの名前解決、経路、待受、HTTP、FW を確認できること | IT-12、ST-01、ST-04 | [ネットワーク実機検証手順](09-network-validation-procedure.md) |
 

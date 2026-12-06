@@ -54,7 +54,7 @@
 | backup timer | `systemctl list-timers zabbix-backup.timer`（unit定義は[`deploy/systemd/`](../../deploy/systemd/)、配置手順は[構築手順書 7節](05-build-procedure.md)） |
 | 直近error log | `journalctl -p err --since today --no-pager` |
 | runbook一覧 / 共通前提 | [`docs/runbooks/README.md`](../../docs/runbooks/README.md) |
-| backup / restore一般ルール | [`docs/backup-restore.md`](../backup-restore.md) |
+| backup / restore一般ルール | [`archive/backup-restore.md`](../backup-restore.md) |
 | 変更 / rollback | [変更・ロールバック計画兼記録票](08-change-rollback-plan.md) |
 | network 調査 | [ネットワーク実機検証手順](09-network-validation-procedure.md) |
 

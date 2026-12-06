@@ -6,7 +6,7 @@
 
 既存の中央監視基盤（案件ID `SM-LAB-001`、正本は[Linux版構築案件パック](../build-package/README.md)。Prometheus + Grafana + Loki + Alertmanager）は**変更しません**。本パック（案件ID `SM-ZBX-001`）は、同じ監視対象ホスト `monitor-01`（既存、論理ホスト名。実体は[パラメータシート](../build-package/03-parameter-sheet.md)で定義済み）を、新しい監視サーバーホスト `zbx-01` 上に構築する **Zabbix 7.0 LTS** で、既存スタックとは独立した2本目の監視経路として監視できるようにする案件です。本書は要求と受け入れ条件を定義し、設計値の正本は後続資料と構成コード、実行結果の正本は[検証証跡台帳](../../docs/evidence/README.md)に分離します。
 
-Windows監視対象追加パック（案件ID `SM-WIN-001`）が「既存中央監視基盤の拡張」であるのに対し、本パックは「独立した新しい監視サーバー一式（DB・Server・Frontend）を1から構築する」という点でLinux版基盤構築パック（`docs/build-package/`）に近い構成です。ただし Ansible role は新規に作らず、Docker Compose（`compose.zabbix.yaml`）による手動構築が中心です。
+Windows監視対象追加パック（案件ID `SM-WIN-001`）が「既存中央監視基盤の拡張」であるのに対し、本パックは「独立した新しい監視サーバー一式（DB・Server・Frontend）を1から構築する」という点でLinux版基盤構築パック（`archive/build-package/`）に近い構成です。ただし Ansible role は新規に作らず、Docker Compose（`compose.zabbix.yaml`）による手動構築が中心です。
 
 本書に「済(自動)」「済(手動)」「未実装」と書いてあっても、実ホストでの構築・試験完了を意味しません。受け入れ可否は[試験仕様書・結果票](06-test-specification.md)の結果で判定します。本パック全体を通じて実装状態は次の3区分のみを使い、混同しません。
 

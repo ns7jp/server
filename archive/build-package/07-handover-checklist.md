@@ -51,7 +51,7 @@
 | runbook一覧 / 共通前提 | [`docs/runbooks/README.md`](../../docs/runbooks/README.md) |
 | service 障害 | [`docs/runbooks/service-down.md`](../../docs/runbooks/service-down.md) |
 | disk / memory | [`disk-full.md`](../../docs/runbooks/disk-full.md) / [`memory-pressure.md`](../../docs/runbooks/memory-pressure.md) |
-| backup / restore | [`docs/backup-restore.md`](../backup-restore.md) |
+| backup / restore | [`archive/backup-restore.md`](../backup-restore.md) |
 | 変更 / rollback | [変更・ロールバック計画](08-change-rollback-plan.md) |
 | network 調査 | [ネットワーク実機検証手順](09-network-validation-procedure.md) |
 

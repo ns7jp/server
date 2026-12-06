@@ -16,7 +16,7 @@
   分量の多さが先に立って個々の完成度が伝わりにくい。
 - ここに含めたテーマはいずれも AWS staging 環境や複数月分の運用データなど、
   現時点で用意できない前提を必要とする。今は「考えたこと」の証明にとどまる。
-- この判断自体も [ns7jp/ns7jp の同様の整理](https://github.com/ns7jp/ns7jp/blob/main/docs/roadmap/README.md)
+- この判断自体も [ns7jp/ns7jp の同様の整理](https://github.com/ns7jp/ns7jp/blob/main/archive/roadmap/README.md)
   と同じ考え方で記録し、経緯を辿れるようにする。
 
 ---

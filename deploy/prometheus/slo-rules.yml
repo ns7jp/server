@@ -157,7 +157,7 @@ groups:
         annotations:
           summary: "可用性 SLO のエラーバジェットを使い切った"
           description: "直近 30 日のエラーバジェット (0.5%) を使い切り、SLO を割り込んだ。新規リリースを凍結し、信頼性改善を優先する。"
-          runbook_url: "https://github.com/ns7jp/server/blob/main/docs/slo.md"
+          runbook_url: "https://github.com/ns7jp/server/blob/main/archive/slo.md"
 
       # レイテンシ SLO 違反: 1 時間の p95 が 500ms を超えた状態が継続
       - alert: SLOLatencyHigh

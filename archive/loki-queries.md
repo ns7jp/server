@@ -45,7 +45,7 @@ Alloy の `varlogs` source が `/var/log/auth.log` 等を取り込んでいる�
 {job="varlogs"} |~ "(?i)authentication failure|failed password|invalid user"
 ```
 
-| 用途 | 公開ホストでブルートフォース攻撃の痕跡を確認する。`docs/security.md` の運用ルールでは loopback / VPN 経由のため通常は出ない。 |
+| 用途 | 公開ホストでブルートフォース攻撃の痕跡を確認する。`archive/security.md` の運用ルールでは loopback / VPN 経由のため通常は出ない。 |
 | --- | --- |
 
 ## 5. コンテナごとのエラー発生率（5 分窓）

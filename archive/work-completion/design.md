@@ -188,7 +188,7 @@ CLIは心理状態、実サーバー、ログ内容を読まない。入力欄�
 
 ## 11. GitHubに接続する実装設計
 
-文書と判定サンプルは `docs/work-completion/` に配置し、README・初心者ガイド・変更管理から参照する。判定の42テストは `.github/workflows/work-completion.yml` で実行する。以下のIssue／PR項目、通知、情報収集、必須チェック設定は今後の接続設計であり、このキットの導入だけでは有効にならない。
+文書と判定サンプルは `archive/work-completion/` に配置し、README・初心者ガイド・変更管理から参照する。判定の42テストは `.github/workflows/work-completion.yml` で実行する。以下のIssue／PR項目、通知、情報収集、必須チェック設定は今後の接続設計であり、このキットの導入だけでは有効にならない。
 
 ### 11.1 正本を1か所にする
 
@@ -196,7 +196,7 @@ CLIは心理状態、実サーバー、ログ内容を読まない。入力欄�
 
 ```text
 server/
-  docs/change-management.md       # 合格・中断・追加提案の規則を接続
+  archive/change-management.md       # 合格・中断・追加提案の規則を接続
   docs/evidence/                  # 既存の証跡保存方針に従う
   .github/                       # 既存テンプレートに必要項目だけ追加
   scripts/                       # 読取用判定を採用する場合の候補

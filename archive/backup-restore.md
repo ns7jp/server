@@ -91,8 +91,8 @@ docker compose start prometheus grafana loki
 
 一覧は [docs/drills/README.md](../docs/drills/README.md)、テンプレートは
 [docs/drill-template.md](../docs/drill-template.md)、Slack 周知例は
-[docs/incident-comms.md](incident-comms.md) を参照。命名規則は
-[docs/backup-naming.md](backup-naming.md) で統一する。
+[archive/incident-comms.md](incident-comms.md) を参照。命名規則は
+[archive/backup-naming.md](backup-naming.md) で統一する。
 
 ### D-1 自動ランナー
 

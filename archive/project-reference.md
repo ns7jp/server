@@ -134,7 +134,7 @@ flowchart LR
 **一言でいうと**: サーバーの設定を手作業ではなくコードで行う仕組みです。同じ手順を何度でも同じ結果で再現できます。
 
 新規ホストの構築と運用変更は `ansible/` 配下の playbook と roles に統一している。
-配備手順書（[docs/deployment.md](deployment.md)）は **Ansible 版（[docs/deployment-ansible.md](deployment-ansible.md)）へ移行済み** で、リファレンス扱い。
+配備手順書（[archive/deployment.md](deployment.md)）は **Ansible 版（[archive/deployment-ansible.md](deployment-ansible.md)）へ移行済み** で、リファレンス扱い。
 
 | ロール | 役割 |
 | --- | --- |
@@ -192,12 +192,12 @@ terraform apply
 
 通信の暗号化、アクセス範囲の制限、監査ログの有効化など、基本的なセキュリティ初期値を
 コードに含めている。CI では `terraform fmt / validate` に加えて静的スキャンを毎回実行する。
-個々の設定内容は [docs/aws-architecture.md](aws-architecture.md) を参照。
+個々の設定内容は [archive/aws-architecture.md](aws-architecture.md) を参照。
 
 このコードが AWS で稼働した実績や実費を意味するものではない。
 ALB 配下の各 EC2 に同居するローカル監視データは、中央の正本としない。
-本番相当では外部 probe（外から定期的に叩いて応答を確かめること）と中央保存を追加する。詳細は [docs/aws-architecture.md](aws-architecture.md)、
-[docs/cost-report.md](cost-report.md)、[docs/evidence/README.md](../docs/evidence/README.md) を参照。
+本番相当では外部 probe（外から定期的に叩いて応答を確かめること）と中央保存を追加する。詳細は [archive/aws-architecture.md](aws-architecture.md)、
+[archive/cost-report.md](cost-report.md)、[docs/evidence/README.md](../docs/evidence/README.md) を参照。
 
 ## SLO / エラーバジェット
 
@@ -217,7 +217,7 @@ ALB 配下の各 EC2 に同居するローカル監視データは、中央の�
 
 目標を下回りそうなペースになったらアラートで知らせる仕組みを Prometheus / Alertmanager
 に実装している。仕組みの詳細（アラートの条件設計や参考にした考え方）は
-[docs/slo.md](slo.md) にまとめた。
+[archive/slo.md](slo.md) にまとめた。
 
 Grafana `Server Monitor SLO` ダッシュボード (`uid=slo-overview`) で可用性、目標消費の
 残量、`/healthz` のレイテンシを 1 画面で見られる。
@@ -249,7 +249,7 @@ D-2は実行ログがないため、演習手順と自動化コードが整備�
 - （任意）AWS Backup の最新 recovery point の鮮度を OIDC 経由で確認
 
 実施計画と振り返りテンプレは [docs/drills/](../docs/drills/) を、演習由来の改善履歴は
-[docs/backup-restore.md](backup-restore.md) を参照。
+[archive/backup-restore.md](backup-restore.md) を参照。
 
 ## 変更管理
 

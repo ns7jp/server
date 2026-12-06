@@ -405,13 +405,13 @@ repository内で完結する構成commit / 設定rollback rehearsalは採録済�
 | Ansible roles | `ansible/`、`ansible-check.yml` | 構文・lint 検証に加え、[2026-08-17: 4 ロールの `molecule test` 完走](2026-08-17-molecule.md)（create → converge → idempotence → verify）。[実行手順](molecule-via-github-actions.md) |
 | Ansible full site E2E | `full-stack-e2e.yml`、`scripts/e2e/run-full-stack.sh` | [2026-08-22実測](2026-08-22-full-stack-e2e.md) / [実行・証跡採録手順](../../archive/e2e-validation.md) |
 | Terraform AWS 構成 | `terraform/`、`terraform-check.yml` | `terraform plan/apply/destroy` と Cost Explorer 実測は**NOT RUN** |
-| SLO / 復旧演習 | `docs/slo.md`、`docs/drills/`、`scripts/drills/` | D-1は[2026-08-19: RTO 13秒](../drills/logs/2026-08-19-D-1.md) / [2026-08-22 E2E: RTO 1秒](2026-08-22-full-stack-e2e.md) / [2026-09-08 lab-base01: HTTP復帰2秒](2026-09-08-lab-base01-d1-practice.md)（本人がAIの案内で操作、1回の計測）。D-2は**NOT RUN** |
-| 外部 probe / 中央 telemetry | `docs/roadmap/external-probe-central-telemetry.md` | 外部 probe と中央保存先の実測は未収録 |
-| 変更管理 | `.github/pull_request_template.md`、`.github/ISSUE_TEMPLATE/`、`docs/change-management.md` | PR ごとに検証・ロールバック・証跡リンクを残す |
-| 構成commit / 設定rollback | `docs/build-package/08-change-rollback-plan.md`、`scripts/e2e/run-git-rollback-rehearsal.sh` | [2026-08-23 CI実測](2026-08-23-change-CI-GIT-ROLLBACK.md)は使い捨てrunnerで**PASS**。永続hostでは**NOT RUN**。D-1 / volume restoreの証跡を読み替えない |
-| 構築工程成果物 | `docs/build-package/` | 設計・構築・試験様式を整備。実機結果は各検証ログへ記録 |
+| SLO / 復旧演習 | `archive/slo.md`、`docs/drills/`、`scripts/drills/` | D-1は[2026-08-19: RTO 13秒](../drills/logs/2026-08-19-D-1.md) / [2026-08-22 E2E: RTO 1秒](2026-08-22-full-stack-e2e.md) / [2026-09-08 lab-base01: HTTP復帰2秒](2026-09-08-lab-base01-d1-practice.md)（本人がAIの案内で操作、1回の計測）。D-2は**NOT RUN** |
+| 外部 probe / 中央 telemetry | `archive/roadmap/external-probe-central-telemetry.md` | 外部 probe と中央保存先の実測は未収録 |
+| 変更管理 | `.github/pull_request_template.md`、`.github/ISSUE_TEMPLATE/`、`archive/change-management.md` | PR ごとに検証・ロールバック・証跡リンクを残す |
+| 構成commit / 設定rollback | `archive/build-package/08-change-rollback-plan.md`、`scripts/e2e/run-git-rollback-rehearsal.sh` | [2026-08-23 CI実測](2026-08-23-change-CI-GIT-ROLLBACK.md)は使い捨てrunnerで**PASS**。永続hostでは**NOT RUN**。D-1 / volume restoreの証跡を読み替えない |
+| 構築工程成果物 | `archive/build-package/` | 設計・構築・試験様式を整備。実機結果は各検証ログへ記録 |
 | 二セグメント障害ラボ | `labs/network-troubleshooting/` | [2026-08-19: 障害注入→切り分け→復旧を実測、PASS](2026-08-19-network-drill.md) |
-| 独立した対象host/管理端末の NIC / DNS / route / listen / HTTP / packet / UFW | `docs/build-package/09-network-validation-procedure.md` | **NOT RUN**。ephemeral runner内のPASSは[別証跡](2026-08-22-full-stack-e2e.md)として区別 |
+| 独立した対象host/管理端末の NIC / DNS / route / listen / HTTP / packet / UFW | `archive/build-package/09-network-validation-procedure.md` | **NOT RUN**。ephemeral runner内のPASSは[別証跡](2026-08-22-full-stack-e2e.md)として区別 |
 
 ## 記録ルール
 

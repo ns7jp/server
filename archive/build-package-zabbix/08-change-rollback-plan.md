@@ -4,7 +4,7 @@
 
 ## 1. 位置づけ
 
-一般的な変更区分と PR 運用は [`docs/change-management.md`](../change-management.md)を正本とします。本書はこの構築案件（案件ID `SM-ZBX-001`、対象ホスト `zbx-01`）で「どの版からどの版へ変更し、どの条件で戻したか」を引き渡せる形で記録する案件固有の計画兼結果票です。
+一般的な変更区分と PR 運用は [`archive/change-management.md`](../change-management.md)を正本とします。本書はこの構築案件（案件ID `SM-ZBX-001`、対象ホスト `zbx-01`）で「どの版からどの版へ変更し、どの条件で戻したか」を引き渡せる形で記録する案件固有の計画兼結果票です。
 
 [Linux版変更・ロールバック計画](../build-package/08-change-rollback-plan.md)はGitのcommit SHAを基準にAnsibleで再配備するロールバックですが、本パックには専用Ansible role（`ansible/roles/zabbix_agent`相当）が無く、[要件定義書](00-requirements.md)の実装区分でいう「済(自動)」は`compose.zabbix.yaml`による`docker compose up -d`止まりです。そのため本書は、変更対象を次の3区分に分けて扱います。
 

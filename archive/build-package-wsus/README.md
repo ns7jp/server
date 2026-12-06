@@ -10,7 +10,7 @@
 
 **DCが1台の新ラボでは、先に[単一DCラボの代替手順](single-dc-lab-procedure.md)を選びます（NOT RUN）。** 以下の2DC設計をそのまま実行せず、開始条件・DNS・実行場所・試験の指定を補足手順で置き換えます。実値未確定なら`BLOCKED`で止め、既定2DC構成の実績や引き渡し判定を更新しません。
 
-構成・文体・厳格さは`docs/build-package/`にあるLinuxサーバー構築案件パックを踏襲します。本文書にある「設計値」と、実機で取得した「実績値」は分けて管理します。
+構成・文体・厳格さは`archive/build-package/`にあるLinuxサーバー構築案件パックを踏襲します。本文書にある「設計値」と、実機で取得した「実績値」は分けて管理します。
 
 | 案件 ID | 対象 | 現在の引き渡し判定 |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ flowchart LR
 
 ## 既存パックとの関係
 
-本パックは`docs/build-package/`の構成・文体・厳格さを踏襲しますが、次の3点が異なります。
+本パックは`archive/build-package/`の構成・文体・厳格さを踏襲しますが、次の3点が異なります。
 
 1. **既存ADドメインへの依存**: 本パックは[AD版パック](../build-package-ad/README.md)(案件ID`SM-AD-001`)が構築した既存ドメイン`corp.example.test`へメンバーサーバーとして参加する構成です。AD版パックが定義した組織単位(OU)構成(`_Tier0-Admins`、`Servers`、`Workstations`、`Employees`、`Groups`、`ServiceAccounts`の6OU)をそのまま利用し、`wsus-01`のコンピューターオブジェクトは既定の`Computers`コンテナではなく`Servers`OUへ配置します。AD版パック未完了の状態では本パックは開始できません。
 2. **「推奨だが対象外」を埋めるパック**: [Windows版パック](../build-package-windows/00-requirements.md)・[AD版パック](../build-package-ad/00-requirements.md)のパラメータシート/基本設計書には、いずれも「自動更新はWindows Updateから直接。実務ではWSUS/グループポリシー経由の集中管理を推奨するが、本パックの基準ではない」という一文があります。本パックは、この欠落を埋める5本目の案件パックです。

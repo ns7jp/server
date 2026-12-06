@@ -104,7 +104,7 @@ sudo usermod -aG docker "$(whoami)"
 
 ### 2.3 DOCKER-USER chainでのtrapper送信元制限
 
-**trapper(10051/tcp)の送信元制限はUFWでは設定しません。** DockerがPublishしたportはDockerが管理するiptablesの`DOCKER`/`FORWARD`chainを経由し、UFWが制御するhostの`INPUT`chainを経由しないため、`ufw allow`ルールは実際には効きません([`docs/security.md`](../security.md)、[ネットワーク設計・IPアドレス表](04-network-ip-plan.md#2-frontendとtrapperで設計思想が異なる理由本書の中心)参照)。代わりに、Docker自身が推奨する`DOCKER-USER`chainへ直接ルールを追加します。このchainはDockerデーモン起動時に自動作成されるため、**2.2節でDocker Engineを導入し、デーモンが起動した後に**この手順を実施します(`sudo docker compose version`が成功していれば、デーモンは起動済みです)。
+**trapper(10051/tcp)の送信元制限はUFWでは設定しません。** DockerがPublishしたportはDockerが管理するiptablesの`DOCKER`/`FORWARD`chainを経由し、UFWが制御するhostの`INPUT`chainを経由しないため、`ufw allow`ルールは実際には効きません([`archive/security.md`](../security.md)、[ネットワーク設計・IPアドレス表](04-network-ip-plan.md#2-frontendとtrapperで設計思想が異なる理由本書の中心)参照)。代わりに、Docker自身が推奨する`DOCKER-USER`chainへ直接ルールを追加します。このchainはDockerデーモン起動時に自動作成されるため、**2.2節でDocker Engineを導入し、デーモンが起動した後に**この手順を実施します(`sudo docker compose version`が成功していれば、デーモンは起動済みです)。
 
 ```bash
 sudo iptables -I DOCKER-USER -p tcp --dport 10051 -j DROP

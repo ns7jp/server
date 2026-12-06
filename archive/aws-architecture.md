@@ -163,5 +163,5 @@ productionは`certificate_arn`が必須で、Security GroupもHTTPS 443だけを
 
 現時点では実装していない、思いついている改善案。
 
-- ホスト外からの死活監視、メトリクス・ログの一元化（[docs/roadmap/external-probe-central-telemetry.md](roadmap/external-probe-central-telemetry.md)）
+- ホスト外からの死活監視、メトリクス・ログの一元化（[archive/roadmap/external-probe-central-telemetry.md](roadmap/external-probe-central-telemetry.md)）
 - NAT・EC2 の冗長化、公開 FQDN、WAF などの本番運用向け強化

@@ -92,7 +92,7 @@ groups:
         annotations:
           summary: "Sustained high CPU usage"
           description: "CPU usage has remained above 85 percent for ten minutes."
-          runbook_url: "https://github.com/ns7jp/server/blob/main/docs/incidents/cpu-high-drill.md"
+          runbook_url: "https://github.com/ns7jp/server/blob/main/archive/incidents/cpu-high-drill.md"
 
       - alert: LinuxNodeMemoryPressure
         expr: (1 - (node_memory_MemAvailable_bytes{job="linux-node"} / node_memory_MemTotal_bytes{job="linux-node"})) * 100 > 90

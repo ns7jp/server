@@ -4,7 +4,7 @@
 > **ゴール**: 12 個の文書を読む前に、案件パック全体の地図と、DHCP 特有の言い回しを頭に入れる
 > **所要時間の目安**: 20〜30 分（暗記ではなく、地図を持つことが目的）
 
-このディレクトリ（[`docs/build-package-dhcp/`](README.md)）には、要件定義から引き渡しまでの
+このディレクトリ（[`archive/build-package-dhcp/`](README.md)）には、要件定義から引き渡しまでの
 文書が 12 個並んでいます。検証用LANセグメント（`192.168.50.0/24`）向けに、
 新しいDHCPv4サーバー`dhcp-01`を**新規に**構築する案件と見立てたものです。
 
@@ -69,7 +69,7 @@
 - 5 本目: [Ansible自動化基盤版](../build-package-ansible/README.md)（`SM-ANS-001`）。
   どの案件でも使い回せる OS + コンテナランタイムの土台を作る案件
 
-`docs/build-package-dhcp/` は**6 本目**の案件パックで、案件 ID は `SM-DHCP-001` です。
+`archive/build-package-dhcp/` は**6 本目**の案件パックで、案件 ID は `SM-DHCP-001` です。
 本パックの後に[WSUS版](../build-package-wsus/README.md)（`SM-WSUS-001`）が追加され、
 現在このリポジトリの案件パックは全7本です。
 

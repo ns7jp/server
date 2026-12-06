@@ -8,7 +8,7 @@
 
 案件は「何を作るか決める → 設計する → 作る → 試験する → 報告して渡す」の順に進みます。工程ごとに書類が分かれるため、文書は00から11までの12個あります。番号は作られた順で、読む順とは一致しません。初めて読むときは、下の「最短レビュー順」に従ってください。
 
-構成・文体・厳格さは`docs/build-package/`にあるLinuxサーバー構築案件パックを踏襲します。本文書にある「設計値」と、実機で取得した「実績値」は分けて管理します。
+構成・文体・厳格さは`archive/build-package/`にあるLinuxサーバー構築案件パックを踏襲します。本文書にある「設計値」と、実機で取得した「実績値」は分けて管理します。
 
 | 案件 ID | 対象 | 現在の引き渡し判定 |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ flowchart LR
 
 ## Linux版との違い
 
-本パックは `docs/build-package/` の構成・文体・厳格さを踏襲しますが、対象が Windows Server であることに由来する次の3点が異なります。
+本パックは `archive/build-package/` の構成・文体・厳格さを踏襲しますが、対象が Windows Server であることに由来する次の3点が異なります。
 
 1. **単一ホスト完結ではなく2ホスト構成**: Linux版(`SM-LAB-001`)は監視スタックと監視対象アプリが同一VM上で完結する単一ホスト構成です。本パック(`SM-WIN-001`)は、既存の中央Linux監視host(論理名 `monitor-01`。詳細は[../build-package/03-parameter-sheet.md](../build-package/03-parameter-sheet.md))と、新規のWindows監視対象host(論理名 `monitor-win-01`)の2ホスト構成です。中央側の監視スタックは変更せず、既存基盤の監視対象ホストを1台追加する形を取ります。
 2. **Ansible role化はされたが実機実行実績が無く、手動PowerShell手順が中心**: Linux版は `ansible/playbooks/site.yml` によるほぼ全自動の構築です。本パックには`ansible/roles/common_windows`としてWindows対応roleのコードは追加されていますが、実機Windows Serverへの実行実績がゼロ件(Molecule等のCI検証も無し)のため、OS初期設定・Firewall・IIS・windows_exporter導入・バックアップ設定は、本パックのPowerShell手順による「済(手動)」が引き続き中心になります。対象ホストの初回コンピューター名設定・WinRM HTTPSリスナー有効化は、WinRM経由のAnsibleでは接続できない新規VMに対する作業であるため、このroleでも自動化できず引き続きコンソールからの手動作業が前提です。唯一の自動化経路は、中央host側の `ansible/roles/app/defaults/main.yml` の `app_node_exporter_targets` へWindowsホストのaddress/host/environmentを1行追加し `site.yml` を再適用する「済(自動)」だけです。この扱いの定義は各文書で共通して使います。

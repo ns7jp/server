@@ -2,7 +2,7 @@
 
 ## 1. 位置づけ
 
-一般的な変更区分と PR 運用は [`docs/change-management.md`](../change-management.md)を正本とします。本書はこの構築案件(案件ID `SM-WIN-001`、対象ホスト `monitor-win-01`)で「どの状態からどの状態へ変更し、どの条件で戻したか」を引き渡せる形で記録する案件固有の計画兼結果票です。
+一般的な変更区分と PR 運用は [`archive/change-management.md`](../change-management.md)を正本とします。本書はこの構築案件(案件ID `SM-WIN-001`、対象ホスト `monitor-win-01`)で「どの状態からどの状態へ変更し、どの条件で戻したか」を引き渡せる形で記録する案件固有の計画兼結果票です。
 
 Linux版([`08-change-rollback-plan.md`](../build-package/08-change-rollback-plan.md))はGitのcommit SHAを基準にAnsibleで再配備するロールバックですが、Windows対応Ansible role(`ansible/roles/common_windows`)はコードとしては追加済みであるものの実機Windows Serverへの実行実績がゼロ件(Molecule等のCI検証も無し)のため、Ansible基準の再配備によるロールバックはまだ実証できていません。本書は次の優先順位を正本とします。詳細は[詳細設計書](02-detailed-design.md)「バックアップ・ロールバック」節にも定義しています。
 

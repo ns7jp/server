@@ -4,7 +4,7 @@
 #
 # playbooks/foundation.yml（common + docker role）だけを対象ホストへ適用する
 # 専用inventory。監視アプリ(monitor group)やAD/Windows/Zabbixなど個別案件の
-# group_varsには依存しない。詳細は docs/build-package-ansible/README.md を参照。
+# group_varsには依存しない。詳細は archive/build-package-ansible/README.md を参照。
 all:
   children:
     foundation:

@@ -4,7 +4,7 @@
 > **ゴール**: 12 個の文書を読む前に、案件パック全体の地図と、Zabbix 特有の言い回しを頭に入れる
 > **所要時間の目安**: 20〜30 分（暗記ではなく、地図を持つことが目的）
 
-このディレクトリ（[`docs/build-package-zabbix/`](README.md)）には、文書が 12 個並んでいます。
+このディレクトリ（[`archive/build-package-zabbix/`](README.md)）には、文書が 12 個並んでいます。
 「新しいZabbixサーバーホストを構築する」案件に見立てた、要件定義から引き渡しまでの一式です。
 
 既存の中央監視基盤（Prometheus + Grafana + Loki + Alertmanager）は置き換えません。
@@ -61,7 +61,7 @@
   [AD版](../build-package-ad/README.md)（`SM-AD-001`）。
   その基盤へ監視対象や土台を追加する案件
 
-`docs/build-package-zabbix/`は**4 本目**の案件パックで、案件 ID は `SM-ZBX-001` です。
+`archive/build-package-zabbix/`は**4 本目**の案件パックで、案件 ID は `SM-ZBX-001` です。
 その後さらに3本（[Ansible自動化基盤版](../build-package-ansible/README.md) `SM-ANS-001`、
 [DHCP版](../build-package-dhcp/README.md) `SM-DHCP-001`、
 [WSUS版](../build-package-wsus/README.md) `SM-WSUS-001`）が追加され、

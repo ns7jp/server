@@ -4,7 +4,7 @@
 
 ## 1. 位置づけ
 
-一般的な変更区分と PR 運用は [`docs/change-management.md`](../change-management.md)を正本とします。本書はこの構築案件で「どの版からどの版へ変更し、どの条件で戻したか」を引き渡せる形で記録する案件固有の計画兼結果票です。
+一般的な変更区分と PR 運用は [`archive/change-management.md`](../change-management.md)を正本とします。本書はこの構築案件で「どの版からどの版へ変更し、どの条件で戻したか」を引き渡せる形で記録する案件固有の計画兼結果票です。
 
 この原本の実施欄は初期状態では `NOT RUN` です。実作業では `docs/evidence/YYYY-MM-DD-change-<ID>.md` へコピーし、実際の値と出力を記録します。
 

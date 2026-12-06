@@ -129,8 +129,8 @@ registry上のtag不変性まで保証するdigest固定ではありません。
 | blackbox scrape interval | 30 秒 | `deploy/prometheus/prometheus.yml` |
 | Prometheus retention | 35 日 | `compose.yaml` |
 | Loki retention | 720 時間（30 日） | `deploy/loki/loki-config.yml` |
-| 可用性 SLO | 99.5% / 30 日 | `docs/slo.md` |
-| latency SLO | p95 500 ms 未満 / 28 日 | `docs/slo.md` |
+| 可用性 SLO | 99.5% / 30 日 | `archive/slo.md` |
+| latency SLO | p95 500 ms 未満 / 28 日 | `archive/slo.md` |
 | backup schedule | 毎日 03:30（host timezone: Asia/Tokyo） | `ansible/roles/backup/defaults/main.yml` |
 | backup retention | 14 日 | `ansible/roles/backup/defaults/main.yml` |
 

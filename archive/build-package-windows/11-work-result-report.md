@@ -114,12 +114,12 @@ Windows版にはLinux版のような単一のcommit SHAで対象ホストの構�
 | 成果物 | 対象版 / 保存先 | 受領確認 |
 | --- | --- | --- |
 | 対象ホストの状態識別子(チェックポイント名 / `OsBuildNumber`) | `NOT SET` | NOT SET |
-| 設計・パラメータ | `docs/build-package-windows/` | NOT SET |
+| 設計・パラメータ | `archive/build-package-windows/` | NOT SET |
 | 中央inventory変更(フェーズ2有効化時) | 40桁commit SHA: `NOT SET` | NOT SET |
 | 試験結果・実行ログ | `NOT SET` | NOT SET |
 | ネットワーク実機検証結果票 | `NOT SET` | NOT SET |
 | 運用ランブック | [運用runbook索引](../../docs/runbooks/README.md) | NOT SET |
-| backup / restore手順 | [`docs/backup-restore.md`](../backup-restore.md) | NOT SET |
+| backup / restore手順 | [`archive/backup-restore.md`](../backup-restore.md) | NOT SET |
 | 変更 / rollback記録 | `NOT SET` | NOT SET |
 | 秘密値の受け渡し・再発行方法(証明書秘密鍵、ローカルAdministrator/ドメインアカウントのパスワード等) | 値そのものは記載しない | NOT SET |
 

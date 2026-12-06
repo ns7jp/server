@@ -37,7 +37,7 @@
 - [ ] [運用runbook索引](../../docs/runbooks/README.md)を確認した（WSUS固有の手順は本パックの[構築手順書](05-build-procedure.md)を正本とする）
 - [ ] 同期スケジュール（毎日01:00 Asia/Tokyo）と、承認状況をWSUSコンソールのレポート機能で確認する手順（レポート表示用ランタイムの追加インストールが必要な場合がある点を含む）を説明した
 - [ ] クリーンアップウィザード相当（`Invoke-WsusServerCleanup`、毎週日曜03:00 Asia/Tokyo）とバックアップ3点（SUSDB、コンテンツストア、IIS構成）の格納先（`NOT SET`）を確認した（SIT-07、SIT-08）
-- [ ] [変更・ロールバック計画兼記録票](08-change-rollback-plan.md)（一般ルールは[`docs/change-management.md`](../change-management.md)を正本とする）の流れを説明した
+- [ ] [変更・ロールバック計画兼記録票](08-change-rollback-plan.md)（一般ルールは[`archive/change-management.md`](../change-management.md)を正本とする）の流れを説明した
 
 ## 運用クイックリファレンス
 

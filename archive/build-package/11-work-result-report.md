@@ -98,10 +98,10 @@
 | 成果物 | 対象版 / 保存先 | 受領確認 |
 | --- | --- | --- |
 | 構成コード | 40 桁 commit SHA: `NOT SET` | NOT SET |
-| 設計・パラメータ | `docs/build-package/` | NOT SET |
+| 設計・パラメータ | `archive/build-package/` | NOT SET |
 | 試験結果・実行ログ | `NOT SET` | NOT SET |
 | 運用ランブック | `docs/runbooks/` | NOT SET |
-| backup / restore 手順 | `docs/backup-restore.md` | NOT SET |
+| backup / restore 手順 | `archive/backup-restore.md` | NOT SET |
 | 変更 / rollback 記録 | `NOT SET` | NOT SET |
 | 秘密値の受け渡し・再発行方法 | 値そのものは記載しない | NOT SET |
 

@@ -109,7 +109,7 @@ JSON 出力には `task_id`、`result`、`reasons`、`next_action`、`validation
 
 ## 検証
 
-リポジトリ直下では `node --test docs/work-completion/automation/gate.test.mjs` を実行します。GitHub Actions の `Work completion check` は Node.js 24で同じテストを実行します。実環境の合格やマージ許可を判定するworkflowではありません。
+リポジトリ直下では `node --test archive/work-completion/automation/gate.test.mjs` を実行します。GitHub Actions の `Work completion check` は Node.js 24で同じテストを実行します。実環境の合格やマージ許可を判定するworkflowではありません。
 
 `node --test gate.test.mjs` は、重大リスクと入力不備の優先順位、空ゲート、欠測、型、版の不一致、NA の根拠、予算と反復の境界、新しい証拠による終了保留、出力への不要な入力転載防止、実 CLI と架空入力 3 件を確認します。
 

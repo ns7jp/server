@@ -20,7 +20,7 @@
 | 復元元 | AWS Backup Vault の recovery point（v2.0 `backup` モジュールで日次取得）|
 | 復元先 | **新規 EC2**。旧 EC2 はフォレンジック保全のため当面残す |
 | 影響 | ダッシュボード / `/metrics` / アラートが復元完了まで停止 |
-| RTO 目標 | 60 分（[docs/backup-restore.md](../backup-restore.md)）|
+| RTO 目標 | 60 分（[archive/backup-restore.md](../backup-restore.md)）|
 | RPO 目標 | 24 時間（AWS Backup の日次プラン） |
 | 操作端末 | Linux / WSL、Terraform、AWS CLI v2、`jq`、`curl`、Ansible、`session-manager-plugin` |
 | SSM転送 | EC2と同じregionの専用S3 bucket。`inventory/aws_ec2.yml`へ実名を設定し、操作roleの利用権限を確認 |
@@ -260,7 +260,7 @@ aws ec2 describe-instance-status --instance-ids "$INSTANCE_ID" \
 aws ssm start-session --target "$INSTANCE_ID" || echo "SSM 不可"
 ```
 
-Slack 演習チャンネルへ検知投稿（[docs/incident-comms.md](../incident-comms.md) §2.1）。
+Slack 演習チャンネルへ検知投稿（[archive/incident-comms.md](../incident-comms.md) §2.1）。
 
 | 記録項目 | 内容 |
 | --- | --- |
@@ -353,7 +353,7 @@ RECOVERY_POINT_STATUS=$(jq -r '.Status' .artifacts/d2-recovery-point-recheck.jso
 [[ "$RECOVERY_POINT_STATUS" == "COMPLETED" || "$RECOVERY_POINT_STATUS" == "AVAILABLE" ]]
 ```
 
-EBS のスナップショットを別ルートで使う場合は [docs/backup-naming.md](../backup-naming.md)
+EBS のスナップショットを別ルートで使う場合は [archive/backup-naming.md](../backup-naming.md)
 の検索コマンドを使う。
 
 ## 6. 復元ジョブの開始（15 分）
@@ -681,5 +681,5 @@ Cost Explorerは反映遅延があるため、翌日にもstaging tagとrestore 
 
 - [AWS Backup ベストプラクティス](https://docs.aws.amazon.com/aws-backup/latest/devguide/best-practices.html)
 - [Google SRE Book — Chapter 26: Data Integrity](https://sre.google/sre-book/data-integrity/)
-- 設計書: [docs/backup-restore.md](../backup-restore.md)
-- AWS 構成: [docs/aws-architecture.md](../aws-architecture.md)
+- 設計書: [archive/backup-restore.md](../backup-restore.md)
+- AWS 構成: [archive/aws-architecture.md](../aws-architecture.md)

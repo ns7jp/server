@@ -272,4 +272,4 @@ ansible-playbook -i inventory/foundation.local.yml playbooks/foundation.yml
 4. ステージングで実適用、`verify.yml` を流す
 5. 本番に対して同じ手順を実施し、以後は手動変更を禁止
 
-`docs/deployment.md` の手順で構築されたホストでも、`server_monitor_install_dir`（既定 `/opt/server-monitor`）を合わせれば本プレイブックでそのまま管理対象にできる。
+`archive/deployment.md` の手順で構築されたホストでも、`server_monitor_install_dir`（既定 `/opt/server-monitor`）を合わせれば本プレイブックでそのまま管理対象にできる。

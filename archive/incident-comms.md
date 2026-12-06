@@ -65,7 +65,7 @@ RTO 目標: <分>  RPO 目標: <時間>
 :memo: [POSTMORTEM] resolved (HH:MM:SS JST)
 RTO 実績: <分> (目標 <分>)
 RPO 実績: <時間> (目標 <時間>)
-タイムライン: <docs/drill-logs/... or docs/incidents/...>
+タイムライン: <docs/drill-logs/... or archive/incidents/...>
 改善アクション: <件数、担当、期限>
 ```
 
@@ -86,7 +86,7 @@ D-2（ホスト障害復旧演習）はまだ実施していない。以下は�
 :test_tube: [DRILL] D-2 ホスト障害 開始
 時刻: YYYY-MM-DD HH:MM:SS JST
 環境: staging
-シナリオ: docs/roadmap/D-2-host-failure.md
+シナリオ: archive/roadmap/D-2-host-failure.md
 実施者: @shimada
 RTO 目標: 60 分  RPO 目標: 24 時間
 スレッドで時系列を残します。
@@ -109,4 +109,4 @@ HH:MM:SS :memo: RTO 実績 <分> / 目標 60 分。ログを docs/drills/logs/YY
 - 演習テンプレート: [docs/drill-template.md](../docs/drill-template.md)
 - 演習一覧: [docs/drills/README.md](../docs/drills/README.md)
 - ランブック一覧: [docs/runbooks/](../docs/runbooks/)
-- 命名規則: [docs/backup-naming.md](backup-naming.md)
+- 命名規則: [archive/backup-naming.md](backup-naming.md)

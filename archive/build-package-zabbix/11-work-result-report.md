@@ -113,12 +113,12 @@
 | 成果物 | 対象版 / 保存先 | 受領確認 |
 | --- | --- | --- |
 | 構成コード | 40桁commit SHA: `NOT SET` | NOT SET |
-| 設計・パラメータ | `docs/build-package-zabbix/` | NOT SET |
+| 設計・パラメータ | `archive/build-package-zabbix/` | NOT SET |
 | Frontend設定のexport(Host / Template / Trigger / Action XML) | `NOT SET` | NOT SET |
 | 試験結果・実行ログ | `NOT SET` | NOT SET |
 | ネットワーク実機検証結果票 | `NOT SET` | NOT SET |
 | 運用ランブック | [運用runbook索引](../../docs/runbooks/README.md) | NOT SET |
-| backup / restore手順 | [`docs/backup-restore.md`](../backup-restore.md)、[パラメータシート](03-parameter-sheet.md)の監視設定値節 | NOT SET |
+| backup / restore手順 | [`archive/backup-restore.md`](../backup-restore.md)、[パラメータシート](03-parameter-sheet.md)の監視設定値節 | NOT SET |
 | 変更 / rollback記録 | `NOT SET` | NOT SET |
 | 秘密値の受け渡し・再発行方法(DBパスワード、Slack bot token、Zabbix Admin新パスワード) | 値そのものは記載しない | NOT SET |
 

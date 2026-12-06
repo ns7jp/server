@@ -41,7 +41,7 @@
 - [ ] [運用runbook索引](../../docs/runbooks/README.md)を確認した（Windows固有の手順は本パックの[構築手順書](05-build-procedure.md)を正本とする）
 - [ ] サービス停止復旧演習（WIT-08、D-1相当）を実施し、RTOを記録した
 - [ ] バックアップ日時（毎日03:30 Asia/Tokyo）、保持世代（14日）、復元手順（WIT-09）を確認した
-- [ ] [変更・ロールバック計画兼記録票](08-change-rollback-plan.md)（一般ルールは[`docs/change-management.md`](../change-management.md)を正本とする）の流れを説明した
+- [ ] [変更・ロールバック計画兼記録票](08-change-rollback-plan.md)（一般ルールは[`archive/change-management.md`](../change-management.md)を正本とする）の流れを説明した
 
 ## 運用クイックリファレンス
 
@@ -64,7 +64,7 @@
 | 構築手順 | [構築手順書](05-build-procedure.md) |
 | 試験仕様・結果票 | [試験仕様書・結果票](06-test-specification.md) |
 | runbook一覧 / 共通前提 | [運用runbook索引](../../docs/runbooks/README.md) |
-| backup / restore一般ルール | [`docs/backup-restore.md`](../backup-restore.md) |
+| backup / restore一般ルール | [`archive/backup-restore.md`](../backup-restore.md) |
 | 変更 / rollback | [変更・ロールバック計画兼記録票](08-change-rollback-plan.md) |
 | network 調査 | [ネットワーク実機検証手順](09-network-validation-procedure.md) |
 

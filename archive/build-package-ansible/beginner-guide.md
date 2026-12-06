@@ -4,7 +4,7 @@
 > **ゴール**: 12個の文書を読む前に、案件パック全体の地図と、Ansibleの設計を覚えるための5つの概念を頭に入れる
 > **所要時間の目安**: 30〜40分（暗記ではなく、地図と概念のセットを持ち帰ることが目的）
 
-このディレクトリ（[`docs/build-package-ansible/`](README.md)）には、文書が12個並んでいます。**監視アプリではなく、Ansibleの構築コードそのもの**（`common` role + `docker` role + それを組み合わせる`foundation.yml`）を1つの小規模な構築案件と見立てて、要件定義から引き渡しまでを一式そろえたものです。
+このディレクトリ（[`archive/build-package-ansible/`](README.md)）には、文書が12個並んでいます。**監視アプリではなく、Ansibleの構築コードそのもの**（`common` role + `docker` role + それを組み合わせる`foundation.yml`）を1つの小規模な構築案件と見立てて、要件定義から引き渡しまでを一式そろえたものです。
 
 すでに[Linux版パックの初心者ガイド](../build-package/beginner-guide.md)を読んでいる場合、12文書の並び方や用語（`NFR`、`Gate`、`NOT RUN`など）はほぼ共通です。この文書は**重複を避け、Ansible版パックに固有の内容**（なぜこのパックが必要か、Ansibleの設計をどう覚えるか）に絞って説明します。まだLinux版を読んでいない場合は、先に[Linux版の初心者ガイド](../build-package/beginner-guide.md)を読むことをおすすめします。
 

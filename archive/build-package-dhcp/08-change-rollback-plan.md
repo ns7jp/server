@@ -4,7 +4,7 @@
 
 ## 1. 位置づけ
 
-一般的な変更区分と PR 運用は [`docs/change-management.md`](../change-management.md)を正本とします。本書はこの構築案件（`SM-DHCP-001`）で「どの値からどの値へ変更し、どの条件で戻したか」を引き渡せる形で記録する案件固有の計画兼結果票です。
+一般的な変更区分と PR 運用は [`archive/change-management.md`](../change-management.md)を正本とします。本書はこの構築案件（`SM-DHCP-001`）で「どの値からどの値へ変更し、どの条件で戻したか」を引き渡せる形で記録する案件固有の計画兼結果票です。
 
 この原本の実施欄は初期状態ですべて `NOT RUN` / `NOT SET` です。[Linux版](../build-package/08-change-rollback-plan.md)には実測記録（使い捨てrunner上でのGit-modeロールバック）へのリンクがありますが、本書（DHCP版）には現時点で採録済みの実測記録が**1件もありません**。理由は[要件定義書](00-requirements.md)・[試験仕様書・結果票](06-test-specification.md)と同じで、`dhcp_server` roleは実装済みでローカルでの`ansible-lint --offline`（production profile）とAnsible構文チェックはPASSしていますが、対象ホストへの実適用そのものがまだ行われていないため、変更・ロールバックを実際に試す前提となる初回構築がまだ存在しないからです。
 

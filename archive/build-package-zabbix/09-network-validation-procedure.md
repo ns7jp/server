@@ -4,7 +4,7 @@
 
 ## 1. 目的と証跡の境界
 
-新規の Zabbix サーバーホスト `zbx-01`（Ubuntu Server 24.04 LTS、`compose.zabbix.yaml` による Zabbix 7.0 LTS 構築）を対象に、IP/CIDR、名前解決、経路、待受 port、HTTP、trapper 疎通、packet、firewall を順に確認します。監視対象ホスト `monitor-01` は既存の[`docs/build-package/`](../build-package/README.md)（案件ID `SM-LAB-001`）で構築済みであり、その基本的な NIC / DNS / UFW は[Linux版のネットワーク実機検証手順](../build-package/09-network-validation-procedure.md)で確認する対象です。本書はそれを重複して検証せず、`monitor-01` を「新しく追加される trapper 送信元」として扱います。
+新規の Zabbix サーバーホスト `zbx-01`（Ubuntu Server 24.04 LTS、`compose.zabbix.yaml` による Zabbix 7.0 LTS 構築）を対象に、IP/CIDR、名前解決、経路、待受 port、HTTP、trapper 疎通、packet、firewall を順に確認します。監視対象ホスト `monitor-01` は既存の[`archive/build-package/`](../build-package/README.md)（案件ID `SM-LAB-001`）で構築済みであり、その基本的な NIC / DNS / UFW は[Linux版のネットワーク実機検証手順](../build-package/09-network-validation-procedure.md)で確認する対象です。本書はそれを重複して検証せず、`monitor-01` を「新しく追加される trapper 送信元」として扱います。
 
 本書の確認は 2 方向で構成します。
 
@@ -171,7 +171,7 @@ SYN のみ見えて応答がなければ zbx-01 側の listener / `DOCKER-USER` 
 
 ## 11. ZNW-08: UFW と DOCKER-USER chain
 
-UFW と `DOCKER-USER` iptables chain は守備範囲が異なるため、分けて確認します。**UFWはDockerが`ports:`で公開したportを経由しないため、trapper(10051/tcp)の送信元制限はUFWのコマンドでは確認できません**([`docs/security.md`](../security.md)、[ネットワーク設計・IPアドレス表](04-network-ip-plan.md)参照)。
+UFW と `DOCKER-USER` iptables chain は守備範囲が異なるため、分けて確認します。**UFWはDockerが`ports:`で公開したportを経由しないため、trapper(10051/tcp)の送信元制限はUFWのコマンドでは確認できません**([`archive/security.md`](../security.md)、[ネットワーク設計・IPアドレス表](04-network-ip-plan.md)参照)。
 
 ```bash
 # UFW: SSH(22/tcp)などDockerが公開していないportの既定deny incoming運用を確認

@@ -84,10 +84,10 @@ curl -fsS --get --data-urlencode 'query=up{job="blackbox"}' \
    その間に発生したインシデントを Loki / Prometheus の履歴から **後追い** で洗う。
 2. 同一原因の再発を防ぐため、設定の lint や CI 検証（`amtool check-config` を CI に
    追加するなど）を強化する。
-3. 月次レビュー（`docs/roadmap/slo-reviews/`）に「アラート到達 SLO」の達成状況として記録する。
+3. 月次レビュー（`archive/roadmap/slo-reviews/`）に「アラート到達 SLO」の達成状況として記録する。
 
 ## 参考
 
-- SLO 定義: [docs/slo.md](../../archive/slo.md)
+- SLO 定義: [archive/slo.md](../../archive/slo.md)
 - 監視構成: [docs/architecture.md](../architecture.md)
 - 対応する演習スクリプト（D-9 通知経路断）: [scripts/drills/d9-alertmanager-down.sh](../../scripts/drills/d9-alertmanager-down.sh)

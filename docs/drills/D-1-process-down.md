@@ -15,12 +15,12 @@
 | RPO 目標 | **0**（メトリクス欠損は scrape 間隔以内に収まる） |
 | 想定対象 | `app` コンテナ。応用で `nginx` / `prometheus` / `loki` も同じ手順 |
 | 関連ランブック | [docs/runbooks/service-down.md](../runbooks/service-down.md) |
-| 関連 SLO | 可用性 99.5%（[docs/slo.md](../../archive/slo.md)）|
+| 関連 SLO | 可用性 99.5%（[archive/slo.md](../../archive/slo.md)）|
 
 ## 2. 事前準備
 
 1. `docker compose ps` でスタックが healthy であることを確認
-2. Slack 演習チャンネルでキックオフを宣言（[docs/incident-comms.md](../../archive/incident-comms.md)）
+2. Slack 演習チャンネルでキックオフを宣言（[archive/incident-comms.md](../../archive/incident-comms.md)）
 3. Grafana の `Server Monitor SLO` ダッシュボードを別タブで開いておく
 4. 復旧手順とランブック URL を手元に開く
 
