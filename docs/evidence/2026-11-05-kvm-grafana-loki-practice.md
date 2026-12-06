@@ -67,4 +67,4 @@ AIからの設問に、本人は次のように回答しました。手順と説
 
 **この回で確認したのは、案内に沿ったGrafanaの数値表示、目印付きNginxログのLoki検索、本人による役割の説明と最終状態です。**
 
-[証跡台帳](README.md) / [初心者向け学習ガイド](../beginner-learning-guide.md)
+[証跡台帳](README.md) / [初心者向け学習ガイド](../../archive/beginner-learning-guide.md)

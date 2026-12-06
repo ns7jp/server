@@ -191,7 +191,7 @@ Ubuntu標準aptアーカイブだけで完結する範囲（SSH強化、UFW、DO
 | 手元 VM に Ansible で基盤を構築したか | [2026-09-04 Ubuntu](2026-09-04-ansible-foundation-build.md)と[AlmaLinux](2026-09-04-ansible-foundation-el9-build.md)。`foundation.yml` の `common` / `docker` role が対象。監視全体の `site.yml` は別 |
 | AlmaLinux は新規・最小公開で検証したか | 上の AlmaLinux 記録は再利用 VM。role 適用・冪等性を確認したが、新規構築・最小公開の受け入れ証跡には未到達 |
 | AD・DHCP 等の個別案件を確認したい | 下表の各日付付き結果票で環境・対象 ID・未実施を確認。主ラボの実績と合算しない |
-| 自分も同じことができるか | [初心者実習](../beginner-learning-guide.md)を実行し、[自分用の記録](templates/beginner-practice-record.md)に実結果を残して確認する |
+| 自分も同じことができるか | [初心者実習](../../archive/beginner-learning-guide.md)を実行し、[自分用の記録](templates/beginner-practice-record.md)に実結果を残して確認する |
 
 この 2026-09-05 の整理は文書の案内更新です。新しい Linux / Docker / Ansible 実機試験を実施した記録ではありません。
 
@@ -272,7 +272,7 @@ main `5480662`、common / docker role の el9 scenario ともに成功）。
 | ネットワーク切り分けの一次メモ | ✅ [2026-08-21](2026-08-21-network-firstlook.md)：公開port不成立を切り分け。2026-08-22に内部segmentを維持した`host-access`構成へ修正し、E2Eでloopback bind / namespace遮断 / SSH tunnelを確認 |
 | ephemeral VM の network / UFW | ✅ [2026-08-22](2026-08-22-full-stack-e2e.md)：`NW-01〜09` / `IT-12` / `ST-01,04` PASS |
 | 監視サーバー1台がN台をscrapeする実演 | ✅ [2026-08-25](https://github.com/ns7jp/server/actions/runs/32816412328)：`full-stack-e2e` の ephemeral VM 上で、2台目の node_exporter を実行時に internal network へ attach し、Prometheus が名前解決だけで `up=1` に切り替わることを `run-full-stack.sh` 内 ID `IT-13` として実測（main `774d71c`） |
-| 独立した管理端末・対象hostでの network / UFW | ❌ **NOT RUN**（[手順](../build-package/09-network-validation-procedure.md)と[結果票テンプレート](templates/network-host-validation.md)のみ） |
+| 独立した管理端末・対象hostでの network / UFW | ❌ **NOT RUN**（[手順](../../archive/build-package/09-network-validation-procedure.md)と[結果票テンプレート](templates/network-host-validation.md)のみ） |
 | AD DC（`ad-dc01`）の構築・試験 AUT-01〜04 / AIT-01〜08,10,11 / AST-01〜08 | ✅ [2026-09-01〜02](2026-09-01-ad-build-validation.md)：フォレスト作成、OU/パスワードポリシー、System Stateバックアップ、ADごみ箱復元、サービス停止復旧(RTO 0.9秒)、再実行安全性、LDAP署名/SMBv1/監査/特権グループ/Firewall を実機で **22/22 PASS**。AIT-09(中央Prometheus scrape)は**BLOCKED**。AUT-01で手順書のコードブロック1件の構文誤りを発見し修正 |
 | AD DC 2台目追加とレプリケーション実測 | ✅ [2026-09-03](2026-09-03-ad-second-dc-replication.md)：`ad-dc02` を追加し、NTDS 複製 5 パーティション失敗 0、SYSVOL 初期同期成功、**サイト内レプリケーション遅延 17.8 秒**を実測。**FSMO 移譲**でフォレストレベル2役割を dc02 へ分離（0.238秒、両DCの認識一致・複製双方向を確認）。dc02 を要塞化し、**GPO 化したセキュリティ設定 3 件が新規 DC へ自動継承されること**を検証（LAB-12 の是正が正しかったことの実証）。その過程で、dc01 の SYSVOL から `scripts` フォルダーと Default Domain Policy（DDP）の `gpt.ini`・`GptTmpl.inf` が欠けていたこと（**いずれも単一 DC では無症状**、`gpt.ini` の欠損は GPO が 1 件も適用されない状態）を発見（LAB-16〜22）。欠損の原因は、前日の System State 復元を唯一の DC なのに `-authsysvol`（SYSVOL の権威復元）なしで実行したことが最有力の仮説で、DFSR の退避フォルダー（`DfsrPrivate`）やイベントは確認しておらず未確定。行った対処は `scripts` の作成と `gpt.ini` の手書き再作成による**応急処置**で、GPO の適用は再開したが、パスワードポリシーの正本である DDP の `GptTmpl.inf` は**欠けたまま**（正規の復旧は `Restore-GPO` または `dcgpofix` で、未実施。2026-09-28 訂正）。日次バックアップのスケジュール実行が実際に動作していたことも確認（`LastTaskResult: 0`、ただし実行時刻は起動後キャッチアップ、所要は負荷競合で 24分→64分）。**dc02 のフェーズ1相当設定も完了**（要塞化・windows_exporter 0.31.8・System State バックアップ 27分4秒） |
 | AD DC 1台停止時の可用性試験 | ✅ [2026-09-03](2026-09-03-ad-dc-outage-drill.md)：`ad-dc01`（ドメインレベル3役割の保持DC）を計画停止し、`ad-dc02` 単独での継続性を実測。**DNS・LDAP・Kerberos・GC・新規オブジェクト作成は継続**、**PDCエミュレータ/RIDマスター固有の操作（GPMC等）のみ縮退**（RPCタイムアウト27秒。`-Server`明示指定で回避可能）。dc01復帰後、**ディレクトリ完全収束まで18分31秒**（サービス復旧は4分51秒）。DNSサービス復旧だけでは複製が自然収束せず`repadmin /syncall`による強制再同期が必要だったこと（LAB-23）を発見・記録 |
@@ -297,7 +297,7 @@ main `5480662`、common / docker role の el9 scenario ともに成功）。
 | 構成commit / 設定rollback rehearsal | ✅ [2026-08-23](2026-08-23-change-CI-GIT-ROLLBACK.md)：使い捨てUbuntu runnerでcandidate `84e1492`からmain `59aa88e`へGit-mode rollbackを実測。永続hostでは**NOT RUN** |
 | ホストの再起動・24h / 72h確認 | ⚠ [新しいローカルHyper-VラボのAI実行](2026-09-28-new-hyperv-lab-operations.md)：OS再起動後33項目成功。24h試験は欠測・時刻不一致と本人の終了指示により未完了・未合格、72hは `NOT RUN`。今回の専用点検は下記の正式な受け入れ試験全体とは別 |
 | 引き渡し対象hostの受け入れ試験 | ❌ **NOT RUN**（[`acceptance-check.sh`](../../scripts/ops/acceptance-check.sh) が試験IDに対応した結果票を生成する。対象host 1台があれば実行できる） |
-| [試験仕様書](../build-package/06-test-specification.md)の2026-08-19結果 | ⚠ **日付付き履歴**: [11/21 PASS、残り NOT RUN](2026-08-19-build-validation.md)。現在のcoverageは下表で別管理 |
+| [試験仕様書](../../archive/build-package/06-test-specification.md)の2026-08-19結果 | ⚠ **日付付き履歴**: [11/21 PASS、残り NOT RUN](2026-08-19-build-validation.md)。現在のcoverageは下表で別管理 |
 
 > **この証跡が示す範囲を広げて解釈しない。** 2026-08-22 E2Eと2026-08-23 Git-mode
 > rollbackはGitHub-hosted runner内の自動実測です。独立した管理端末、複数host、組織DNS、
@@ -376,7 +376,7 @@ PostgreSQL がこう返すはず」という想定**であり、確認できた�
 
 ## 試験IDと現在の証跡の対応
 
-[試験仕様書](../build-package/06-test-specification.md)は未指定の引き渡し対象host向け原本なので、
+[試験仕様書](../../archive/build-package/06-test-specification.md)は未指定の引き渡し対象host向け原本なので、
 初期値`NOT RUN`を上書きしません。次は、別の日付付き証跡がどの受入条件を確認したかの索引です。
 
 | 試験ID | 現在の証跡 | 境界 |
@@ -403,7 +403,7 @@ repository内で完結する構成commit / 設定rollback rehearsalは採録済�
 | ローカル Python / 成果物検査 | `tests/` | [2026-08-27: 149 tests PASS + 静的検査](2026-08-27-local-static-validation.md)。[2026-08-11: 14 tests PASS](2026-08-11-local-code-validation.md)は履歴 |
 | Compose / Prometheus / Loki / Alloy 設定 | `compose.yaml`、`deploy/`、`python-check.yml` | [2026-08-18: Linux(WSL2)上での起動・Grafana実画面・Lokiログ検索を採録](2026-08-18-local-observability.md)。2026-09-08: 本人の手元VM `lab-base01` での部分構成（[5サービスの数値監視](2026-09-08-lab-base01-monitoring-practice.md)・[6サービスのLokiログ検索](2026-09-08-lab-base01-loki-practice.md)・[Loki単独の同一VM内の別ボリューム復元](2026-09-08-lab-base01-restore-practice.md)。本人がAIの案内で操作） |
 | Ansible roles | `ansible/`、`ansible-check.yml` | 構文・lint 検証に加え、[2026-08-17: 4 ロールの `molecule test` 完走](2026-08-17-molecule.md)（create → converge → idempotence → verify）。[実行手順](molecule-via-github-actions.md) |
-| Ansible full site E2E | `full-stack-e2e.yml`、`scripts/e2e/run-full-stack.sh` | [2026-08-22実測](2026-08-22-full-stack-e2e.md) / [実行・証跡採録手順](../e2e-validation.md) |
+| Ansible full site E2E | `full-stack-e2e.yml`、`scripts/e2e/run-full-stack.sh` | [2026-08-22実測](2026-08-22-full-stack-e2e.md) / [実行・証跡採録手順](../../archive/e2e-validation.md) |
 | Terraform AWS 構成 | `terraform/`、`terraform-check.yml` | `terraform plan/apply/destroy` と Cost Explorer 実測は**NOT RUN** |
 | SLO / 復旧演習 | `docs/slo.md`、`docs/drills/`、`scripts/drills/` | D-1は[2026-08-19: RTO 13秒](../drills/logs/2026-08-19-D-1.md) / [2026-08-22 E2E: RTO 1秒](2026-08-22-full-stack-e2e.md) / [2026-09-08 lab-base01: HTTP復帰2秒](2026-09-08-lab-base01-d1-practice.md)（本人がAIの案内で操作、1回の計測）。D-2は**NOT RUN** |
 | 外部 probe / 中央 telemetry | `docs/roadmap/external-probe-central-telemetry.md` | 外部 probe と中央保存先の実測は未収録 |
@@ -461,8 +461,8 @@ repository内で完結する構成commit / 設定rollback rehearsalは採録済�
 | AD DC 実ホスト network / Firewall | [templates/network-host-validation-ad.md](templates/network-host-validation-ad.md)（[記入済み例: 2026-09-01](2026-09-01-network-host-validation-ad.md)） |
 | DHCPサーバー実ホスト network / Firewall | [templates/network-host-validation-dhcp.md](templates/network-host-validation-dhcp.md)（記入済み例: [2026-09-04（コンテナ内bridge版）](2026-09-04-network-host-validation-dhcp.md)、[2026-09-04（netnsラボ版）](2026-09-04-network-host-validation-dhcp-netns-lab.md)） |
 | 仮説 → コマンド → 結果 → 学び | [templates/troubleshooting-worklog.md](templates/troubleshooting-worklog.md)（[記入例](templates/troubleshooting-worklog-example.md)あり） |
-| 独立再現（支援区分 `independent`） | [templates/independent-rerun.md](templates/independent-rerun.md)（進め方は[独立再現の手引き](../independent-rerun-guide.md)。記入済み記録は現時点で **0 件**） |
-| 作業結果・引き渡し報告 | [../build-package/11-work-result-report.md](../build-package/11-work-result-report.md) |
+| 独立再現（支援区分 `independent`） | [templates/independent-rerun.md](templates/independent-rerun.md)（進め方は[独立再現の手引き](../../archive/independent-rerun-guide.md)。記入済み記録は現時点で **0 件**） |
+| 作業結果・引き渡し報告 | [../build-package/11-work-result-report.md](../../archive/build-package/11-work-result-report.md) |
 | D-1 プロセスダウン | [../drills/logs/TEMPLATE-D-1-process-down.md](../drills/logs/TEMPLATE-D-1-process-down.md) |
 | D-2 ホスト障害復旧 | [../drills/logs/TEMPLATE-D-2-host-failure.md](../drills/logs/TEMPLATE-D-2-host-failure.md) |
 
@@ -470,7 +470,7 @@ repository内で完結する構成commit / 設定rollback rehearsalは採録済�
 
 **必要な環境が軽い順**に進める。
 
-1. **[Full-stack Ansible E2Eを実行する](../e2e-validation.md)** — ブラウザのみ・使い捨てUbuntu runner。
+1. **[Full-stack Ansible E2Eを実行する](../../archive/e2e-validation.md)** — ブラウザのみ・使い捨てUbuntu runner。
    新規構築、冪等性、runtime/network、D-1、restoreを一つのartifactへまとめる。
 2. **[Molecule を GitHub Actions で実行する](molecule-via-github-actions.md)** — ブラウザのみ・15 分。
    手元に Linux も Docker も要らない。現時点で最も着手コストが低い実行証跡。
@@ -479,7 +479,7 @@ repository内で完結する構成commit / 設定rollback rehearsalは採録済�
    その実績が本台帳に反映されていないことがある。**新しく実行するのではなく、既にある結果を拾う作業**。
 4. **[ローカル証跡採録ガイド](local-evidence-quickstart.md)** — Linux + Docker（WSL2 可）・1 晩。
    Grafana dashboard、Loki / Alloy ログ検索、Alertmanager 通知、D-1 復旧演習を採録する。
-5. 動画化する場合は [2〜3 分デモ収録ガイド](../demo-capture-guide.md) を使う。
+5. 動画化する場合は [2〜3 分デモ収録ガイド](../../archive/demo-capture-guide.md) を使う。
 
 > 1 は使い捨てhost上で起動・疎通・復旧時間まで測る自動実測ですが、GitHub-hosted
 > runner内に範囲を限定した証跡です。長期稼働host、実管理端末、組織DNS、cloud firewallの
@@ -487,6 +487,6 @@ repository内で完結する構成commit / 設定rollback rehearsalは採録済�
 > 台帳には実行環境と対象commitを併記します。
 
 外部 probe と中央 telemetry の設計は
-[外部 probe / 中央 telemetry 設計](../roadmap/external-probe-central-telemetry.md) にまとめる。
+[外部 probe / 中央 telemetry 設計](../../archive/roadmap/external-probe-central-telemetry.md) にまとめる。
 
 現時点で空の欄があるのは未検証を意味する。実測値は、実際に実行した PR でのみ追加する。

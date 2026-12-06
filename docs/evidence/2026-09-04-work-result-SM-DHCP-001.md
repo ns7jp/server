@@ -1,6 +1,6 @@
 # 作業結果・引き渡し報告書 — SM-DHCP-001（2026-09-04 記入版）
 
-[原本](../build-package-dhcp/11-work-result-report.md)をコピーし、AI支援セッションのサンドボックスコンテナ上での`dhcp_server` role実測結果を記入したものです。この報告は本パックの正本（VM/実機での実演）ではなく、それを補う追加証跡であることに注意してください。範囲の詳細は[構築・試験結果票](2026-09-04-dhcp-build-validation.md)の「この証跡が示す範囲」を参照してください。
+[原本](../../archive/build-package-dhcp/11-work-result-report.md)をコピーし、AI支援セッションのサンドボックスコンテナ上での`dhcp_server` role実測結果を記入したものです。この報告は本パックの正本（VM/実機での実演）ではなく、それを補う追加証跡であることに注意してください。範囲の詳細は[構築・試験結果票](2026-09-04-dhcp-build-validation.md)の「この証跡が示す範囲」を参照してください。
 
 ## 1. 文書・作業管理
 
@@ -55,7 +55,7 @@
 | 構築・結合試験（DIT） | 11 | 9 | 0 | 1（DIT-01、非systemdタスクは実測PASS相当） | 1（DIT-10） | 同上 |
 | セキュリティ試験（DST） | 6 | 2 | 0 | 3（DST-01/03/05） | 1（DST-04） | 同上 |
 | ネットワーク実機検証（DNW） | 9 | 7 | 0 | 1（DNW-07） | 1（DNW-03） | 同上 |
-| 合計（必須31 ID） | 31 | 22 | 0 | 6 | 3 | [試験仕様書・結果票](../build-package-dhcp/06-test-specification.md) |
+| 合計（必須31 ID） | 31 | 22 | 0 | 6 | 3 | [試験仕様書・結果票](../../archive/build-package-dhcp/06-test-specification.md) |
 
 **DHCPプロトコル動作とAnsible roleの機能面（DUT-01〜03/05、DIT-01〜09/11、DST-02/06、DNW-01/02/04〜06/08/09）は22/22実測`PASS`。** 残るBLOCKED/NOT RUNは、このサンドボックス環境に実systemd・AppArmor・journald・`monitor-01`が無いこと、および安全上の理由で`common` roleを適用しなかったことに起因する。役割・playbookの実装上の欠陥は見つかっていない。
 
@@ -66,7 +66,7 @@
 | OS / kernel | Ubuntu Server 24.04 LTS | Ubuntu 24.04.4 LTS、kernel `6.18.44-fc-v24` | 差異なし（同一メジャーバージョン） |
 | `dhcp-01`静的IP | `192.168.50.5/24` | `192.168.50.5/24`（veth手動設定） | 差異なし |
 | isc-dhcp-serverパッケージversion | 設計はversion固定なし（`isc-dhcp-server`パッケージ名のみ指定） | `4.4.3-P1-4ubuntu2`（noble/universe） | 差異なし |
-| DHCPプール・予約・オプション値 | [パラメータシート](../build-package-dhcp/03-parameter-sheet.md)参照 | 最終状態はすべて設計値と一致（プール`100-200`、lease `43200`/`86400`、DNS/gateway/domain-name） | 差異なし（検証中一時的に縮小プール・短縮lease時間を使用したが、試験後に復元） |
+| DHCPプール・予約・オプション値 | [パラメータシート](../../archive/build-package-dhcp/03-parameter-sheet.md)参照 | 最終状態はすべて設計値と一致（プール`100-200`、lease `43200`/`86400`、DNS/gateway/domain-name） | 差異なし（検証中一時的に縮小プール・短縮lease時間を使用したが、試験後に復元） |
 | port / firewall | UFW default deny、UDP67限定許可 | UFW `inactive`（未適用） | `common` role未適用（安全上の理由）。BLOCKED、承認された既知の差異 |
 
 ## 6. 障害・課題・再試験
@@ -82,7 +82,7 @@
 
 | リスク | 影響 | 対応方針 |
 | --- | --- | --- |
-| VM/実機（正本）での構築・DORA実演が未実施 | 本証跡はDHCP機能面の代替検証にとどまり、本パックの完了条件（[README](../build-package-dhcp/README.md)の完了の定義）は満たしていない | [10-host-bringup-and-acceptance.md](../build-package-dhcp/10-host-bringup-and-acceptance.md)の手順でVM/実機を用意し、正本の検証を別途実施する |
+| VM/実機（正本）での構築・DORA実演が未実施 | 本証跡はDHCP機能面の代替検証にとどまり、本パックの完了条件（[README](../../archive/build-package-dhcp/README.md)の完了の定義）は満たしていない | [10-host-bringup-and-acceptance.md](../../archive/build-package-dhcp/10-host-bringup-and-acceptance.md)の手順でVM/実機を用意し、正本の検証を別途実施する |
 | セキュリティ強化（UFW/AppArmor/SSH hardening/監査ログ）が未検証 | `common` role適用後の実際のセキュリティ姿勢が未確認 | VM/実機で`common`→`dhcp_server`の完全な2play構成を適用して検証する |
 | 中央監視統合（DIT-10）が未検証 | `up{host="dhcp-01"}=1`が未確認 | `monitor-01`が存在する環境で`app_node_exporter_targets`へ追加後に検証する |
 | rogue DHCP確認が構築後のみ | 構築直前の確認手順が未実証 | VM/実機での正本検証時に、構築直前・構築後の両方を手順どおり実施する |
@@ -92,9 +92,9 @@
 | 成果物 | 対象版 / 保存先 | 受領確認 |
 | --- | --- | --- |
 | 構成コード（`ansible/roles/dhcp_server/`、`ansible/playbooks/dhcp.yml`） | 40桁commit SHA: `27fc7ec8f1cfe41e03466ba859647b0f66b836a0`（本検証でコード変更なし） | 検証環境での動作確認済み |
-| 設計・パラメータ | `docs/build-package-dhcp/` | 実績値を[パラメータシート](../build-package-dhcp/03-parameter-sheet.md)へ反映済み |
+| 設計・パラメータ | `docs/build-package-dhcp/` | 実績値を[パラメータシート](../../archive/build-package-dhcp/03-parameter-sheet.md)へ反映済み |
 | 試験結果・実行ログ | [構築・試験結果票](2026-09-04-dhcp-build-validation.md)、[ネットワーク実機検証結果票](2026-09-04-network-host-validation-dhcp.md) | 本報告書に記録 |
-| 運用ランブック | [引き渡しチェックリスト](../build-package-dhcp/07-handover-checklist.md)の運用クイックリファレンス | NOT SET（VM/実機での正本検証待ち） |
+| 運用ランブック | [引き渡しチェックリスト](../../archive/build-package-dhcp/07-handover-checklist.md)の運用クイックリファレンス | NOT SET（VM/実機での正本検証待ち） |
 | backup / restore手順 | DIT-11で実測（[結果票](2026-09-04-dhcp-build-validation.md)） | 動作確認済み |
 | 変更 / rollback記録 | `NOT SET` | NOT SET |
 | 秘密値の受け渡し・再発行方法 | 本パックは秘密値を扱わない | 該当なし |
@@ -106,7 +106,7 @@
 - [x] 設計差異、障害、残存リスクを説明した（5〜7節）
 - [x] 一時リース・テストデータを撤去し、最終状態（設計値どおりのプール・lease時間）を採録した
 - [ ] rollbackまたはrestoreの開始条件と連絡先を共有した → VM/実機での正本検証時に実施
-- [ ] [引き渡しチェックリスト](../build-package-dhcp/07-handover-checklist.md)を完了した → 未達
+- [ ] [引き渡しチェックリスト](../../archive/build-package-dhcp/07-handover-checklist.md)を完了した → 未達
 
 | 判定 | 値 |
 | --- | --- |

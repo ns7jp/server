@@ -1,6 +1,6 @@
 # DHCP実ホスト ネットワーク検証結果票 — 2026-09-04
 
-[実行手順](../build-package-dhcp/09-network-validation-procedure.md)に沿って、[`labs/dhcp-lab/topology.sh`](../../labs/dhcp-lab/topology.sh)と同じ構成のnetwork namespaceラボ（AI支援セッションのサンドボックスコンテナ内）で実施しました。独立した物理／VPSホスト・実VMではありません。範囲の詳細は[本体の証跡ファイル](2026-09-04-dhcp-build-validation-netns-lab.md)冒頭の「この証跡が示す範囲」を参照してください。
+[実行手順](../../archive/build-package-dhcp/09-network-validation-procedure.md)に沿って、[`labs/dhcp-lab/topology.sh`](../../labs/dhcp-lab/topology.sh)と同じ構成のnetwork namespaceラボ（AI支援セッションのサンドボックスコンテナ内）で実施しました。独立した物理／VPSホスト・実VMではありません。範囲の詳細は[本体の証跡ファイル](2026-09-04-dhcp-build-validation-netns-lab.md)冒頭の「この証跡が示す範囲」を参照してください。
 
 > **その後の追補**: 2026-09-07に、本ファイルが`SKIP-ENV`としていたDNW-03（`dhcp-01`自身の名前解決）を実際に構築・実測しPASSへ切り替えました。詳細は[2026-09-07追補](2026-09-07-dhcp-dit10-dnw03-followup.md)を参照してください。
 
@@ -17,7 +17,7 @@
 | commit SHA | `ebcae209aac82811bc5fc49291c597c519f7c408` |
 | OS / kernel | Ubuntu 24.04.4 LTS |
 | isc-dhcp-server バージョン | `isc-dhcpd-4.4.3-P1` |
-| 構成図・IP 表の版 | [04-network-ip-plan.md](../build-package-dhcp/04-network-ip-plan.md) |
+| 構成図・IP 表の版 | [04-network-ip-plan.md](../../archive/build-package-dhcp/04-network-ip-plan.md) |
 | raw log / screenshot | このファイル内に実出力を転記（スクリーンショットは無し。CLI実行環境のため） |
 
 公開 IP、管理元 IP、MAC address、account ID、秘密値は含まれていません（`192.168.50.0/24`・`10.99.0.0/24`はこのラボ専用のプライベート/検証用アドレス）。

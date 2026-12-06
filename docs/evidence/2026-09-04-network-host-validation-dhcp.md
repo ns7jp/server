@@ -1,6 +1,6 @@
 # DHCP実ホスト ネットワーク検証結果票 — 2026-09-04
 
-[実行手順](../build-package-dhcp/09-network-validation-procedure.md)に沿って、AI支援セッションのサンドボックスコンテナ上に構築したDHCP環境で実施した結果です。「この証跡が示す範囲」は[構築・試験結果票](2026-09-04-dhcp-build-validation.md)を参照してください（VM/実機ではなく、network namespace + veth + bridgeで模擬した単一コンテナ内の検証です）。
+[実行手順](../../archive/build-package-dhcp/09-network-validation-procedure.md)に沿って、AI支援セッションのサンドボックスコンテナ上に構築したDHCP環境で実施した結果です。「この証跡が示す範囲」は[構築・試験結果票](2026-09-04-dhcp-build-validation.md)を参照してください（VM/実機ではなく、network namespace + veth + bridgeで模擬した単一コンテナ内の検証です）。
 
 > 別のAI支援セッションが`labs/dhcp-lab/`（隔離されたnetwork namespaceラボ）で独立に実施したネットワーク結果票は[`2026-09-04-network-host-validation-dhcp-netns-lab.md`](2026-09-04-network-host-validation-dhcp-netns-lab.md)を参照してください。
 
@@ -17,7 +17,7 @@
 | commit SHA | `27fc7ec8f1cfe41e03466ba859647b0f66b836a0` |
 | OS / kernel | Ubuntu 24.04.4 LTS、kernel `6.18.44-fc-v24` |
 | isc-dhcp-server バージョン | `isc-dhcpd-4.4.3-P1`（`4.4.3-P1-4ubuntu2`） |
-| 構成図・IP 表の版 | [04-network-ip-plan.md](../build-package-dhcp/04-network-ip-plan.md)（本セッション時点のHEAD） |
+| 構成図・IP 表の版 | [04-network-ip-plan.md](../../archive/build-package-dhcp/04-network-ip-plan.md)（本セッション時点のHEAD） |
 | raw log / screenshot | 本ファイル内に実出力を直接記載（tcpdumpのpcapはAI支援セッションの一時ディレクトリのみに存在し、リポジトリへはcommitしていない） |
 
 公開 IP、管理元 IP、MAC address、account ID、秘密値は本パックの設計上扱っていないため、マスク対象はありません。
@@ -142,7 +142,7 @@ UFW status/default: ufw status verbose → Status: inactive
 | Issue | 観測事実 | 影響 | 暫定対応 | 恒久対応 / link |
 | --- | --- | --- | --- | --- |
 | bridge越しのDORAブロードキャストが届かない | `net.bridge.bridge-nf-call-iptables=1`により、`br-dhcp50`経由のL2フレームが`FORWARD`チェーンのdefault DROP policyに阻まれていた（別フェーズのDocker関連iptables状態が残存） | 初回のDORA検証がタイムアウトした | `br-dhcp50`を対象にした最小限のACCEPTルールを追加（Dockerの既存chainには非干渉） | サンドボックス固有の事象。role/playbook側の対応は不要 |
-| UFW/AppArmor/journald/SSH hardeningが未検証 | `common` role未適用・実systemd/AppArmor/journald不在 | DST-01/03/04/05、DNW-07が未検証のまま残る | 本証跡では対象外として明示 | VM/実機での正本検証（[README](../build-package-dhcp/README.md)記載）で解消予定 |
+| UFW/AppArmor/journald/SSH hardeningが未検証 | `common` role未適用・実systemd/AppArmor/journald不在 | DST-01/03/04/05、DNW-07が未検証のまま残る | 本証跡では対象外として明示 | VM/実機での正本検証（[README](../../archive/build-package-dhcp/README.md)記載）で解消予定 |
 
 ## 終了判定
 

@@ -1,5 +1,5 @@
 # SLI / SLO / エラーバジェット用のルール。
-# 定義の出典: docs/slo.md
+# 定義の出典: archive/slo.md
 #
 # 可用性 SLO: 99.5% (30 日)、エラーバジェット = 0.5%
 # レイテンシ SLO: probe_duration_seconds < 0.5s が 99% (28 日)

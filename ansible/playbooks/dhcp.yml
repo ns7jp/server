@@ -1,5 +1,5 @@
 ---
-# SM-DHCP-001 DHCPサーバー構築案件パック（docs/build-package-dhcp/）専用の適用対象。
+# SM-DHCP-001 DHCPサーバー構築案件パック（archive/build-package-dhcp/）専用の適用対象。
 # site.yml（既存の監視スタック本体）とは分離してあり、dhcp-01単体の構築・変更を
 # 独立した作業として計画・実施・記録できる。
 #

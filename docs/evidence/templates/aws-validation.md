@@ -48,7 +48,7 @@ terraform -chdir="$TF_ENV_DIR" apply apply.tfplan
 | AWS Backup on-demand job | NOT RUN | job ID / status |
 | 日次planのrecovery point / RPO | NOT RUN | plan ID / creation time |
 | SSM transfer bucket probe / cleanup | NOT RUN | object key masked |
-| [D-2復旧演習](../../roadmap/restore-from-snapshot.md) | NOT RUN | drill log |
+| [D-2復旧演習](../../../archive/roadmap/restore-from-snapshot.md) | NOT RUN | drill log |
 
 ## destroy / 残存確認
 

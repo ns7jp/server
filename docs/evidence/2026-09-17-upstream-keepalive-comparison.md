@@ -10,7 +10,7 @@
 
 [変更前の再測定](2026-09-17-performance-rerun.md) /
 [旧集計の問題](2026-09-17-performance-ci-analysis.md) /
-[性能試験の説明](../performance-test.md)
+[性能試験の説明](../../archive/performance-test.md)
 
 ## 実行と条件
 

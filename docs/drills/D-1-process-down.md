@@ -15,12 +15,12 @@
 | RPO 目標 | **0**（メトリクス欠損は scrape 間隔以内に収まる） |
 | 想定対象 | `app` コンテナ。応用で `nginx` / `prometheus` / `loki` も同じ手順 |
 | 関連ランブック | [docs/runbooks/service-down.md](../runbooks/service-down.md) |
-| 関連 SLO | 可用性 99.5%（[docs/slo.md](../slo.md)）|
+| 関連 SLO | 可用性 99.5%（[docs/slo.md](../../archive/slo.md)）|
 
 ## 2. 事前準備
 
 1. `docker compose ps` でスタックが healthy であることを確認
-2. Slack 演習チャンネルでキックオフを宣言（[docs/incident-comms.md](../incident-comms.md)）
+2. Slack 演習チャンネルでキックオフを宣言（[docs/incident-comms.md](../../archive/incident-comms.md)）
 3. Grafana の `Server Monitor SLO` ダッシュボードを別タブで開いておく
 4. 復旧手順とランブック URL を手元に開く
 
@@ -54,7 +54,7 @@
 > `docker inspect -f '{{.State.Pid}}'` が返すPIDは、Dockerデーモンが動いている側から見たPIDです。
 > Linux実機・WSL2ではこれがそのままホストのPIDですが、Docker Desktop for Mac/Windowsでは
 > Docker Desktop内部の隠しLinux VMの名前空間のPIDであり、macOS/Windows側のプロセス一覧には
-> 存在しません（[初心者向け学習ガイド](../beginner-learning-guide.md)113行目が別の場面
+> 存在しません（[初心者向け学習ガイド](../../archive/beginner-learning-guide.md)113行目が別の場面
 > 「WindowsまたはmacOSのDocker Desktopでは、表示される値がLinux実機と同じとは限りません」
 > と述べているのと同じ理由です）。この演習をDocker Desktop環境でそのまま実行すると、
 > `sudo kill -9`が`kill: (PID): No such process`で失敗するか、無関係な別プロセスに

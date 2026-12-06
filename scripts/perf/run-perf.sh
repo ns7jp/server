@@ -62,7 +62,7 @@ Usage: $0 [--url URL] [--steps LIST] [--duration SECONDS] [--warmup SECONDS]
 
 判定:
   各段の合否は load.py が SLO (p95 <= ${SLO_P95_MS}ms / error_rate <= ${SLO_ERROR_RATE}) で判定します。
-  しきい値ちょうどは PASS です（docs/performance-test.md 7.2 参照）。
+  しきい値ちょうどは PASS です（archive/performance-test.md 7.2 参照）。
   全体の verdict は「SLO を満たした段が 1 つ以上あれば PASS」です。
   SLO を満たさなかった段があっても計測は止めず、最後まで測ってから判定します
   （どこで頭打ちになるかを知るのがこの試験の目的のためです）。

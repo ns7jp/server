@@ -4,7 +4,7 @@
 並列 4 の段は 18,174 件中 7,115 件、並列 8 の段は 21,526 件中 421 件が HTTP 502 です。
 当時の CI 成功を運用上の性能合格へ読み替えません。今回は既存 artifact の読取り・再計算で、負荷試験の新規実行はしていません。
 
-[性能試験の手順](../performance-test.md) / [SLO](../slo.md) / [検証証跡台帳](README.md)
+[性能試験の手順](../../archive/performance-test.md) / [SLO](../../archive/slo.md) / [検証証跡台帳](README.md)
 
 ## 1. 実行と分析を分ける
 

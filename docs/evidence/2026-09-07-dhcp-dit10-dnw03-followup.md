@@ -2,7 +2,7 @@
 
 [2026-09-04の結果票](2026-09-04-dhcp-build-validation-netns-lab.md)・[同ネットワーク結果票](2026-09-04-network-host-validation-dhcp-netns-lab.md)では、DIT-10（監視統合）とDNW-03（`dhcp-01`自身の名前解決）を「このラボに`monitor-01`・DNS実装が存在しないため`SKIP-ENV`」と記録していました。2026-09-04時点のこの判定自体は事実であり、上書きしません。本ファイルは、同じ`labs/dhcp-lab/`のnetnsラボを（同一セッション内で）再構築したうえで、この2件を実際に構築・実測し直した追加記録です。
 
-> **この証跡が示す範囲**: 2026-09-04と同じくAI支援セッションのサンドボックスコンテナ内のnetwork namespaceラボです。独立した物理／VPSホストではありません。監視サーバー（`monitor-01`相当）とDNSサーバーは、いずれも本セッションがこのラボの管理端末役netns（root netns、`mgmt-ctrl=10.99.0.1/24`）へ実際にインストールした本物のPrometheus・dnsmasqであり、モック・スタブではありません。ただし恒久的な監視基盤・組織DNSではなく、この検証のためだけに一時的に構築したものです。**本ファイルで実際に実測したのはDIT-10・DNW-03の2 IDのみです**。ラボの再構築（`dhcp.yml`の再適用含む）自体は行いましたが、[2026-09-04の結果票](2026-09-04-dhcp-build-validation-netns-lab.md)がPASSとした残り27 IDをこの新しいcommit（下記）で改めて実測し直してはいません。[11-work-result-report.md](../build-package-dhcp/11-work-result-report.md)が明記するとおり別commitの結果は合算しないため、本ファイルの2 IDと2026-09-04の27 IDを足した「29/31」という単一の合計値としては扱いません。
+> **この証跡が示す範囲**: 2026-09-04と同じくAI支援セッションのサンドボックスコンテナ内のnetwork namespaceラボです。独立した物理／VPSホストではありません。監視サーバー（`monitor-01`相当）とDNSサーバーは、いずれも本セッションがこのラボの管理端末役netns（root netns、`mgmt-ctrl=10.99.0.1/24`）へ実際にインストールした本物のPrometheus・dnsmasqであり、モック・スタブではありません。ただし恒久的な監視基盤・組織DNSではなく、この検証のためだけに一時的に構築したものです。**本ファイルで実際に実測したのはDIT-10・DNW-03の2 IDのみです**。ラボの再構築（`dhcp.yml`の再適用含む）自体は行いましたが、[2026-09-04の結果票](2026-09-04-dhcp-build-validation-netns-lab.md)がPASSとした残り27 IDをこの新しいcommit（下記）で改めて実測し直してはいません。[11-work-result-report.md](../../archive/build-package-dhcp/11-work-result-report.md)が明記するとおり別commitの結果は合算しないため、本ファイルの2 IDと2026-09-04の27 IDを足した「29/31」という単一の合計値としては扱いません。
 
 ## 基本情報
 
@@ -18,14 +18,14 @@
 
 ## DIT-10（監視統合）: SKIP-ENV → PASS
 
-[02-detailed-design.md](../build-package-dhcp/02-detailed-design.md)・[05-build-procedure.md](../build-package-dhcp/05-build-procedure.md)が定める手順どおりに実施しました。
+[02-detailed-design.md](../../archive/build-package-dhcp/02-detailed-design.md)・[05-build-procedure.md](../../archive/build-package-dhcp/05-build-procedure.md)が定める手順どおりに実施しました。
 
 1. `dhcp01`へ`prometheus-node-exporter`をaptで個別導入し、`--web.listen-address=:9100`で起動。`curl http://127.0.0.1:9100/metrics`が`http_code=200`。
-2. `sudo ufw allow proto tcp from $MONITOR_IP to any port 9100`（[05-build-procedure.md](../build-package-dhcp/05-build-procedure.md)記載のコマンドそのまま、`$MONITOR_IP=10.99.0.1`）でUFWにルールを追加。
+2. `sudo ufw allow proto tcp from $MONITOR_IP to any port 9100`（[05-build-procedure.md](../../archive/build-package-dhcp/05-build-procedure.md)記載のコマンドそのまま、`$MONITOR_IP=10.99.0.1`）でUFWにルールを追加。
 3. `monitor-01`役（root netns）でPrometheusを起動し、`scrape_configs`に`job_name: dhcp-01`、`targets: ['10.99.0.30:9100']`、`labels: {host: dhcp-01}`を設定（一次確認）。
 4. Prometheus HTTP APIへ`/api/v1/query?query=up`を実行し、`up{host="dhcp-01",instance="10.99.0.30:9100",job="dhcp-01"} = 1`を確認（`/api/v1/targets`でも`health: "up"`、`lastError: ""`）。
 5. **対照実験**: `client01`（払い出しセグメント側、`monitor-01`ではないIP）から同じ`http://192.168.50.5:9100/metrics`へアクセスすると`Connection timed out`（UFWの送信元制限がmonitor-01のIPだけを許可し、他は遮断することを確認）。
-6. **手順3の追加検証**: 手順3の`scrape_configs`は手書きの暫定設定だったため、[06-test-specification.md](../build-package-dhcp/06-test-specification.md)・[02-detailed-design.md](../build-package-dhcp/02-detailed-design.md)が実際に定める経路（`ansible/roles/app/defaults/main.yml`の`app_node_exporter_targets`へ`dhcp-01`を登録し、`ansible/roles/app/templates/prometheus.yml.j2`から`site.yml`相当でPrometheus設定を生成する）でも再確認しました。`app_node_exporter_targets: [{address: "10.99.0.30:9100", host: "dhcp-01", environment: "staging"}]`を与えて実物のテンプレートを`ansible.builtin.template`でレンダリングし、生成された`prometheus.yml`の`linux-node`ジョブに`node-exporter:9100`（`host: monitor-01`）と`10.99.0.30:9100`（`host: dhcp-01`）の両方が含まれることを確認。このレンダリング済み設定でPrometheusを起動し直し、`up{job="linux-node",host="dhcp-01",instance="10.99.0.30:9100"} = 1`を再実測しました。なお`site.yml`本体が要求する`docker`・`nginx`・`app`（Docker Compose本体）・`monitoring`・`backup`ロール一式のフルデプロイ（Prometheus/Grafana/Loki/Alertmanager/app/nginx/blackbox-exporterのコンテナスタック）は本追補の範囲では実施しておらず、`prometheus.yml.j2`テンプレート自体の`app_node_exporter_targets`ロジックの実測に限定しています。
+6. **手順3の追加検証**: 手順3の`scrape_configs`は手書きの暫定設定だったため、[06-test-specification.md](../../archive/build-package-dhcp/06-test-specification.md)・[02-detailed-design.md](../../archive/build-package-dhcp/02-detailed-design.md)が実際に定める経路（`ansible/roles/app/defaults/main.yml`の`app_node_exporter_targets`へ`dhcp-01`を登録し、`ansible/roles/app/templates/prometheus.yml.j2`から`site.yml`相当でPrometheus設定を生成する）でも再確認しました。`app_node_exporter_targets: [{address: "10.99.0.30:9100", host: "dhcp-01", environment: "staging"}]`を与えて実物のテンプレートを`ansible.builtin.template`でレンダリングし、生成された`prometheus.yml`の`linux-node`ジョブに`node-exporter:9100`（`host: monitor-01`）と`10.99.0.30:9100`（`host: dhcp-01`）の両方が含まれることを確認。このレンダリング済み設定でPrometheusを起動し直し、`up{job="linux-node",host="dhcp-01",instance="10.99.0.30:9100"} = 1`を再実測しました。なお`site.yml`本体が要求する`docker`・`nginx`・`app`（Docker Compose本体）・`monitoring`・`backup`ロール一式のフルデプロイ（Prometheus/Grafana/Loki/Alertmanager/app/nginx/blackbox-exporterのコンテナスタック）は本追補の範囲では実施しておらず、`prometheus.yml.j2`テンプレート自体の`app_node_exporter_targets`ロジックの実測に限定しています。
 
 実出力（要点）:
 
@@ -58,16 +58,16 @@ $ curl "http://localhost:9090/api/v1/query?query=up"   # 上記レンダリン�
 {"metric":{"__name__":"up","environment":"staging","host":"dhcp-01","instance":"10.99.0.30:9100","job":"linux-node"},"value":[1788748442.444,"1"]}
 ```
 
-**判定: PASS**（手書き設定・実物の`prometheus.yml.j2`テンプレートの両方で`up{host="dhcp-01"}=1`を実測。NFR-13・FR-09・DIT-10の受け入れ条件を満たした）。node_exporter導入とUFW許可は[02-detailed-design.md](../build-package-dhcp/02-detailed-design.md)が明記するとおり`dhcp_server` role・`common` roleのタスクには含めておらず、手動導入である点は元の設計判断のまま変えていません。`site.yml`のフルデプロイ（Docker Composeスタック一式）までは実施していない点は上記のとおり明記します。
+**判定: PASS**（手書き設定・実物の`prometheus.yml.j2`テンプレートの両方で`up{host="dhcp-01"}=1`を実測。NFR-13・FR-09・DIT-10の受け入れ条件を満たした）。node_exporter導入とUFW許可は[02-detailed-design.md](../../archive/build-package-dhcp/02-detailed-design.md)が明記するとおり`dhcp_server` role・`common` roleのタスクには含めておらず、手動導入である点は元の設計判断のまま変えていません。`site.yml`のフルデプロイ（Docker Composeスタック一式）までは実施していない点は上記のとおり明記します。
 
 ## DNW-03（`dhcp-01`自身の名前解決）: SKIP-ENV → PASS
 
-[03-parameter-sheet.md](../build-package-dhcp/03-parameter-sheet.md)はFQDNを「環境ごとに決定」する`NOT SET`値としており、本パックはこのラボ固有のFQDNを規定していません。そのため、この結果はこのラボのためだけに用意した一時的なDNSでの実演であり、組織DNSでの検証の代替ではありません。
+[03-parameter-sheet.md](../../archive/build-package-dhcp/03-parameter-sheet.md)はFQDNを「環境ごとに決定」する`NOT SET`値としており、本パックはこのラボ固有のFQDNを規定していません。そのため、この結果はこのラボのためだけに用意した一時的なDNSでの実演であり、組織DNSでの検証の代替ではありません。
 
 1. root netns（管理端末役）に`dnsmasq`を導入し、`mgmt-ctrl`（`10.99.0.1`）で待受。`address=/dhcp-01/10.99.0.30`・`address=/dhcp-01.lab.example.test/10.99.0.30`を設定。
 2. `dhcp01`の`/etc/resolv.conf`を`nameserver 10.99.0.1`に設定。
 3. `dhcp01`から`getent hosts dhcp-01`・`dig +short dhcp-01.lab.example.test @10.99.0.1`を実行。
-4. [09-network-validation-procedure.md](../build-package-dhcp/09-network-validation-procedure.md)は管理端末側・`dhcp-01`側の両方での確認を求めているため、管理端末役のroot netns（`mgmt-ctrl=10.99.0.1`、`/etc/resolv.conf`が`nameserver 10.99.0.1`）からも`getent hosts dhcp-01`・`dig @10.99.0.1 dhcp-01.lab.example.test`を実行。
+4. [09-network-validation-procedure.md](../../archive/build-package-dhcp/09-network-validation-procedure.md)は管理端末側・`dhcp-01`側の両方での確認を求めているため、管理端末役のroot netns（`mgmt-ctrl=10.99.0.1`、`/etc/resolv.conf`が`nameserver 10.99.0.1`）からも`getent hosts dhcp-01`・`dig @10.99.0.1 dhcp-01.lab.example.test`を実行。
 
 実出力:
 

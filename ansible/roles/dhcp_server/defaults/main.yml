@@ -1,7 +1,7 @@
 ---
-# SM-DHCP-001 DHCPサーバー構築案件パック（docs/build-package-dhcp/）の構築コード。
+# SM-DHCP-001 DHCPサーバー構築案件パック（archive/build-package-dhcp/）の構築コード。
 # isc-dhcp-server で dhcp-01 の払い出しセグメントを構成する。設計値の正本は
-# docs/build-package-dhcp/03-parameter-sheet.md と 04-network-ip-plan.md。
+# archive/build-package-dhcp/03-parameter-sheet.md と 04-network-ip-plan.md。
 
 dhcp_server_package: isc-dhcp-server
 dhcp_server_service: isc-dhcp-server
@@ -19,7 +19,7 @@ dhcp_server_interface: ""
 
 dhcp_server_authoritative: true
 
-# docs/build-package-dhcp/04-network-ip-plan.md の検証用LANセグメント既定値。
+# archive/build-package-dhcp/04-network-ip-plan.md の検証用LANセグメント既定値。
 dhcp_server_subnet: 192.168.50.0
 dhcp_server_netmask: 255.255.255.0
 dhcp_server_range_start: 192.168.50.100

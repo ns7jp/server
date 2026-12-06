@@ -1,6 +1,6 @@
 # WSUS実ホスト ネットワーク検証結果票 — 2026-09-07
 
-[実行手順](../build-package-wsus/09-network-validation-procedure.md)（SNW-01〜09）に沿って`wsus-01`で実施した記録です。様式は[テンプレート](templates/network-host-validation-wsus.md)に従います。構築・試験全体の結果は[WSUS構築・試験結果票](2026-09-07-wsus-build-validation.md)を参照してください。
+[実行手順](../../archive/build-package-wsus/09-network-validation-procedure.md)（SNW-01〜09）に沿って`wsus-01`で実施した記録です。様式は[テンプレート](templates/network-host-validation-wsus.md)に従います。構築・試験全体の結果は[WSUS構築・試験結果票](2026-09-07-wsus-build-validation.md)を参照してください。
 
 ## 基本情報
 
@@ -17,13 +17,13 @@
 | PowerShell バージョン | 組込 `5.1.20348.558` / 追加導入 `7.4.19` |
 | WSUSロール / コンテンツストア | `UpdateServices`ほか6機能`Installed`（系統A=WID）。`D:\WSUS\WSUSContent`、D:は100GB NTFS |
 | windows_exporter | `0.31.8` / SHA256 `0AADCE6AFB20182B678BFCA9E8F2E8464EF48C469B28B4CF02E99D82158F5D40` |
-| 構成図・IP表の版 | [04-network-ip-plan.md](../build-package-wsus/04-network-ip-plan.md) |
+| 構成図・IP表の版 | [04-network-ip-plan.md](../../archive/build-package-wsus/04-network-ip-plan.md) |
 
 秘密値のマスク方針: ローカル管理者アカウント名（改名済み）は秘匿し、prefix length・bind address・port・判定に必要な値は残しています。IPはRFC 5737の例示用アドレス（TEST-NET-1）そのままです。
 
 ### 依存環境の前提差分
 
-`ad-dc01`（`192.0.2.50`）は[2026-09-04のFSMO奪取試験](2026-09-04-ad-fsmo-seize.md)でADメタデータごと削除済みで存在しません。したがって[ネットワーク設計](../build-package-wsus/04-network-ip-plan.md)2節が求める「`ad-dc01`・`ad-dc02`双方への到達性」は、**`ad-dc02`単独への到達性として読み替えて**判定しています。DCロケーターがSRVレコードで動的にDCを選ぶ設計自体は成立しており、片方に固定した経路設計にはなっていません。
+`ad-dc01`（`192.0.2.50`）は[2026-09-04のFSMO奪取試験](2026-09-04-ad-fsmo-seize.md)でADメタデータごと削除済みで存在しません。したがって[ネットワーク設計](../../archive/build-package-wsus/04-network-ip-plan.md)2節が求める「`ad-dc01`・`ad-dc02`双方への到達性」は、**`ad-dc02`単独への到達性として読み替えて**判定しています。DCロケーターがSRVレコードで動的にDCを選ぶ設計自体は成立しており、片方に固定した経路設計にはなっていません。
 
 ## 結果一覧
 
@@ -166,7 +166,7 @@ Name
 MICROSOFT##WID\tsql\query
 ```
 
-判定: **PASS**。設計が要求する3ポートが待受、3389は非待受です。SUSDBはWID接続用の名前付きパイプ経由のみで、追加のネットワークportを持ちません（[パラメータシート](../build-package-wsus/03-parameter-sheet.md)「データベース方式」節と矛盾なし）。
+判定: **PASS**。設計が要求する3ポートが待受、3389は非待受です。SUSDBはWID接続用の名前付きパイプ経由のみで、追加のネットワークportを持ちません（[パラメータシート](../../archive/build-package-wsus/03-parameter-sheet.md)「データベース方式」節と矛盾なし）。
 
 注記: 80（IIS Default Web Site）と8531（WSUS管理サイトHTTPS）はロール導入により自動的に待受状態になります。いずれも設計の許可経路ではないため、Firewallの許可ルールを作らない（8531についてはロールが自動生成したルールを無効化した）ことで外部からは到達できません。「想定しない外部向けlistenerがない」という確認点は、待受の有無ではなくFirewall許可の有無で満たしています。
 
@@ -284,7 +284,7 @@ RDP-Temp-MgmtOnly         3389 192.0.2.40   Enabled=False
 
 判定: **PASS**。管理元CIDR内からのWinRM HTTPSは成立し、許可対象外の9182・3389は拒否されました。
 
-WinRM HTTPSは通信自体がTLSで暗号化されるため、[Linux版パック](../build-package/09-network-validation-procedure.md)のSSHトンネルに相当する追加のトンネルは不要です。この非対称性を確認しました。証明書は自己署名（`CN=wsus-01.corp.example.test`、拇印`4153721F3B36B3152BF66B1660B630B1530B11A7`）を管理端末の`LocalMachine\Root`へインポートして信頼させています。実TLS証明書での検証は未実施です。
+WinRM HTTPSは通信自体がTLSで暗号化されるため、[Linux版パック](../../archive/build-package/09-network-validation-procedure.md)のSSHトンネルに相当する追加のトンネルは不要です。この非対称性を確認しました。証明書は自己署名（`CN=wsus-01.corp.example.test`、拇印`4153721F3B36B3152BF66B1660B630B1530B11A7`）を管理端末の`LocalMachine\Root`へインポートして信頼させています。実TLS証明書での検証は未実施です。
 
 ## 未確認・限界
 

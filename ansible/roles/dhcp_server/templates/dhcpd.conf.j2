@@ -1,6 +1,6 @@
 # {{ ansible_managed }}
 # SM-DHCP-001 dhcp-01 の isc-dhcp-server 設定。
-# 正本は docs/build-package-dhcp/03-parameter-sheet.md と 04-network-ip-plan.md。
+# 正本は archive/build-package-dhcp/03-parameter-sheet.md と 04-network-ip-plan.md。
 # 値を変えるときはこのテンプレートではなく、対応する Ansible 変数を変更する。
 
 default-lease-time {{ dhcp_server_default_lease_time }};
@@ -9,7 +9,7 @@ max-lease-time {{ dhcp_server_max_lease_time }};
 {% if dhcp_server_authoritative %}
 # このDHCPサーバーが当該セグメントの正としてDHCPNAKを返す。
 # 意図しないセグメントで有効化すると、既存の権威DHCPサーバーと衝突する
-# （rogue DHCPと同じ症状になる）。有効化前に docs/build-package-dhcp/06-test-specification.md
+# （rogue DHCPと同じ症状になる）。有効化前に archive/build-package-dhcp/06-test-specification.md
 # のDST-06（rogue DHCP確認）を実施すること。
 authoritative;
 {% endif %}

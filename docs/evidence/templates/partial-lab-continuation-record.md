@@ -1,6 +1,6 @@
 # 小構成の再起動・運用・別 VM 復元・引き渡し結果票
 
-[実行手順](../../partial-lab-continuation.md)に沿って、Git 除外済みの `.artifacts/continuation/` へコピーして記入します。
+[実行手順](../../../archive/partial-lab-continuation.md)に沿って、Git 除外済みの `.artifacts/continuation/` へコピーして記入します。
 この原本と、まだ実行していない欄は `NOT RUN` のまま保持します。本文の期待値は実測結果ではありません。
 
 ## 対象と実行主体

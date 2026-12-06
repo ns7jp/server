@@ -1,6 +1,6 @@
 # 新しいHyper-Vラボの構築・運用・中断記録（2026-09-27〜28）
 
-[証跡台帳](README.md) / [継続手順](../partial-lab-continuation.md) / [公開用の構造化サマリー](data/2026-09-28-new-hyperv-lab-summary.json)
+[証跡台帳](README.md) / [継続手順](../../archive/partial-lab-continuation.md) / [公開用の構造化サマリー](data/2026-09-28-new-hyperv-lab-summary.json)
 
 ## 結果と範囲
 

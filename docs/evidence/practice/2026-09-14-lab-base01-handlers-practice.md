@@ -74,5 +74,5 @@ HP番号は本結果票専用。PASSは画像で確認できた観点に限定�
 変更があれば通知、同じ内容なら通知なし。同じハンドラーへの通知は今回の通常実行では末尾に1回実行された。
 この説明はAIによる復習用で、本人独力による説明の採録ではない。
 
-- [手順案](../../roadmap/lab-base01-ansible-next-exercises.md)
+- [手順案](../../../archive/roadmap/lab-base01-ansible-next-exercises.md)
 - [検証証跡台帳](../README.md)

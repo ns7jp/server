@@ -109,5 +109,5 @@ ssh -i "$env:USERPROFILE\.ssh\id_ed25519_practice01" -o IdentitiesOnly=yes -o Pr
 - 再起動後の鍵認証の再確認、長時間稼働、監視・バックアップ復元。
 - 手順書・公式資料を参照した本人による独力再実施と、本人の言葉での振り返り。
 
-本記録の追加で、[独力再現の手引き](../independent-rerun-guide.md)の未完了状態や、
+本記録の追加で、[独力再現の手引き](../../archive/independent-rerun-guide.md)の未完了状態や、
 既存ラボの受け入れ判定を変更しない。

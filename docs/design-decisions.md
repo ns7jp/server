@@ -6,7 +6,7 @@
 > **ADRとは**: Architecture Decision Record の略。設計判断を「比較案・採用理由・欠点・
 > 見直し条件」の形で残す記録方法で、決定した内容だけでなく、なぜ他の案を選ばなかったかを
 > 残すことで後から見直す判断基準になる。用語の詳細は
-> [サーバー構築キーワード集](server-building-keywords.md#adrarchitecture-decision-record)を参照。
+> [サーバー構築キーワード集](../archive/server-building-keywords.md#adrarchitecture-decision-record)を参照。
 
 ## ADR-001: 入門環境はKubernetesではなくDocker Composeにする
 
@@ -63,20 +63,20 @@
 ## ADR-008: 監視stackのimage版を固定し、見直しを計画して行う
 
 2026-09-28に追加。Prometheus `v2.55.1`、Alertmanager `v0.27.0`、Grafana `11.2.2`、Loki `2.9.0`
-（[パラメータシート](build-package/03-parameter-sheet.md#コンテナアプリのversion基準)）を固定したまま
+（[パラメータシート](../archive/build-package/03-parameter-sheet.md#コンテナアプリのversion基準)）を固定したまま
 残している理由と、見直しの方針を記録する。
 
 - **背景**: 版を`latest`にせず固定しているのは、CI（`python-check.yml`の`promtool`・Loki設定検査）、
   Full-stack E2E、2026-09-08のlab-base01実習の結果を「どの版で確かめたか」と結び付けるためである。
   一方で、これらはいずれも最新ではなく、次の大きな版（Prometheus 3系、Loki 3系、Grafana 12系）が
   既に出ている。このラボでは Promtail の EOL（2026-03-02）により収集エージェントを Alloy へ
-  移行している（[プロジェクト資料](project-reference.md)）。同じことが監視stackの各imageにも起こり得るため、
+  移行している（[プロジェクト資料](../archive/project-reference.md)）。同じことが監視stackの各imageにも起こり得るため、
   「固定したまま理由も更新方針も無い」状態を改める。
 - **判断**: 当面は現在の版を固定したまま残し、更新は次の手順で1つずつ行う。
   1. 更新前に、対象の公式リリースノートと移行ガイドで、互換性のない変更と保守状況を確認する。
   2. 1つのimageだけを上げ、CI（`promtool check config / rules`、Loki設定検査）と
      Full-stack E2Eを再実行する。複数を同時に上げない。
-  3. 結果を日付付きevidenceに残し、[パラメータシート](build-package/03-parameter-sheet.md)と
+  3. 結果を日付付きevidenceに残し、[パラメータシート](../archive/build-package/03-parameter-sheet.md)と
      CIのimage指定（`.github/workflows/python-check.yml`）を同じ変更で更新する。
 - **既知の制約（更新時に壊れるもの）**:
   - **Loki 2.9 → 3系**: `deploy/loki/loki-config.yml`は`store: boltdb-shipper`・`schema: v12`で、

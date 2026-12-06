@@ -1,6 +1,6 @@
 # Windows実ホスト ネットワーク検証結果票 — YYYY-MM-DD
 
-このファイルを `docs/evidence/YYYY-MM-DD-network-host-validation-windows.md` へコピーし、[実行手順](../../build-package-windows/09-network-validation-procedure.md)に沿って記入します。初期値 `NOT RUN` を結果を見ずに `PASS` へ変更しません。
+このファイルを `docs/evidence/YYYY-MM-DD-network-host-validation-windows.md` へコピーし、[実行手順](../../../archive/build-package-windows/09-network-validation-procedure.md)に沿って記入します。初期値 `NOT RUN` を結果を見ずに `PASS` へ変更しません。
 
 ## 基本情報
 

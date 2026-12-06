@@ -191,8 +191,8 @@ def test_dynamic_inventory_can_limit_a_restored_instance_id() -> None:
 
 
 def test_d2_runbook_is_staging_scoped_and_avoids_state_rewrites() -> None:
-    scenario = text("docs/roadmap/D-2-host-failure.md")
-    runbook = text("docs/roadmap/restore-from-snapshot.md")
+    scenario = text("archive/roadmap/D-2-host-failure.md")
+    runbook = text("archive/roadmap/restore-from-snapshot.md")
 
     assert "terraform/environments/staging" in scenario
     assert "terraform/environments/staging" in runbook
@@ -233,7 +233,7 @@ def test_staging_ssm_transfer_path_is_self_contained() -> None:
     staging = text("terraform/environments/staging/main.tf")
     outputs = text("terraform/environments/staging/outputs.tf")
     requirements = text("ansible/requirements.yml")
-    runbook = text("docs/roadmap/restore-from-snapshot.md")
+    runbook = text("archive/roadmap/restore-from-snapshot.md")
     assert 'resource "aws_s3_bucket" "ssm_transfer"' in staging
     assert 'resource "aws_iam_policy" "ssm_transfer_controller"' in staging
     assert 'output "ssm_transfer_bucket_name"' in outputs

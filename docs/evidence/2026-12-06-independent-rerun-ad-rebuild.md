@@ -3,7 +3,7 @@
 > **下書き（未実施 / NOT RUN）**：作業はまだ行っていません。実施日がファイル名の日付と違う場合は、
 > `git mv` でファイル名を実施日に合わせます。記録を書き終えたら、この注記を消します。
 
-- 進め方と守るルールは [独立再現の手引き](../independent-rerun-guide.md) の 4・5 節、様式は [テンプレート](templates/independent-rerun.md) です。
+- 進め方と守るルールは [独立再現の手引き](../../archive/independent-rerun-guide.md) の 4・5 節、様式は [テンプレート](templates/independent-rerun.md) です。
 - **実施していない欄は空のまま残すか `NOT RUN` と書きます。** 推測値・概算値を入れないでください。
 - 画面とログの残し方は [採録チェックリスト](templates/raw-capture-checklist.md) に沿います。
 
@@ -49,7 +49,7 @@ AI の手順案内を受けた場合は、その範囲を記録に書きます�
 1. **AD 復元の再試験**：手順書 14 節 3 の `-authsysvol` 付き System State 復元を単一 DC で行い、
    SYSVOL（`scripts`、Default Domain Policy の `gpt.ini`・`GptTmpl.inf`）が欠けないこと、
    `safeboot` を解除して通常起動に戻ることを確かめます。結果は [失敗から学んだ代表事例](../lessons-learned.md) に日付付きで追記します。
-2. **WSUS 通し再試験**：[単一 DC ラボの代替手順](../build-package-wsus/single-dc-lab-procedure.md) の 1 節の表に
+2. **WSUS 通し再試験**：[単一 DC ラボの代替手順](../../archive/build-package-wsus/single-dc-lab-procedure.md) の 1 節の表に
    新しい AD の実値を入れ、WSUS を新規構築して SIT-04・SIT-06 を含む通し試験を行います。
    過去の `FAIL` は書き換えず、新しい日付の結果として残します。
 

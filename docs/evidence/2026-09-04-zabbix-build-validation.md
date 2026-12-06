@@ -1,6 +1,6 @@
 # Zabbix構築・試験結果票 — 2026-09-04
 
-[試験仕様書・結果票](../build-package-zabbix/06-test-specification.md)の原本をコピーし、AI支援セッションのクラウドsandboxコンテナ上で実施できた範囲の結果を記入したものです。
+[試験仕様書・結果票](../../archive/build-package-zabbix/06-test-specification.md)の原本をコピーし、AI支援セッションのクラウドsandboxコンテナ上で実施できた範囲の結果を記入したものです。
 
 > **この証跡が示す範囲**: `zbx-01`・`monitor-01`に相当する実VM・実ホストは用意していません。実施したのは、単一のsandboxコンテナ(root権限、実dockerd、実PostgreSQL、実sshd/ufw/iptablesが動作)上で、Docker Hub・`repo.zabbix.com`へのegressに依存しない範囲の実機的検証です。**本セッションの組織ポリシーにより、Docker Hub(`production.cloudfront.docker.com`)と`repo.zabbix.com`の両方へのegressが完全にブロックされており**(`curl`は`403 Forbidden`、`docker pull`は同じCDNで失敗)、Zabbix Server/Frontend/PostgreSQLのcontainer imageもZabbix Agent2のaptパッケージも取得できませんでした。そのため、これらに依存する検証(ZIT-01〜09の大半、ZST-01/02、ZNW-01〜09)は引き続き`NOT RUN`です。Ubuntu標準のaptアーカイブ(`archive.ubuntu.com`)は到達可能だったため、それだけで完結する範囲(SSH強化、UFW、DOCKER-USER chain、実PostgreSQLに対するbackup/restoreスクリプトの実データ検証)は実施しました。
 
@@ -39,7 +39,7 @@
 | ZST-01 | bind address | NOT RUN | Frontendコンテナが起動できないため未実施 |
 | ZST-02 | 既定パスワード変更 | NOT RUN | Frontendコンテナが起動できないため未実施 |
 | ZST-03 | secret tracking | PASS | `git ls-files deploy/secrets` → `*.example`のみ6件。`zabbix_db_password.txt`・`zabbix_slack_bot_token.txt`の実値ファイルは含まれない |
-| ZST-04 | firewall | **chain設定・順序のみPASS** | `sudo apt-get install -y openssh-server ufw`で実sshd・実ufwを導入し、[構築手順書 2.1節](../build-package-zabbix/05-build-procedure.md#21-osパッケージとufwdocker-userの初期設定)のSSH強化コマンドをそのまま実行。`50-cloud-init.conf`相当の`PasswordAuthentication yes`fragmentを再現した状態で`00-zabbix-lab-hardening.conf`を追加・`sshd`をreloadし、`sshd -T`の2つのassertion(`permitrootlogin no`、`passwordauthentication no`)が実際にPASSすることを確認。`ufw default deny incoming`等も実行し`ufw status verbose`で反映を確認。dockerdは実プロセスとして稼働しているため`DOCKER-USER`chainも実際に作成され、`sudo iptables -I DOCKER-USER -p tcp --dport 10051 -j DROP`→`-s 192.0.2.10 -j ACCEPT`の順で追加した結果、`iptables -L DOCKER-USER -n --line-numbers`で`192.0.2.10`のACCEPTがDROPより上の行になることを確認(文書どおりの順序)。レジストリ不要で`FROM scratch`+`busybox`のみのimageを`docker build`でローカル作成し、`-p 0.0.0.0:10051:10051`で公開・DOCKER-USER配下で動作することを確認。ただし**送信元IPによる実際の遮断/許可の検証は、単一コンテナに閉じたsandboxでは実施できていません**(下記「実施中に得た知見」参照)。文書自体が想定する「zbx-01とmonitor-01/管理端末は別ホスト」という前提でのテスト(loopbackを使わない)は、この環境では再現不可能です |
+| ZST-04 | firewall | **chain設定・順序のみPASS** | `sudo apt-get install -y openssh-server ufw`で実sshd・実ufwを導入し、[構築手順書 2.1節](../../archive/build-package-zabbix/05-build-procedure.md#21-osパッケージとufwdocker-userの初期設定)のSSH強化コマンドをそのまま実行。`50-cloud-init.conf`相当の`PasswordAuthentication yes`fragmentを再現した状態で`00-zabbix-lab-hardening.conf`を追加・`sshd`をreloadし、`sshd -T`の2つのassertion(`permitrootlogin no`、`passwordauthentication no`)が実際にPASSすることを確認。`ufw default deny incoming`等も実行し`ufw status verbose`で反映を確認。dockerdは実プロセスとして稼働しているため`DOCKER-USER`chainも実際に作成され、`sudo iptables -I DOCKER-USER -p tcp --dport 10051 -j DROP`→`-s 192.0.2.10 -j ACCEPT`の順で追加した結果、`iptables -L DOCKER-USER -n --line-numbers`で`192.0.2.10`のACCEPTがDROPより上の行になることを確認(文書どおりの順序)。レジストリ不要で`FROM scratch`+`busybox`のみのimageを`docker build`でローカル作成し、`-p 0.0.0.0:10051:10051`で公開・DOCKER-USER配下で動作することを確認。ただし**送信元IPによる実際の遮断/許可の検証は、単一コンテナに閉じたsandboxでは実施できていません**(下記「実施中に得た知見」参照)。文書自体が想定する「zbx-01とmonitor-01/管理端末は別ホスト」という前提でのテスト(loopbackを使わない)は、この環境では再現不可能です |
 
 ## 実施中に見つかった手順書・設計書の欠陥
 
@@ -47,7 +47,7 @@
 
 ## 実施中に得た知見（文書の欠陥ではないが記録する価値があるもの）
 
-- **`docker-proxy`はloopback経由の接続をDOCKER-USER chainの外側で処理する**: `ZABBIX_SERVER_BIND_ADDRESS`を`0.0.0.0`にして公開したport 10051へ、sandboxコンテナ自身の`127.0.0.1`から接続すると、`DOCKER-USER`のDROPルール(送信元`0.0.0.0/0`)にヒットしそうに見えて実際には接続が成功しました。これはDockerの`docker-proxy`(userspace proxy、`docker port`で確認可能)がpublished portへの接続を直接acceptし、`FORWARD`/`DOCKER-USER`chainを経由しない経路があるためです(`ps aux`で`/usr/bin/docker-proxy -host-ip 0.0.0.0 -host-port 10051 ...`のプロセスを確認)。**したがって、`ZST-04`/`ZNW-09`の実機検証を将来行う際は、zbx-01自身からのloopback接続で「制限が効いているか」を確認してはいけません**(常に成功してしまい誤って安全と判断する)。文書([09-network-validation-procedure.md](../build-package-zabbix/09-network-validation-procedure.md))が最初から「管理端末」「monitor-01」という別ホストからの接続だけをテスト対象にしているのは、この観点からも正しい設計です。ドキュメント自体の修正は不要と判断しました(すでにloopbackでのテストを想定していないため)。
+- **`docker-proxy`はloopback経由の接続をDOCKER-USER chainの外側で処理する**: `ZABBIX_SERVER_BIND_ADDRESS`を`0.0.0.0`にして公開したport 10051へ、sandboxコンテナ自身の`127.0.0.1`から接続すると、`DOCKER-USER`のDROPルール(送信元`0.0.0.0/0`)にヒットしそうに見えて実際には接続が成功しました。これはDockerの`docker-proxy`(userspace proxy、`docker port`で確認可能)がpublished portへの接続を直接acceptし、`FORWARD`/`DOCKER-USER`chainを経由しない経路があるためです(`ps aux`で`/usr/bin/docker-proxy -host-ip 0.0.0.0 -host-port 10051 ...`のプロセスを確認)。**したがって、`ZST-04`/`ZNW-09`の実機検証を将来行う際は、zbx-01自身からのloopback接続で「制限が効いているか」を確認してはいけません**(常に成功してしまい誤って安全と判断する)。文書([09-network-validation-procedure.md](../../archive/build-package-zabbix/09-network-validation-procedure.md))が最初から「管理端末」「monitor-01」という別ホストからの接続だけをテスト対象にしているのは、この観点からも正しい設計です。ドキュメント自体の修正は不要と判断しました(すでにloopbackでのテストを想定していないため)。
 - Ubuntu標準の`apt`アーカイブ(`archive.ubuntu.com`)はこのsandbox環境でも到達可能でしたが、Docker Hub・`repo.zabbix.com`・Launchpad PPAは組織ポリシーにより一律`403`でした。今後同様のクラウドsandbox環境で追加検証を試みる場合、まずこの3系統への到達性を`curl -sS -o /dev/null -w '%{http_code}'`で先に確認すると手戻りが少なくなります。
 
 ## 終了判定

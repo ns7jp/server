@@ -1,10 +1,10 @@
 name: zabbix-lab
 
-# SM-ZBX-001 Zabbix監視基盤構築案件パック（docs/build-package-zabbix/）の構築コード。
+# SM-ZBX-001 Zabbix監視基盤構築案件パック（archive/build-package-zabbix/）の構築コード。
 # zbx-01 (新規Zabbixサーバーホスト) 上で `docker compose -f compose.zabbix.yaml up -d` を
 # 実行する想定。既存の compose.yaml (server-monitor 本体スタック) とは独立しており、
 # 同一ホストで同時に動かす必要はない。詳細設計は
-# docs/build-package-zabbix/02-detailed-design.md を正本とする。
+# archive/build-package-zabbix/02-detailed-design.md を正本とする。
 
 services:
   postgres:
@@ -52,7 +52,7 @@ services:
       # 実ホストでは ZABBIX_SERVER_BIND_ADDRESS をzbx-01のinterface addressへ上書きする。
       # 送信元制限はUFWでは行えない（Dockerが公開したportはUFWが制御するhostのINPUT chainを
       # 経由しないため）。DOCKER-USER iptables chainでmonitor-01のIPだけを許可する
-      # （docs/build-package-zabbix/04-network-ip-plan.md、docs/security.md参照）。
+      # （archive/build-package-zabbix/04-network-ip-plan.md、docs/security.md参照）。
       - "${ZABBIX_SERVER_BIND_ADDRESS:-127.0.0.1}:10051:10051"
     volumes:
       - zabbix_server_data:/var/lib/zabbix

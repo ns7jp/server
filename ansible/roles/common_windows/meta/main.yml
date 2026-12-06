@@ -3,7 +3,7 @@ galaxy_info:
   role_name: common_windows
   author: server-monitor
   description: >-
-    Windows Server baseline for docs/build-package-windows (Firewall rules,
+    Windows Server baseline for archive/build-package-windows (Firewall rules,
     IIS site, windows_exporter, backup policy). Assumes WinRM(HTTPS) is
     already reachable; the initial OS naming and WinRM HTTPS listener
     bootstrap in 05-build-procedure.md 0-2節 must still be done from the

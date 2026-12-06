@@ -74,7 +74,7 @@ VLAN 部（`B4-L2-02`〜`04`）は kernel が `CONFIG_VLAN_8021Q` を有効に�
 | # | シナリオ | 頻度 | 想定時間 | 環境 | 詳細 |
 | --- | --- | --- | --- | --- | --- |
 | D-1 | プロセスダウン → 自動復旧確認 | 月次 | 15 分 | ローカル Docker | [D-1-process-down.md](D-1-process-down.md) |
-| D-2 | ホスト障害 → 別ホストに復元 | 四半期 | 2 時間 | AWS staging（環境待ち） | [roadmap/D-2-host-failure.md](../roadmap/D-2-host-failure.md) |
+| D-2 | ホスト障害 → 別ホストに復元 | 四半期 | 2 時間 | AWS staging（環境待ち） | [roadmap/D-2-host-failure.md](../../archive/roadmap/D-2-host-failure.md) |
 | D-3 | 操作ミス（メトリクス削除）→ スナップから復元 | 四半期 | 1 時間 | AWS staging | **未実装**（AWS 環境待ち）|
 | D-4 | AZ 障害シミュレーション | 半期 | 3 時間 | AWS staging | **未実装**（AWS 環境待ち）|
 | D-5 | リージョン障害（Terraform 別リージョン再適用） | 年次 | 半日 | 別 AWS account | **未実装**（AWS 環境待ち）|
@@ -125,9 +125,9 @@ flowchart TD
 
 | 項目 | ドキュメント |
 | --- | --- |
-| Slack 周知 / 状態遷移 | [docs/incident-comms.md](../incident-comms.md) |
+| Slack 周知 / 状態遷移 | [docs/incident-comms.md](../../archive/incident-comms.md) |
 | 演習ログのテンプレ | [docs/drill-template.md](../drill-template.md) |
-| スナップショット命名規則 | [docs/backup-naming.md](../backup-naming.md) |
+| スナップショット命名規則 | [docs/backup-naming.md](../../archive/backup-naming.md) |
 
 ## 3. 推奨実施タイミング
 
@@ -143,6 +143,6 @@ flowchart TD
 ## 4. 完了条件と紐付け
 
 - 「実機で 1 回成功」したシナリオは DoD の対応項目をチェックする
-  （[docs/backup-restore.md](../backup-restore.md) の演習履歴セクション）。
+  （[docs/backup-restore.md](../../archive/backup-restore.md) の演習履歴セクション）。
 - 演習で見つかった改善アクションは、必ず GitHub Issue or PR に紐付け、月次レビューで
   クローズ状況を確認する。

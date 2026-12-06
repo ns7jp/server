@@ -8,7 +8,7 @@
 
 ## 前提・安全ルール
 
-- [一本道ラーニングパス](../../docs/learning-path.md)のLevel 6（発展）に位置づけられるラボ。
+- [一本道ラーニングパス](../../archive/learning-path.md)のLevel 6（発展）に位置づけられるラボ。
   Level 0〜5 の必修範囲を先に終えてから取り組むことを推奨する。
 - 破棄できるDocker環境で実行する。会社や共有端末では実行しない。
 - 後述の「後始末」で使う `down -v` は、このラボ専用のPostgreSQLデータを消す操作であり、
@@ -125,8 +125,8 @@ AP 側の所属ネットワーク・名前解決まで見て初めて区別で�
 ## 後始末
 
 > `down -v` はこのラボ専用の使い捨てPostgreSQLデータを削除するためのものです。ここで
-> 使ってよいのは、このラボが他と独立した検証用DBだからです。[初心者向け学習ガイド](../../docs/beginner-learning-guide.md)や
-> [一本道ラーニングパス](../../docs/learning-path.md)で「入門では使わない」としている
+> 使ってよいのは、このラボが他と独立した検証用DBだからです。[初心者向け学習ガイド](../../archive/beginner-learning-guide.md)や
+> [一本道ラーニングパス](../../archive/learning-path.md)で「入門では使わない」としている
 > `docker compose down -v` は、本体 `server-monitor` スタック（Prometheus等の永続データ）に
 > 対する操作を指しており、それとは別の対象です。通常の `server-monitor` スタック停止では、
 > ここでも `docker compose down`（`-v`無し）のみを使ってください。

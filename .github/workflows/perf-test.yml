@@ -221,7 +221,7 @@ jobs:
                   "> 上の表は、このジョブで実際に測った値（実測済み）です。GitHub hosted runner は",
                   "> 実行ごとに性能がばらつくため、絶対値の比較ではなく飽和点と p95 の傾向を",
                   "> 読む目的で使います。",
-                  "> 本番相当の判定は `docs/slo.md` の SLO に基づき別途行います。",
+                  "> 本番相当の判定は `archive/slo.md` の SLO に基づき別途行います。",
               ]
           else:
               lines += [
@@ -248,7 +248,7 @@ jobs:
         #     1) 結果 JSON が無い（測定が走っていない）
         #     2) エラー率が PERF_MAX_ERROR_RATE を超えた
         #     3) /healthz が応答しない（前段の Wait ステップで既に失敗します）
-        #   絶対値での SLO 判定は docs/slo.md に基づき、本番相当の環境で別途行います。
+        #   絶対値での SLO 判定は archive/slo.md に基づき、本番相当の環境で別途行います。
         run: |
           python scripts/perf/check_result.py "$PERF_OUT_DIR/result.json" \
             --max-error-rate "$PERF_MAX_ERROR_RATE"

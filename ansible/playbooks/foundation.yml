@@ -4,7 +4,7 @@
 # 着手する最初の一歩として、繰り返し使うことを想定している。
 #
 # site.yml（監視スタック一式）や bootstrap.yml（common role のみ）とは別に
-# 用意した理由は docs/build-package-ansible/01-basic-design.md を参照。
+# 用意した理由は archive/build-package-ansible/01-basic-design.md を参照。
 - name: Build the reusable OS + container runtime foundation
   hosts: foundation
   become: true

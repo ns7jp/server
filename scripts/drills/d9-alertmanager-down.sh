@@ -452,7 +452,7 @@ verdict              : ${VERDICT}
       気づけた経路 (up メトリクス / Prometheus /alerts 画面 / Grafana パネル) を記録してください。
 
 次の手順:
-1. このサマリーを Slack 演習チャンネルに貼る (docs/incident-comms.md)
+1. このサマリーを Slack 演習チャンネルに貼る (archive/incident-comms.md)
 2. docs/drill-template.md をコピーして docs/drills/logs/$(date -u +%Y-%m-%d)-D-6.md を作る
 3. 「通知が来ないことにどれくらいで気づけたか」「気づけた経路」を記入して PR
 

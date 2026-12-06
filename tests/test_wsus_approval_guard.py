@@ -128,7 +128,7 @@ def test_approval_always_attempts_disable_and_preserves_failure(
         [
             PWSH, "-NoProfile", "-NonInteractive", "-File", str(harness),
             "-Scenario", scenario,
-            "-Document", str(ROOT / "docs/build-package-wsus/05-build-procedure.md"),
+            "-Document", str(ROOT / "archive/build-package-wsus/05-build-procedure.md"),
         ],
         capture_output=True,
         text=True,

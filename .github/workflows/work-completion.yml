@@ -3,12 +3,12 @@ name: Work completion check
 on:
   pull_request:
     paths:
-      - "docs/work-completion/**"
+      - "archive/work-completion/**"
       - ".github/workflows/work-completion.yml"
   push:
     branches: [main]
     paths:
-      - "docs/work-completion/**"
+      - "archive/work-completion/**"
       - ".github/workflows/work-completion.yml"
 
 permissions:
@@ -29,4 +29,4 @@ jobs:
           node-version: "24"
           package-manager-cache: false
       - name: Test the read-only work assessment
-        run: node --test docs/work-completion/automation/gate.test.mjs
+        run: node --test archive/work-completion/automation/gate.test.mjs

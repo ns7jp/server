@@ -71,5 +71,5 @@ loopは対象を順番に処理し、変更の有無は対象ごとに判定さ�
 この説明はAIによる復習用で、本人独力による説明の採録ではない。
 
 - [前段：ハンドラー](2026-09-14-lab-base01-handlers-practice.md)
-- [手順案](../../roadmap/lab-base01-ansible-next-exercises.md)
+- [手順案](../../../archive/roadmap/lab-base01-ansible-next-exercises.md)
 - [検証証跡台帳](../README.md)

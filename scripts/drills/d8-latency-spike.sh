@@ -40,7 +40,7 @@ export LC_ALL=C
 
 RUNBOOK="docs/runbooks/latency-spike.md"
 DRILL_ID="D-8"
-SLO_P95_TARGET_MS=500          # docs/slo.md: /healthz の p95 < 500ms (値は変更しない)
+SLO_P95_TARGET_MS=500          # archive/slo.md: /healthz の p95 < 500ms (値は変更しない)
 RTO_TARGET_SECONDS=300         # 設計書: 復旧開始から 5 分以内に戻す
 
 HEALTHZ_URL="http://127.0.0.1:8080/healthz"
@@ -418,7 +418,7 @@ nginx-conf        : ${NGINX_CONF}
 method (指定)     : ${METHOD}
 delay-ms          : ${DELAY_MS}
 samples           : ${SAMPLES}
-slo p95 target    : ${SLO_P95_TARGET_MS} ms  (docs/slo.md)
+slo p95 target    : ${SLO_P95_TARGET_MS} ms  (archive/slo.md)
 rto target        : ${RTO_TARGET_SECONDS} s
 
 実行される手順:
@@ -598,7 +598,7 @@ verdict             : ${VERDICT}
 ===========================================================
 
 次の手順:
-1. このサマリーを Slack 演習チャンネルに貼る (docs/incident-comms.md)
+1. このサマリーを Slack 演習チャンネルに貼る (archive/incident-comms.md)
 2. docs/drill-template.md をコピーして docs/drills/logs/$(date -u +%Y-%m-%d)-D-5.md を作る
 3. 「SLO 超過に気づけたか」「runbook の記述で迷った箇所」を記入して PR
 

@@ -1,6 +1,6 @@
 # 作業結果・引き渡し報告書 — SM-WSUS-001 フェーズ1（2026-09-07）
 
-[作業結果・引き渡し報告書(原本)](../build-package-wsus/11-work-result-report.md)を複製し、2026-09-07に手元Hyper-Vで実施したフェーズ1（ホスト単体構築）の実績を記入したものです。原本は`NOT RUN`のまま保存しています。
+[作業結果・引き渡し報告書(原本)](../../archive/build-package-wsus/11-work-result-report.md)を複製し、2026-09-07に手元Hyper-Vで実施したフェーズ1（ホスト単体構築）の実績を記入したものです。原本は`NOT RUN`のまま保存しています。
 
 試験の詳細は[WSUS構築・試験結果票](2026-09-07-wsus-build-validation.md)、ネットワーク検証は[ネットワーク検証結果票](2026-09-07-network-host-validation-wsus.md)を正本とします。
 
@@ -62,7 +62,7 @@
 
 ## 4. 試験集計
 
-[試験仕様書・結果票](../build-package-wsus/06-test-specification.md)のフェーズ1必須28 IDに対する集計です。
+[試験仕様書・結果票](../../archive/build-package-wsus/06-test-specification.md)のフェーズ1必須28 IDに対する集計です。
 
 | 区分 | 対象ID | PASS | FAIL | BLOCKED | NOT RUN |
 | --- | --- | --- | --- | --- | --- |
@@ -75,7 +75,7 @@
 
 ※ SIT-04は「自己登録は成立したが配置先が`Servers`ではなく`Pilot`」という部分達成であり、期待結果と一致しないため`PASS`として数えていません。集計上は`NOT RUN`ではなく**期待結果未達**として扱い、フェーズ1未完了の理由に含めます。
 
-**フェーズ1判定: `FAIL`。** [試験仕様書](../build-package-wsus/06-test-specification.md)の終了判定「フェーズ1必須IDに`FAIL`・`BLOCKED`・`NOT RUN`が1件でも残る場合、フェーズ1は完了としない」に該当します。
+**フェーズ1判定: `FAIL`。** [試験仕様書](../../archive/build-package-wsus/06-test-specification.md)の終了判定「フェーズ1必須IDに`FAIL`・`BLOCKED`・`NOT RUN`が1件でも残る場合、フェーズ1は完了としない」に該当します。
 
 ## 5. 差異（設計 対 実績）
 
@@ -188,6 +188,6 @@
 | 名前解決・経路・待受・HTTP疎通・Firewallを確認し出力を保存 | 達成 |
 | **引き渡し判定** | **`NOT READY`** |
 
-フェーズ1の必須試験に`FAIL`が1件、期待結果未達が1件残っているため、[引き渡しチェックリスト](../build-package-wsus/07-handover-checklist.md)の受領可条件を満たしません。本パックの引き渡し判定は`NOT READY`のままとします。
+フェーズ1の必須試験に`FAIL`が1件、期待結果未達が1件残っているため、[引き渡しチェックリスト](../../archive/build-package-wsus/07-handover-checklist.md)の受領可条件を満たしません。本パックの引き渡し判定は`NOT READY`のままとします。
 
 構築手順そのものは、9件の誤りを修正すれば通しで実行できることを実証しました。SIT-04・SIT-06の2点は手順書の修正だけでは解決せず、WSUSのクライアント側ターゲティングと承認ルール適用の挙動を実機で追加調査する必要があります。

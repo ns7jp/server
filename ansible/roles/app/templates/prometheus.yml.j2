@@ -18,7 +18,7 @@ alerting:
 
 {% if app_amp_remote_write_url %}
 # 単一ホストPrometheusは、ホストが消えると時系列の正本も一緒に失われる
-# （docs/roadmap/external-probe-central-telemetry.md）。Amazon Managed
+# （archive/roadmap/external-probe-central-telemetry.md）。Amazon Managed
 # Service for Prometheus へ remote_write することで、ホスト外に正本を残す。
 # EC2 instance roleに AMP への remote_write 権限がアタッチされている前提
 # （sigv4はinstance metadataの認証情報を使う）。
@@ -86,7 +86,7 @@ scrape_configs:
   # (windows_exporter host の IIS health エンドポイント等、node_exporter targets
   # と同じ「1 台の監視サーバーが N 台を見る」形)。対象が Docker ホスト外の実マシンの
   # 場合、到達性(実L3接続・Firewall許可)は監視対象ごとに別途確立が必要
-  # (docs/build-package-windows/01-basic-design.md 3.1 参照)。
+  # (archive/build-package-windows/01-basic-design.md 3.1 参照)。
   - job_name: blackbox-probe-health
     metrics_path: /probe
     params:
