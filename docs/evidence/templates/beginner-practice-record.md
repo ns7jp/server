@@ -1,6 +1,6 @@
 # 初心者実習記録テンプレート
 
-[学習ガイドへ戻る](../../beginner-learning-guide.md) / [全体の学習計画](../../learning-path.md)
+[学習ガイドへ戻る](../../../archive/beginner-learning-guide.md) / [全体の学習計画](../../../archive/learning-path.md)
 
 この原本は未記入のまま残し、自分用にコピーして使います。期待値を実測欄へ転記しません。保存例は Git 対象外の `.artifacts/learning/first-practice.md` です。コピー後、このページの相対リンクを使う場合は元のテンプレートを開いてください。
 

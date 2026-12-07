@@ -15,7 +15,7 @@ Grafana、Loki、Alertmanager、D-1 復旧演習の証跡を採録する。
 > 一方、独立した対象host/管理端末でのnetwork検証、Slack実配信、D-2、AWS `apply / destroy`は未採録です。
 > [証跡台帳](README.md)を正本としてください。
 
-実 VM の network / UFW は本ガイドの Docker Compose 起動確認では代替できません。[実ホスト検証手順](../build-package/09-network-validation-procedure.md)を別途実行します。
+実 VM の network / UFW は本ガイドの Docker Compose 起動確認では代替できません。[実ホスト検証手順](../../archive/build-package/09-network-validation-procedure.md)を別途実行します。
 
 ---
 

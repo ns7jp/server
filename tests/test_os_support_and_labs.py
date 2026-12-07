@@ -512,7 +512,7 @@ def test_parameter_sheet_matches_the_time_synchronization_actually_installed():
     common ロールは chrony を導入して起動していた。シート自身が
     「正本は Ansible 変数」と宣言している以上、このずれは残せない。
     """
-    sheet = read("docs", "build-package", "03-parameter-sheet.md")
+    sheet = read("archive", "build-package", "03-parameter-sheet.md")
     debian_vars = read("ansible", "roles", "common", "vars", "Debian.yml")
     redhat_vars = read("ansible", "roles", "common", "vars", "RedHat.yml")
     time_tasks = read("ansible", "roles", "common", "tasks", "time.yml")
@@ -530,7 +530,7 @@ def test_parameter_sheet_matches_the_time_synchronization_actually_installed():
 
 
 def test_parameter_sheet_documents_both_firewall_backends():
-    sheet = read("docs", "build-package", "03-parameter-sheet.md")
+    sheet = read("archive", "build-package", "03-parameter-sheet.md")
     assert "UFW" in sheet
     assert "firewalld" in sheet
     assert "SELinux" in sheet
@@ -695,7 +695,7 @@ def test_ufw_is_enabled_only_after_ssh_rules_are_added():
 
 def test_bringup_runbook_states_what_one_host_cannot_cover():
     """1 台で埋まらないものを、埋まったことにしない。"""
-    runbook = read("docs", "build-package", "10-host-bringup-and-acceptance.md")
+    runbook = read("archive", "build-package", "10-host-bringup-and-acceptance.md")
 
     assert "## 7. この手順で埋まらないもの" in runbook
     for uncovered in ("Slack", "組織 DNS", "D-2", "AWS", "物理層"):
@@ -1288,7 +1288,7 @@ def test_prometheus_config_is_templated_per_environment():
 
 
 def test_prometheus_remote_write_to_amp_is_opt_in():
-    """外部probe / 中央telemetry（docs/roadmap/external-probe-central-telemetry.md）。
+    """外部probe / 中央telemetry（archive/roadmap/external-probe-central-telemetry.md）。
 
     remote_writeを既定で有効にすると、AMP workspaceを持たない既存環境
     （dev、Docker Compose lab）のPrometheusが起動時に無効なURLへ
@@ -1449,7 +1449,7 @@ def test_foundation_combined_molecule_scenarios_exist_and_run_in_ci():
 
     converge / verifyしか持たず、common roleが作るアプリ用アカウントを
     docker roleがそのまま使えるかというrole間の結合はCIで自動検証していな
-    かった（docs/build-package-ansible/07-handover-checklist.mdの未解決
+    かった（archive/build-package-ansible/07-handover-checklist.mdの未解決
     事項）。ansible/molecule/foundation-* がplaybooks/foundation.ymlと同じ
     common → dockerの組み合わせを1コンテナで検証するscenario。
     """

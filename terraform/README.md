@@ -9,13 +9,13 @@
 | `modules/network`・`compute`・`alb`・`monitoring`・`backup` | dev / staging | 未実行（NOT RUN） |
 | `environments/dev`・`staging` | — | 未実行（NOT RUN） |
 
-外部 probe（`synthetics-probe`）と metrics 中央化（`central-metrics`）の module は、一度も実行しないまま staging で既定無効になっていたため、2026-09-27 に削除しました。設計は [docs/roadmap/external-probe-central-telemetry.md](../docs/roadmap/external-probe-central-telemetry.md) に残しています。
+外部 probe（`synthetics-probe`）と metrics 中央化（`central-metrics`）の module は、一度も実行しないまま staging で既定無効になっていたため、2026-09-27 に削除しました。設計は [archive/roadmap/external-probe-central-telemetry.md](../archive/roadmap/external-probe-central-telemetry.md) に残しています。
 
 最初の実行は、dev の最小構成で `plan → apply → 疎通 → destroy` を 1 回行い、実費とともに[検証証跡台帳](../docs/evidence/README.md)へ記録する予定です（テンプレートは [aws-validation.md](../docs/evidence/templates/aws-validation.md)）。
 
 `server-monitor` を AWS 上で再構築する Terraform 構成。設計の根拠は
-[docs/aws-architecture.md](../docs/aws-architecture.md)、コスト計画は
-[docs/cost-report.md](../docs/cost-report.md) を参照する。
+[archive/aws-architecture.md](../archive/aws-architecture.md)、コスト計画は
+[archive/cost-report.md](../archive/cost-report.md) を参照する。
 
 ## ディレクトリ
 
@@ -96,5 +96,5 @@ break-glass/deploy roleを必ずassumeして実行する。通常deploy roleを�
 この構成は NAT Gateway と ALB を含むため、dev であっても常時作成した場合の
 月額は **少なくとも約 7,000 円** となる。dev の 3,000 円は短時間検証で削除忘れを
 検知する警戒値であり、月額見積ではない。実 AWS での適用・費用の証跡は未収録である。
-詳細試算と記録ルールは [docs/cost-report.md](../docs/cost-report.md) および
+詳細試算と記録ルールは [archive/cost-report.md](../archive/cost-report.md) および
 [docs/evidence/README.md](../docs/evidence/README.md) を参照。

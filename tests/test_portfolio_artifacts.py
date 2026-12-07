@@ -71,13 +71,13 @@ def test_build_package_contains_all_delivery_documents():
         "10-host-bringup-and-acceptance.md",
         "11-work-result-report.md",
     }
-    actual = {path.name for path in (ROOT / "docs" / "build-package").glob("*.md")}
+    actual = {path.name for path in (ROOT / "archive" / "build-package").glob("*.md")}
     assert required <= actual
 
 
 def test_beginner_guide_keeps_safe_learning_path_and_evidence_boundary():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    guide = (ROOT / "docs" / "beginner-learning-guide.md").read_text(
+    guide = (ROOT / "archive" / "beginner-learning-guide.md").read_text(
         encoding="utf-8"
     )
 
@@ -99,10 +99,10 @@ def test_beginner_guide_keeps_safe_learning_path_and_evidence_boundary():
 
 def test_learning_path_and_prerequisite_check_are_actionable_and_safe():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    path = (ROOT / "docs" / "learning-path.md").read_text(encoding="utf-8")
+    path = (ROOT / "archive" / "learning-path.md").read_text(encoding="utf-8")
     script = ROOT / "scripts" / "learning" / "check-prerequisites.sh"
 
-    assert "docs/learning-path.md" in readme
+    assert "archive/learning-path.md" in readme
     assert "check-prerequisites.sh" in readme
     for level in range(7):
         assert f"Level {level}" in path
@@ -128,13 +128,13 @@ def test_portfolio_explains_decisions_lessons_and_real_environment_boundary():
     decisions = (ROOT / "docs" / "design-decisions.md").read_text(encoding="utf-8")
     lessons = (ROOT / "docs" / "lessons-learned.md").read_text(encoding="utf-8")
     real_plan = (
-        ROOT / "docs" / "real-environment-validation-plan.md"
+        ROOT / "archive" / "real-environment-validation-plan.md"
     ).read_text(encoding="utf-8")
 
     for link in (
         "docs/design-decisions.md",
         "docs/lessons-learned.md",
-        "docs/real-environment-validation-plan.md",
+        "archive/real-environment-validation-plan.md",
     ):
         assert link in readme
     assert decisions.count("## ADR-") >= 7
@@ -149,10 +149,10 @@ def test_portfolio_explains_decisions_lessons_and_real_environment_boundary():
 
 def test_server_building_keyword_glossary_is_detailed_and_repo_specific():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    guide = (ROOT / "docs" / "beginner-learning-guide.md").read_text(
+    guide = (ROOT / "archive" / "beginner-learning-guide.md").read_text(
         encoding="utf-8"
     )
-    glossary = (ROOT / "docs" / "server-building-keywords.md").read_text(
+    glossary = (ROOT / "archive" / "server-building-keywords.md").read_text(
         encoding="utf-8"
     )
 
@@ -179,7 +179,7 @@ def test_server_building_keyword_glossary_is_detailed_and_repo_specific():
 
 
 def test_test_specification_does_not_claim_unrun_results():
-    text = (ROOT / "docs" / "build-package" / "06-test-specification.md").read_text(
+    text = (ROOT / "archive" / "build-package" / "06-test-specification.md").read_text(
         encoding="utf-8"
     )
     assert "NOT RUN" in text
@@ -188,13 +188,13 @@ def test_test_specification_does_not_claim_unrun_results():
 
 def test_work_result_report_keeps_completion_and_evidence_boundaries():
     report = (
-        ROOT / "docs" / "build-package" / "11-work-result-report.md"
+        ROOT / "archive" / "build-package" / "11-work-result-report.md"
     ).read_text(encoding="utf-8")
-    index = (ROOT / "docs" / "build-package" / "README.md").read_text(
+    index = (ROOT / "archive" / "build-package" / "README.md").read_text(
         encoding="utf-8"
     )
     handover = (
-        ROOT / "docs" / "build-package" / "07-handover-checklist.md"
+        ROOT / "archive" / "build-package" / "07-handover-checklist.md"
     ).read_text(encoding="utf-8")
 
     for expected in (
@@ -337,7 +337,7 @@ def test_git_deployment_fetches_immutable_tracked_release_on_controller():
 
 def test_host_network_validation_covers_required_layers_without_claiming_execution():
     procedure = (
-        ROOT / "docs" / "build-package" / "09-network-validation-procedure.md"
+        ROOT / "archive" / "build-package" / "09-network-validation-procedure.md"
     ).read_text(encoding="utf-8")
     result_template = (
         ROOT / "docs" / "evidence" / "templates" / "network-host-validation.md"
@@ -676,7 +676,7 @@ def test_restore_runner_verifies_checksums_and_refuses_existing_volumes_by_defau
 
 
 def test_demo_is_reproducible_and_does_not_claim_slack_delivery():
-    guide = (ROOT / "docs" / "demo-capture-guide.md").read_text(encoding="utf-8")
+    guide = (ROOT / "archive" / "demo-capture-guide.md").read_text(encoding="utf-8")
     demo = (ROOT / "scripts" / "demo" / "run-demo.sh").read_text(
         encoding="utf-8"
     )
@@ -1153,7 +1153,7 @@ def test_runbooks_use_commands_available_in_the_deployed_stack():
 
 def test_rollback_verify_reuses_the_external_vault_inputs():
     rollback = (
-        ROOT / "docs" / "build-package" / "08-change-rollback-plan.md"
+        ROOT / "archive" / "build-package" / "08-change-rollback-plan.md"
     ).read_text(encoding="utf-8")
     rollback_section = rollback.split("## 6. コード・設定のロールバック", 1)[1]
     verify_command = rollback_section.rsplit("playbooks/deploy.yml\n", 1)[1].split(
@@ -1179,22 +1179,22 @@ def test_current_docs_separate_rollback_and_external_acceptance_boundaries():
         / "2026-08-23-change-CI-GIT-ROLLBACK.md"
     ).read_text(encoding="utf-8")
     handover = (
-        ROOT / "docs" / "build-package" / "07-handover-checklist.md"
+        ROOT / "archive" / "build-package" / "07-handover-checklist.md"
     ).read_text(encoding="utf-8")
     build_package = (
-        ROOT / "docs" / "build-package" / "README.md"
+        ROOT / "archive" / "build-package" / "README.md"
     ).read_text(encoding="utf-8")
     detailed_design = (
-        ROOT / "docs" / "build-package" / "02-detailed-design.md"
+        ROOT / "archive" / "build-package" / "02-detailed-design.md"
     ).read_text(encoding="utf-8")
     rollback_plan = (
-        ROOT / "docs" / "build-package" / "08-change-rollback-plan.md"
+        ROOT / "archive" / "build-package" / "08-change-rollback-plan.md"
     ).read_text(encoding="utf-8")
     parameters = (
-        ROOT / "docs" / "build-package" / "03-parameter-sheet.md"
+        ROOT / "archive" / "build-package" / "03-parameter-sheet.md"
     ).read_text(encoding="utf-8")
     network = (
-        ROOT / "docs" / "build-package" / "04-network-ip-plan.md"
+        ROOT / "archive" / "build-package" / "04-network-ip-plan.md"
     ).read_text(encoding="utf-8")
 
     assert "構成commit / 設定rollback rehearsal" in evidence

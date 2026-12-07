@@ -1,8 +1,8 @@
 # AD構築・試験結果票 — 2026-09-01〜02
 
-[試験仕様書・結果票](../build-package-ad/06-test-specification.md)の原本をコピーし、手元のHyper-V上に構築した`ad-dc01`(Windows Server 2022 Standard 評価版)で実施した結果を記入したものです。ANW-01〜09は[別票](2026-09-01-network-host-validation-ad.md)にあります。
+[試験仕様書・結果票](../../archive/build-package-ad/06-test-specification.md)の原本をコピーし、手元のHyper-V上に構築した`ad-dc01`(Windows Server 2022 Standard 評価版)で実施した結果を記入したものです。ANW-01〜09は[別票](2026-09-01-network-host-validation-ad.md)にあります。
 
-> **この証跡が示す範囲**: ホストPC(Windows 11、Hyper-V)上の内部スイッチに接続したVM 1台で、[構築手順書](../build-package-ad/05-build-procedure.md)のフェーズ1を1手順ずつ実行した記録です。実行者はAI支援セッションで手順を受け取り、結果をスクリーンショットで確認しました。組織DNS、実ドメインメンバー、中央Prometheus、永続host、24h/72h稼働は含みません。
+> **この証跡が示す範囲**: ホストPC(Windows 11、Hyper-V)上の内部スイッチに接続したVM 1台で、[構築手順書](../../archive/build-package-ad/05-build-procedure.md)のフェーズ1を1手順ずつ実行した記録です。実行者はAI支援セッションで手順を受け取り、結果をスクリーンショットで確認しました。組織DNS、実ドメインメンバー、中央Prometheus、永続host、24h/72h稼働は含みません。
 
 > **2026-09-28 追記（実施体制と一次資料）**：[README](../../README.md)の「実行者が私・CI・AI 支援環境のどれかは、各証跡に書く」という方針に沿って、実施者・原因推論の担い手・一次資料の有無を明記します。
 >
@@ -86,5 +86,5 @@ DSRMパスワード、Administratorパスワード、証明書秘密鍵は記載
 ## 終了判定
 
 - 必須: AUT-01〜04、AIT-01〜08/10/11、AST-01〜08、ANW-01〜09 → **31/31 PASS**
-- フェーズ2(AIT-09)は`BLOCKED`のまま。解除条件は[要件定義書](../build-package-ad/00-requirements.md)のとおりで、本ラボでは満たせない
-- 引き渡し判定([07-handover-checklist](../build-package-ad/07-handover-checklist.md))は、永続host・24h/72h確認・組織環境の項目が`NOT RUN`のため、ラボ検証完了にとどまる
+- フェーズ2(AIT-09)は`BLOCKED`のまま。解除条件は[要件定義書](../../archive/build-package-ad/00-requirements.md)のとおりで、本ラボでは満たせない
+- 引き渡し判定([07-handover-checklist](../../archive/build-package-ad/07-handover-checklist.md))は、永続host・24h/72h確認・組織環境の項目が`NOT RUN`のため、ラボ検証完了にとどまる

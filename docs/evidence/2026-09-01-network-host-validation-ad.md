@@ -1,6 +1,6 @@
 # AD実ホスト ネットワーク検証結果票 — 2026-09-01〜02
 
-[実行手順](../build-package-ad/09-network-validation-procedure.md)に沿って、手元のHyper-V上に構築した`ad-dc01`(Windows Server 2022 Standard 評価版)を、ホストPCを管理端末として検証した記録です。[テンプレート](templates/network-host-validation-ad.md)の初期値`NOT RUN`を、実出力を見た項目だけ書き換えています。
+[実行手順](../../archive/build-package-ad/09-network-validation-procedure.md)に沿って、手元のHyper-V上に構築した`ad-dc01`(Windows Server 2022 Standard 評価版)を、ホストPCを管理端末として検証した記録です。[テンプレート](templates/network-host-validation-ad.md)の初期値`NOT RUN`を、実出力を見た項目だけ書き換えています。
 
 > **この証跡が示す範囲**: ホストPC(Hyper-V)と、その内部スイッチ上のVM 1台の間の検証です。組織DNS、実際にドメインへ参加するメンバーホスト、中央Prometheus hostからのscrape、外部ゲートウェイを持つ経路は含みません。
 
@@ -18,7 +18,7 @@
 | フォレスト / ドメイン機能レベル（`Get-ADForest` / `Get-ADDomain`） | `Windows2016Forest` / `Windows2016Domain` |
 | PowerShell バージョン（組込5.1 / 追加導入7.4系） | 対象host `5.1.20348.558`(組込)。7.4系は未導入 |
 | windows_exporter バージョン / SHA256 | `0.31.8` / `0aadce6afb20182b678bfca9e8f2e8464ef48c469b28b4cf02e99d82158f5d40`(amd64.msi。ホストPCでダウンロード・検証し、`Copy-Item -ToSession`で転送後、VM側でも再検証) |
-| 構成図・IP 表の版 | [04-network-ip-plan.md](../build-package-ad/04-network-ip-plan.md)(例示値`192.0.2.0/24`をそのまま採用) |
+| 構成図・IP 表の版 | [04-network-ip-plan.md](../../archive/build-package-ad/04-network-ip-plan.md)(例示値`192.0.2.0/24`をそのまま採用) |
 | raw log / screenshot | セッション中のスクリーンショット(リポジトリには採録せず)。本票の「実出力（要点）」は画面から転記 |
 
 IPは文書の例示値(`192.0.2.0/24`、TEST-NET-1)をそのまま使ったため、マスクしていません。MACアドレスはANW-07でマスクしています。DSRMパスワード、Administratorパスワードはどの出力にも含めていません。
@@ -190,15 +190,15 @@ WinRM/windows_exporterルールのスコープ:
 
 | Issue | 観測事実 | 影響 | 暫定対応 | 恒久対応 / link |
 | --- | --- | --- | --- | --- |
-| #1 LDAPS(636)/GC LDAPS(3269)が待受 | 設計書は「AD CS未導入なので待受しない」と記載していたが、両ポートとも`Listen`。`Cert:\LocalMachine\My`にWinRM HTTPS用自己署名証明書(`CN=ad-dc01.corp.example.test`、サーバー認証EKU)があり、NTDSがこれをLDAPSに自動採用した | 設計書の前提が誤り。動作上の実害はない(クライアントはこの証明書を信頼しないため実用LDAPSにはならない) | 記録のみ | 本PRで[03](../build-package-ad/03-parameter-sheet.md)・[04](../build-package-ad/04-network-ip-plan.md)・[06](../build-package-ad/06-test-specification.md)・[09](../build-package-ad/09-network-validation-procedure.md)・テンプレートを「証明書ストアと整合すればPASS」に修正 |
-| #2 `pktmon start`の構文誤り | 手順書初版の`pktmon start --etw -p 128`では`.etl`が生成されない。`--etw`は存在せず、`start`の`-p`は`--provider`。正しくは`--capture --pkt-size 128` | ANW-07が手順書どおりでは実行不能 | `pktmon start -h`で確認し修正して再実行 | 本PRで[09](../build-package-ad/09-network-validation-procedure.md)を修正 |
-| #3 `DefaultInboundAction`が`NotConfigured`表示 | `Get-NetFirewallProfile`は永続ストアの値を返し、未設定OSでは`NotConfigured`。`-PolicyStore ActiveStore`で`Block`。実動作もBlock(ANW-06(3)で実証) | 手順書・仕様書の期待値`Block`が表示と一致せず、読み手が誤判定しうる | `-PolicyStore ActiveStore`で再確認 | 本PRで[05](../build-package-ad/05-build-procedure.md)・[07](../build-package-ad/07-handover-checklist.md)・[09](../build-package-ad/09-network-validation-procedure.md)にActiveStore指定を追加 |
-| #4 ホストPC側`nltest /dsgetdc`が`ERROR_NO_SUCH_DOMAIN` | 管理端末がワークグループのままで、DNSクライアント設定が`ad-dc01`を向いていない。`nltest`には問い合わせ先の指定がない | 管理端末側の構成による。DC/DNSの欠陥ではない | `Resolve-DnsName -Server`と`ad-dc01`側`nltest`で確認 | 本PRで[09](../build-package-ad/09-network-validation-procedure.md)ANW-03に注記追加 |
-| #5 Firewallルールグループ名がロケール依存 | 日本語版では`DNS サービス`/`Kerberos キー配布センター`/`ファイル レプリケーション`/`DFS レプリケーション`。手順書の英語名は`ObjectNotFound` | 構築手順書AST-08の絞り込みと検証手順ANW-08が手順書どおりでは実行不能 | `Get-NetFirewallRule \| Select -ExpandProperty DisplayGroup -Unique`で実名を確認 | 本PRで[04](../build-package-ad/04-network-ip-plan.md)・[05](../build-package-ad/05-build-procedure.md)・[09](../build-package-ad/09-network-validation-procedure.md)を修正 |
+| #1 LDAPS(636)/GC LDAPS(3269)が待受 | 設計書は「AD CS未導入なので待受しない」と記載していたが、両ポートとも`Listen`。`Cert:\LocalMachine\My`にWinRM HTTPS用自己署名証明書(`CN=ad-dc01.corp.example.test`、サーバー認証EKU)があり、NTDSがこれをLDAPSに自動採用した | 設計書の前提が誤り。動作上の実害はない(クライアントはこの証明書を信頼しないため実用LDAPSにはならない) | 記録のみ | 本PRで[03](../../archive/build-package-ad/03-parameter-sheet.md)・[04](../../archive/build-package-ad/04-network-ip-plan.md)・[06](../../archive/build-package-ad/06-test-specification.md)・[09](../../archive/build-package-ad/09-network-validation-procedure.md)・テンプレートを「証明書ストアと整合すればPASS」に修正 |
+| #2 `pktmon start`の構文誤り | 手順書初版の`pktmon start --etw -p 128`では`.etl`が生成されない。`--etw`は存在せず、`start`の`-p`は`--provider`。正しくは`--capture --pkt-size 128` | ANW-07が手順書どおりでは実行不能 | `pktmon start -h`で確認し修正して再実行 | 本PRで[09](../../archive/build-package-ad/09-network-validation-procedure.md)を修正 |
+| #3 `DefaultInboundAction`が`NotConfigured`表示 | `Get-NetFirewallProfile`は永続ストアの値を返し、未設定OSでは`NotConfigured`。`-PolicyStore ActiveStore`で`Block`。実動作もBlock(ANW-06(3)で実証) | 手順書・仕様書の期待値`Block`が表示と一致せず、読み手が誤判定しうる | `-PolicyStore ActiveStore`で再確認 | 本PRで[05](../../archive/build-package-ad/05-build-procedure.md)・[07](../../archive/build-package-ad/07-handover-checklist.md)・[09](../../archive/build-package-ad/09-network-validation-procedure.md)にActiveStore指定を追加 |
+| #4 ホストPC側`nltest /dsgetdc`が`ERROR_NO_SUCH_DOMAIN` | 管理端末がワークグループのままで、DNSクライアント設定が`ad-dc01`を向いていない。`nltest`には問い合わせ先の指定がない | 管理端末側の構成による。DC/DNSの欠陥ではない | `Resolve-DnsName -Server`と`ad-dc01`側`nltest`で確認 | 本PRで[09](../../archive/build-package-ad/09-network-validation-procedure.md)ANW-03に注記追加 |
+| #5 Firewallルールグループ名がロケール依存 | 日本語版では`DNS サービス`/`Kerberos キー配布センター`/`ファイル レプリケーション`/`DFS レプリケーション`。手順書の英語名は`ObjectNotFound` | 構築手順書AST-08の絞り込みと検証手順ANW-08が手順書どおりでは実行不能 | `Get-NetFirewallRule \| Select -ExpandProperty DisplayGroup -Unique`で実名を確認 | 本PRで[04](../../archive/build-package-ad/04-network-ip-plan.md)・[05](../../archive/build-package-ad/05-build-procedure.md)・[09](../../archive/build-package-ad/09-network-validation-procedure.md)を修正 |
 
 検証手順(ANW)の範囲外だが、同じ構築セッションで見つけた構築手順書の誤りも本PRで修正した:
 
-- `New-ADOrganizationalUnit -Name "Users"`がドメイン直下の既定`CN=Users`コンテナと衝突して作成できない。`Employees`をドメイン直下へ変更([03](../build-package-ad/03-parameter-sheet.md)、[05](../build-package-ad/05-build-procedure.md)、[02](../build-package-ad/02-detailed-design.md)、[08](../build-package-ad/08-change-rollback-plan.md))
+- `New-ADOrganizationalUnit -Name "Users"`がドメイン直下の既定`CN=Users`コンテナと衝突して作成できない。`Employees`をドメイン直下へ変更([03](../../archive/build-package-ad/03-parameter-sheet.md)、[05](../../archive/build-package-ad/05-build-procedure.md)、[02](../../archive/build-package-ad/02-detailed-design.md)、[08](../../archive/build-package-ad/08-change-rollback-plan.md))
 - windows_exporterの導入(構築手順書8節)を飛ばしてANW-05へ進んだため9182が非待受だった。閉域のDCからはGitHubへ到達できないため、ホストPCでダウンロード・ハッシュ検証し`Copy-Item -ToSession`で転送、VM側でも再検証してからインストールした。この方式は「本番DCをインターネットに出さない」運用にも合う
 
 問題の切り分けは[トラブルシュート一次記録テンプレート](templates/troubleshooting-worklog.md)の方式(仮説→反証→実出力)で行い、推測でPASSにしていない。

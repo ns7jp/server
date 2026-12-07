@@ -1,7 +1,7 @@
 ---
 # dhcp-01 (SM-DHCP-001) 向けの isc-dhcp-server 構築。
 # 対象は Debian 系（Ubuntu）のみ。RHEL 系は package/service 名が異なり、
-# 未対応（docs/build-package-dhcp/00-requirements.md の対象外を参照）。
+# 未対応（archive/build-package-dhcp/00-requirements.md の対象外を参照）。
 - name: Refuse an unsupported OS family before any host mutation
   ansible.builtin.assert:
     that:
@@ -44,7 +44,7 @@
       Refusing DHCP mutation: interface, subnet/netmask/range, routers, DNS
       servers, domain name, lease times, and every reservation (unique name /
       MAC / fixed IP) must all validate before dhcpd.conf is rendered.
-      See docs/build-package-dhcp/03-parameter-sheet.md.
+      See archive/build-package-dhcp/03-parameter-sheet.md.
 
 - name: Install isc-dhcp-server
   ansible.builtin.apt:

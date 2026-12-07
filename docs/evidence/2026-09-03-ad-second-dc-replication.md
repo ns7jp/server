@@ -1,6 +1,6 @@
 # 2台目DC追加とレプリケーション実測 — 2026-09-03
 
-[基本設計書](../build-package-ad/01-basic-design.md)3.4節の発展構成「2台目のDC追加とレプリケーション実測」を、[phase1-hardened](2026-09-02-work-result-SM-AD-001.md)の`ad-dc01`に対して実施した記録です。同じ演習で、前日の[System State復元演習](2026-09-02-ad-restore-drill.md)が`ad-dc01`のSYSVOLに残していた欠損を**2件**発見・修復し、さらに[LAB-12](2026-09-02-ad-restore-drill.md)の「セキュリティ設定はGPOで管理する」という是正が新規DCに対して実際に機能することを検証しました。
+[基本設計書](../../archive/build-package-ad/01-basic-design.md)3.4節の発展構成「2台目のDC追加とレプリケーション実測」を、[phase1-hardened](2026-09-02-work-result-SM-AD-001.md)の`ad-dc01`に対して実施した記録です。同じ演習で、前日の[System State復元演習](2026-09-02-ad-restore-drill.md)が`ad-dc01`のSYSVOLに残していた欠損を**2件**発見・修復し、さらに[LAB-12](2026-09-02-ad-restore-drill.md)の「セキュリティ設定はGPOで管理する」という是正が新規DCに対して実際に機能することを検証しました。
 
 > **2台目を建てる価値**: この演習で見つかった欠陥3件(SYSVOLの`scripts`欠損、Default Domain Policyの`gpt.ini`欠損、2設定がGPO化されていなかったこと)は、**すべて単一DC構成では無症状**でした。冗長化は可用性のためだけでなく、「設定が正しく配信されているか」を検証する手段でもあります。
 
@@ -155,7 +155,7 @@ dcdiag /test:knowsofroleholders /q → 無出力(合格)
 
 ### 7. dc02のフェーズ1相当設定
 
-昇格直後の`ad-dc02`に、dc01と同じ[構築手順書](../build-package-ad/05-build-procedure.md)の要塞化を適用しました。
+昇格直後の`ad-dc02`に、dc01と同じ[構築手順書](../../archive/build-package-ad/05-build-procedure.md)の要塞化を適用しました。
 
 | 項目 | 手順書の該当節 | 結果 |
 | --- | --- | --- |
@@ -340,7 +340,7 @@ Get-ScheduledTask -TaskPath '\Microsoft\Windows\Backup\' | Get-ScheduledTaskInfo
 - **03:30ではなく起動7分半後に走った。** ラボのVMは03:30に停止していたため、Windows Server Backupのタスクがキャッチアップ実行しました。登録の不具合ではなく、常時起動でない環境での正常な振る舞いです。**24時間稼働でない環境ではバックアップ時刻は保証されない**という前提の確認になります
 - **所要時間が24分17秒→63分48秒(2.6倍)に伸びた。** この時間帯(10:44〜11:48)は同一ホスト上でdc02の昇格・DFSR初期同期・チェックポイントのマージが並行していました。因果を断定はできませんが、他に説明のつく変化がありません。**バックアップ枠は他の負荷と競合しない時間帯に取る必要がある**ことを示す実測値です
 
-保持14日という目標値については、現時点で2世代・14GB使用/20GBのため、この容量では14日分は入りません。[パラメータシート](../build-package-ad/03-parameter-sheet.md)記載のとおり、Windows Server Backupに世代数・日数を指定するパラメータは存在せず、格納先の空き容量に応じた自動ローテーションです。**目標値を満たすには格納先容量の見積もりが必要**であり、本ラボの20GBでは不足します。
+保持14日という目標値については、現時点で2世代・14GB使用/20GBのため、この容量では14日分は入りません。[パラメータシート](../../archive/build-package-ad/03-parameter-sheet.md)記載のとおり、Windows Server Backupに世代数・日数を指定するパラメータは存在せず、格納先の空き容量に応じた自動ローテーションです。**目標値を満たすには格納先容量の見積もりが必要**であり、本ラボの20GBでは不足します。
 
 ## インシデントと欠陥(LAB-16〜22)
 
@@ -354,12 +354,12 @@ Get-ScheduledTask -TaskPath '\Microsoft\Windows\Backup\' | Get-ScheduledTaskInfo
 | LAB-19 | 昇格後、dc02に`NETLOGON`共有が作られず`dcdiag`の`NetLogons`/`DFSREvent`が失敗 | DFSR初期同期の未完了 | DFSRは`4604`(初期複製完了)・`State: 4`(Normal)で正常。しかし**dc01の`C:\Windows\SYSVOL\domain`に`scripts`フォルダーが存在しない**(`DfsrPrivate`と`Policies`のみ)。dc01では`NETLOGON`共有だけが残っていた | 前日のSystem State非権威復元でdc01のSYSVOLから`scripts`が失われていた。単一DCでは既存の共有定義が残るため症状が出ず、**2台目を追加して初めて顕在化**した | dc01で`New-Item C:\Windows\SYSVOL\domain\scripts`を作成 → DFSRがdc02へ複製 → dc02で`Restart-Service Netlogon` → `NETLOGON`共有が作成され`dcdiag /test:netlogons /test:advertising /q`が無出力(合格) |
 
 | LAB-20 | dc02にGPOが1件も適用されない(`gpresult /r`の適用GPO一覧が空) | 複製の遅延 / OU配置ミス / 権限 | dc02は`OU=Domain Controllers`に正しく存在。GPO側の`GptTmpl.inf`には`LDAPServerIntegrity=4,2`が存在。dc02のGPイベントに**7257(GPOのダウンロード失敗)**、対象は`{31B2F340-...}`(Default Domain Policy) | Default Domain Policyの`gpt.ini`が**両DCで欠損**。09-02のSystem State非権威復元の巻き添え。**GPOのダウンロードが1件失敗すると適用サイクル全体が中断する**ため、Default Domain Controllers Policyにも到達していなかった | dc01で`gpt.ini`(`[General]`/`Version=4`)を再作成しADオブジェクト側の版数と一致させる → DFSRでdc02へ複製 → dc02で`gpupdate /force` → 7257が消え**8004**(成功)に変化 |
-| LAB-21 | 後付けディスクへの`New-Partition -DriveLetter D`が`The requested access path is already in use` | `Initialize-Disk`の失敗 / ディスク番号の誤り | `Get-Disk -Number 1`は`GPT`/`Online`で正常。`Get-Volume`にD:が**CD-ROM**として存在(マウント中のインストールISO) | DVDドライブがD:を先に占有していた。dc01は最初からVHDX 2本構成でD:が固定ディスクに割り当たっていたため発生しなかった | ホストで`Set-VMDvdDrive -Path $null`→`Remove-VMDvdDrive`(OSインストール済みでISO不要) → ゲストでD:を割り当て。[構築手順書](../build-package-ad/05-build-procedure.md)9.1節に注記を追加 |
+| LAB-21 | 後付けディスクへの`New-Partition -DriveLetter D`が`The requested access path is already in use` | `Initialize-Disk`の失敗 / ディスク番号の誤り | `Get-Disk -Number 1`は`GPT`/`Online`で正常。`Get-Volume`にD:が**CD-ROM**として存在(マウント中のインストールISO) | DVDドライブがD:を先に占有していた。dc01は最初からVHDX 2本構成でD:が固定ディスクに割り当たっていたため発生しなかった | ホストで`Set-VMDvdDrive -Path $null`→`Remove-VMDvdDrive`(OSインストール済みでISO不要) → ゲストでD:を割り当て。[構築手順書](../../archive/build-package-ad/05-build-procedure.md)9.1節に注記を追加 |
 | LAB-22 | 日次03:30のスケジュールバックアップが03:30に実行されていない | 登録の失敗 | Backupイベント`1`(開始)が**10:44:21**、Systemイベント`6005`(OS起動)が**10:36:44**。`4`(成功)まで到達 | ラボのVMが03:30に停止していたため、Windows Server Backupのタスクが起動後にキャッチアップ実行した。登録自体は正常 | 是正不要。**常時起動でない環境ではバックアップ実行時刻は保証されない**ことを前提として記録 |
 
 LAB-19は、[復元演習の証跡](2026-09-02-ad-restore-drill.md)で`dcdiag`の`DFSREvent`失敗を「DSRM起動時のNTDS依存サービス起動失敗が System ログに残っているだけ」と判断した点が不十分だったことを示します。当該証跡の判断はこの発見をもって訂正します。**復元後は`dcdiag`の合否だけでなく、SYSVOL配下に`Policies`と`scripts`が揃っているかをファイルシステムで確認すべき**でした。
 
-> **2026-09-28 訂正**：LAB-19・LAB-20 の原因欄と本文にある「09-02 の System State 非権威復元の巻き添え」は、記録の突き合わせから立てた**最有力の仮説**で、確かめてはいません。当時は、DFSR が退避したファイルを置く `DfsrPrivate` 配下の `PreExisting`・`ConflictAndDeleted` や、`DFS Replication` ログのイベントを確認していないためです。また、唯一の DC を System State 復元するときは `-authsysvol`(SYSVOL の権威復元)を付けるのが Microsoft の手順で、09-02 の演習はこれを付けていませんでした。さらに、LAB-20 の対応(`gpt.ini` の手書き再作成)は GPO の適用を再開させる**応急処置**です。`GptTmpl.inf` は再作成していないため、Default Domain Policy の中身は欠けたままです。正規の復旧は、事前の GPO バックアップからの `Restore-GPO`、または最終手段としての `dcgpofix` です。手順書は [05](../build-package-ad/05-build-procedure.md) 14節で直しました。
+> **2026-09-28 訂正**：LAB-19・LAB-20 の原因欄と本文にある「09-02 の System State 非権威復元の巻き添え」は、記録の突き合わせから立てた**最有力の仮説**で、確かめてはいません。当時は、DFSR が退避したファイルを置く `DfsrPrivate` 配下の `PreExisting`・`ConflictAndDeleted` や、`DFS Replication` ログのイベントを確認していないためです。また、唯一の DC を System State 復元するときは `-authsysvol`(SYSVOL の権威復元)を付けるのが Microsoft の手順で、09-02 の演習はこれを付けていませんでした。さらに、LAB-20 の対応(`gpt.ini` の手書き再作成)は GPO の適用を再開させる**応急処置**です。`GptTmpl.inf` は再作成していないため、Default Domain Policy の中身は欠けたままです。正規の復旧は、事前の GPO バックアップからの `Restore-GPO`、または最終手段としての `dcgpofix` です。手順書は [05](../../archive/build-package-ad/05-build-procedure.md) 14節で直しました。
 
 ## 学び
 

@@ -1,7 +1,7 @@
 # windows_exporterの最小権限化(gMSA) — 2026-09-07
 
-[03 パラメータシート](../build-package-ad/03-parameter-sheet.md)・[02 詳細設計書](../build-package-ad/02-detailed-design.md)・
-[07 引き渡しチェックリスト](../build-package-ad/07-handover-checklist.md)で「AST-07相当の継続課題」として
+[03 パラメータシート](../../archive/build-package-ad/03-parameter-sheet.md)・[02 詳細設計書](../../archive/build-package-ad/02-detailed-design.md)・
+[07 引き渡しチェックリスト](../../archive/build-package-ad/07-handover-checklist.md)で「AST-07相当の継続課題」として
 記録していた、windows_exporterサービスの実行アカウント(既定`LocalSystem`)の最小権限化を実施した記録です。
 
 対象は現時点で唯一のDCである`ad-dc02`です(`ad-dc01`は[2026-09-04のFSMO奪取](2026-09-04-ad-fsmo-seize.md)で削除済み)。
@@ -172,6 +172,6 @@ windows_exporter  Running CORP\svc-winexp$
 
 `ad-dc02`のwindows_exporterサービスは、gMSA `CORP\svc-winexp$`(`Performance Monitor Users`
 グループのメンバーのみ、特権グループには非所属)で稼働しています。
-[パラメータシート](../build-package-ad/03-parameter-sheet.md)・[詳細設計書](../build-package-ad/02-detailed-design.md)・
-[引き渡しチェックリスト](../build-package-ad/07-handover-checklist.md)に「継続課題」として記録していた
+[パラメータシート](../../archive/build-package-ad/03-parameter-sheet.md)・[詳細設計書](../../archive/build-package-ad/02-detailed-design.md)・
+[引き渡しチェックリスト](../../archive/build-package-ad/07-handover-checklist.md)に「継続課題」として記録していた
 最小権限化はこれで解消しました。

@@ -6,7 +6,7 @@
 # しか持たず、common role が作るアプリ用アカウントを docker role がそのまま
 # 使う場面（roles/docker/molecule/*/prepare.yml で手動再現していた前提）を
 # role をまたいで自動検証していなかった
-# （docs/build-package-ansible/07-handover-checklist.md の未解決事項）。
+# （archive/build-package-ansible/07-handover-checklist.md の未解決事項）。
 #
 # collections は CI / 構築手順書側で `ansible-galaxy collection install -r
 # ansible/requirements.yml` により導入する。molecule の galaxy dependency は

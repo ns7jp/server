@@ -2,7 +2,7 @@
 
 **HTTP エラーを数える修正後も 502 が再現し、CI は正しく失敗しました。** 並列 4 で 15,795 件中 3,324 件（21.0446%）が HTTP 502 です。これは集計修正の実構成での再試験であり、502 を解消した結果ではありません。
 
-[旧結果の再分析](2026-09-17-performance-ci-analysis.md) / [性能試験の手順](../performance-test.md) / [証跡台帳](README.md)
+[旧結果の再分析](2026-09-17-performance-ci-analysis.md) / [性能試験の手順](../../archive/performance-test.md) / [証跡台帳](README.md)
 
 ## 実行版と原資料
 

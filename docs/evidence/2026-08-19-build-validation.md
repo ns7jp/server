@@ -1,6 +1,6 @@
 # 試験仕様書・結果票 — 2026-08-19
 
-[docs/build-package/06-test-specification.md](../build-package/06-test-specification.md) の原本をコピーし、
+[docs/build-package/06-test-specification.md](../../archive/build-package/06-test-specification.md) の原本をコピーし、
 実際に確認できた項目だけ結果を記入したもの。**全件を埋めていない。** 空欄のまま残っている `NOT RUN` は
 未確認であることの表明であり、恥じるべきものではない（原本の運用ルールどおり）。
 
@@ -62,7 +62,7 @@ IT-01・02・03・04・05・08・10、ST-01・02・04 は **NOT RUN** のまま�
 
 ## 関連
 
-- [試験仕様書（原本）](../build-package/06-test-specification.md)
+- [試験仕様書（原本）](../../archive/build-package/06-test-specification.md)
 - [検証証跡台帳](README.md)
 - [Molecule フル実行記録 2026-08-17](2026-08-17-molecule.md)
 - [ローカル可観測性証跡 2026-08-18](2026-08-18-local-observability.md)

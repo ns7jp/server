@@ -1,8 +1,8 @@
 # Ansible自動化基盤 フェーズ2（RHEL系）構築・試験結果票 — 2026-09-04
 
-[試験仕様書・結果票](../build-package-ansible/06-test-specification.md)のフェーズ2項目（AFIT-06、AFST-06）について、Hyper-V上に構築した`ans-el9-01`（AlmaLinux 9.7）へ`ansible/playbooks/foundation.yml`を`--limit ans-el9-01`で適用した結果を記入したものです。[フェーズ1（Ubuntu、`ans-01`）の結果票](2026-09-04-ansible-foundation-build.md)と対になる記録です。
+[試験仕様書・結果票](../../archive/build-package-ansible/06-test-specification.md)のフェーズ2項目（AFIT-06、AFST-06）について、Hyper-V上に構築した`ans-el9-01`（AlmaLinux 9.7）へ`ansible/playbooks/foundation.yml`を`--limit ans-el9-01`で適用した結果を記入したものです。[フェーズ1（Ubuntu、`ans-01`）の結果票](2026-09-04-ansible-foundation-build.md)と対になる記録です。
 
-> **この証跡が示す範囲、および重要な制約**: 対象VM`ans-el9-01`は、**今回新規に作ったホストではなく、以前に別の用途（Zabbixサーバー・MySQL・Apache httpdなどを含む検証）で使っていたVMを再利用**したものです。そのため、[00-requirements.md](../build-package-ansible/00-requirements.md)や[04-network-ip-plan.md](../build-package-ansible/04-network-ip-plan.md)が前提とする「まっさらな新規ホストへの適用」「SSHのみの最小公開」という条件では**成立しません**。`common`/`docker` role自体が正しく動作すること、冪等性、SELinux/sshd/chrony/dnf-automaticの設定は実測できましたが、「新規構築」「最小公開」の証跡としては別途、専用の新規VMでの再実施が必要です。
+> **この証跡が示す範囲、および重要な制約**: 対象VM`ans-el9-01`は、**今回新規に作ったホストではなく、以前に別の用途（Zabbixサーバー・MySQL・Apache httpdなどを含む検証）で使っていたVMを再利用**したものです。そのため、[00-requirements.md](../../archive/build-package-ansible/00-requirements.md)や[04-network-ip-plan.md](../../archive/build-package-ansible/04-network-ip-plan.md)が前提とする「まっさらな新規ホストへの適用」「SSHのみの最小公開」という条件では**成立しません**。`common`/`docker` role自体が正しく動作すること、冪等性、SELinux/sshd/chrony/dnf-automaticの設定は実測できましたが、「新規構築」「最小公開」の証跡としては別途、専用の新規VMでの再実施が必要です。
 
 ## 基本情報
 
@@ -51,7 +51,7 @@ fatal: [ans-el9-01]: FAILED! =>
 | firewalld（`common` roleが追加したルール） | PASS（ただし下記の限定つき） | `sudo firewall-cmd --list-all`の`rich rules`に`rule family="ipv4" port port="22" protocol="tcp" accept limit value="4/m"`が設計どおり追加されている |
 | 最小公開（AFST-03相当） | **対象外（再利用VMのため不成立）** | 同じ`firewall-cmd --list-all`に、`services: cockpit dhcpv6-client http`、`ports: 10051/tcp 10050/tcp`が残っている。`ss -lntup`でも`zabbix_server`（多数）、`zabbix_agent2`（10050/tcp）、`mysqld`、`httpd`（80/tcp）、`cupsd`、`rpcbind`のLISTENが確認できた。**これらは`common`/`docker` roleが追加したものではなく、VM再利用前の環境から残っているもの。** `common` roleのfirewalld管理は「必要なルールを追加する」設計であり、無関係な既存ルールを削除しないため、この状態は roleの欠陥ではない |
 
-> **2026-09-28 訂正**：上表の「時刻同期」PASSは、`chronyd`サービスが`active`であることだけを確かめたもので、時刻が同期しているかは記録していません。同期の確認方法は[試験仕様書](../build-package-ansible/06-test-specification.md)のAFIT-04（2026-09-28改訂）を参照してください。
+> **2026-09-28 訂正**：上表の「時刻同期」PASSは、`chronyd`サービスが`active`であることだけを確かめたもので、時刻が同期しているかは記録していません。同期の確認方法は[試験仕様書](../../archive/build-package-ansible/06-test-specification.md)のAFIT-04（2026-09-28改訂）を参照してください。
 
 ## 未実施・今後の課題
 

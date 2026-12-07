@@ -1,6 +1,6 @@
 # 作業結果・引き渡し報告書 — SM-AD-001 ラボ構築（2026-09-01〜02）
 
-[原本](../build-package-ad/11-work-result-report.md)を複製し、手元のHyper-V上に構築した`ad-dc01`のフェーズ1作業結果を記入したものです。原本は上書きしていません。
+[原本](../../archive/build-package-ad/11-work-result-report.md)を複製し、手元のHyper-V上に構築した`ad-dc01`のフェーズ1作業結果を記入したものです。原本は上書きしていません。
 
 > **この報告書が示す範囲**: ホストPC(Windows 11、Hyper-V)上の内部スイッチに接続したVM 1台に対する、フェーズ1(ホスト単体構築)の作業実績です。引き渡し先は本人(ポートフォリオ用途)であり、組織の本番環境への引き渡しではありません。永続host、24h/72h稼働、組織DNS、実ドメインメンバー、中央Prometheusからのscrapeは含みません。
 
@@ -10,7 +10,7 @@
 | --- | --- |
 | 案件ID | `SM-AD-001` |
 | 変更ID / チケット | `SM-AD-001-LAB01`(チケットシステムなし。本報告書とPR #128 / #129 / 本PRで代替) |
-| 作業目的 | ADパック([docs/build-package-ad/](../build-package-ad/README.md))のフェーズ1手順を実機で通しで実行し、手順書の妥当性を確認して証跡を残す |
+| 作業目的 | ADパック([docs/build-package-ad/](../../archive/build-package-ad/README.md))のフェーズ1手順を実機で通しで実行し、手順書の妥当性を確認して証跡を残す |
 | 対象環境 / ホスト | Hyper-V Gen2 VM `ad-dc01`(`ad-dc01.corp.example.test`、`192.0.2.50/24`、内部スイッチ`ADLab-Internal`) |
 | 対象フェーズ(フェーズ1のみ / フェーズ1+2) | フェーズ1のみ |
 | ドメインFQDN | `corp.example.test`(設計値どおり) |
@@ -38,7 +38,7 @@
 | DSRMパスワードが秘密値台帳で生成・保管され、NFR-07相当の強度を満たしている | PASS | AUT-02。値は未確認(設計上の強度基準と手順の記載を確認) |
 | 変更前後の状態識別子を固定 | PASS | `before-forest-creation` → `phase1-complete` |
 | VM/ハイパーバイザーのスナップショット取得可否を確認 | PASS | 4世代のチェックポイントを取得(下記) |
-| Go / No-Go 条件を確認 | PASS | [変更・ロールバック計画](../build-package-ad/08-change-rollback-plan.md)。ロールバック手段はチェックポイント復元 |
+| Go / No-Go 条件を確認 | PASS | [変更・ロールバック計画](../../archive/build-package-ad/08-change-rollback-plan.md)。ロールバック手段はチェックポイント復元 |
 
 チェックポイントの系譜: `自動チェックポイント(09/01 11:39)` → `before-forest-creation(13:57)` → `before-ait11-reexecution-test(17:06)` → `phase1-complete(09/02 11:19)`。
 
@@ -67,7 +67,7 @@
 | 構築・結合試験(AIT) | 11 | 10 | 0 | 1 | 0 | 同上(AIT-09がBLOCKED) |
 | セキュリティ試験(AST) | 8 | 8 | 0 | 0 | 0 | 同上 |
 | ネットワーク実機検証(ANW) | 9 | 9 | 0 | 0 | 0 | [2026-09-01 network validation](2026-09-01-network-host-validation-ad.md) |
-| 合計 | 32 | 31 | 0 | 1 | 0 | [試験仕様書・結果票](../build-package-ad/06-test-specification.md) |
+| 合計 | 32 | 31 | 0 | 1 | 0 | [試験仕様書・結果票](../../archive/build-package-ad/06-test-specification.md) |
 
 フェーズ1の必須31 IDは31/31 PASS。BLOCKEDの1件はフェーズ2(AIT-09)であり、設計時点で前提が揃わないことが分かっていた項目です。
 
@@ -122,11 +122,11 @@
 | 2台目DC追加によるレプリケーション実測 | 実施済み(2026-09-03) | `ad-dc02`を追加し複製遅延17.8秒を実測、FSMO移譲でフォレスト2役割をdc02へ分離([証跡](2026-09-03-ad-second-dc-replication.md))。**dc02のフェーズ1相当設定を完了**(WinRM HTTPS / Firewall / RDP / SMBv1 / windows_exporter 0.31.8 / System Stateバックアップ 27分4秒)し、**GPO化したセキュリティ設定3件の自動継承**も検証済み |
 | **DC 1台停止時の可用性試験** | **実施済み(2026-09-03)** | `ad-dc01`を計画停止し`ad-dc02`単独での継続性を実測([証跡](2026-09-03-ad-dc-outage-drill.md))。中核機能(DNS/LDAP/Kerberos/GC)は継続、PDC/RIDマスター固有の操作のみ縮退。復帰後の**ディレクトリ完全収束18分31秒**を実測し、DNS復旧だけでは自然収束しないこと(`repadmin /syncall`が必要)を発見 |
 | **FSMO役割の奪取(seize)** | **実施済み(2026-09-04)** | `ad-dc01`を復旧不能と想定し`ad-dc02`から`-Force`でドメインレベル3役割を奪取、`ntdsutil`でメタデータクリーンアップ([証跡](2026-09-04-ad-fsmo-seize.md))。単一DCでの全機能正常稼働を確認し、`ad-dc01`のVMも削除。基本設計書3.4節の発展課題はすべて実施済み |
-| **GPOの健全性(SYSVOL側の実体)** | 是正済み(2026-09-03) | 09-02のSystem State復元により、Default Domain Policyの`gpt.ini`と`GptTmpl.inf`、および`SYSVOL\domain\scripts`が失われていた。**単一DCでは無症状**(GPOは1件も適用されない状態だが、適用済みのローカルポリシーが残るため)。2台目追加時に発覚し、`gpt.ini`再作成と`scripts`作成で復旧([証跡](2026-09-03-ad-second-dc-replication.md) LAB-19/LAB-20)。復元後の確認手順を[構築手順書](../build-package-ad/05-build-procedure.md)14節に追加 |
-| **セキュリティ設定のGPO化(残り2件)** | 是正済み(2026-09-03) | LAB-12では`LDAPServerIntegrity`のみGPO化していたが、`LdapEnforceChannelBinding`とDSアクセス監査はレジストリ/`auditpol`直編集のままで、**新規DCへ引き継がれない状態**だった。両方をDefault Domain Controllers Policyへ移し、両DCで実効値の一致を確認。[構築手順書](../build-package-ad/05-build-procedure.md)7.1・7.3節を改訂 |
+| **GPOの健全性(SYSVOL側の実体)** | 是正済み(2026-09-03) | 09-02のSystem State復元により、Default Domain Policyの`gpt.ini`と`GptTmpl.inf`、および`SYSVOL\domain\scripts`が失われていた。**単一DCでは無症状**(GPOは1件も適用されない状態だが、適用済みのローカルポリシーが残るため)。2台目追加時に発覚し、`gpt.ini`再作成と`scripts`作成で復旧([証跡](2026-09-03-ad-second-dc-replication.md) LAB-19/LAB-20)。復元後の確認手順を[構築手順書](../../archive/build-package-ad/05-build-procedure.md)14節に追加 |
+| **セキュリティ設定のGPO化(残り2件)** | 是正済み(2026-09-03) | LAB-12では`LDAPServerIntegrity`のみGPO化していたが、`LdapEnforceChannelBinding`とDSアクセス監査はレジストリ/`auditpol`直編集のままで、**新規DCへ引き継がれない状態**だった。両方をDefault Domain Controllers Policyへ移し、両DCで実効値の一致を確認。[構築手順書](../../archive/build-package-ad/05-build-procedure.md)7.1・7.3節を改訂 |
 | monitor-win-01のドメイン参加検証 | NOT RUN | 同上 |
 | windows_exporterサービスアカウントの最小権限化 | NOT READY | `LocalSystem`で導入 |
-| 定期バックアップのスケジュール登録 | **実動確認済み(2026-09-03)** | 登録: `wbadmin enable backup -addtarget:D: -schedule:03:30 -systemstate -quiet`。**自動実行を確認**: `LastRunTime 2026/09/03 10:43:43` / `LastTaskResult 0` / `NextRunTime 2026/09/04 3:30:30`、Backupログ`ID 1`(10:44:21)→`ID 4`(11:48:09)。ただし実行は03:30ではなく**OS起動7分半後のキャッチアップ**(ラボVMは03:30に停止していたため)。所要は他VMの構築作業と並行したため**63分48秒**(単独実行時24分17秒の2.6倍)。24時間稼働でない環境では実行時刻が保証されないこと、バックアップ枠は他の負荷と競合させないことを[構築手順書](../build-package-ad/05-build-procedure.md)9.1節に追記 |
+| 定期バックアップのスケジュール登録 | **実動確認済み(2026-09-03)** | 登録: `wbadmin enable backup -addtarget:D: -schedule:03:30 -systemstate -quiet`。**自動実行を確認**: `LastRunTime 2026/09/03 10:43:43` / `LastTaskResult 0` / `NextRunTime 2026/09/04 3:30:30`、Backupログ`ID 1`(10:44:21)→`ID 4`(11:48:09)。ただし実行は03:30ではなく**OS起動7分半後のキャッチアップ**(ラボVMは03:30に停止していたため)。所要は他VMの構築作業と並行したため**63分48秒**(単独実行時24分17秒の2.6倍)。24時間稼働でない環境では実行時刻が保証されないこと、バックアップ枠は他の負荷と競合させないことを[構築手順書](../../archive/build-package-ad/05-build-procedure.md)9.1節に追記 |
 | バックアップ保持14日の達成 | NOT MET(ラボ) | D:(20GB)に2世代で14GB使用、残り6GB。**この容量では14日分は保持できない**。Windows Server Backupに世代数・日数の指定パラメータは無く、格納先の空き容量に応じた自動ローテーションのため、目標値の達成には格納先容量の見積もりが必要 |
 | 組み込み管理者(RID 500)の改名 | 実施済み(2026-09-02 夕) | 昇格後のためドメイン側で`Set-ADUser -SamAccountName` + `Rename-ADObject`。新名称で`whoami`成功、`SID.EndsWith('-500')=True`。新名称は秘密値台帳。DSRM用の名前は`Administrator`のまま(昇格後は変更不可) |
 | PowerShell 7.4系の追加導入 | NOT RUN | 任意 |
@@ -146,7 +146,7 @@
 | 試験結果・実行ログ | [2026-09-01 build validation](2026-09-01-ad-build-validation.md) | 受領(本人) |
 | ネットワーク実機検証結果票 | [2026-09-01 network validation](2026-09-01-network-host-validation-ad.md) | 受領(本人) |
 | 運用ランブック | [運用runbook索引](../runbooks/README.md)(AD固有のrunbookは未作成) | 受領(本人) |
-| backup / restore手順 | [パラメータシート](../build-package-ad/03-parameter-sheet.md)「バックアップ設計」、[構築手順書](../build-package-ad/05-build-procedure.md)復元節 | 受領(本人)。復元の実演は未実施 |
+| backup / restore手順 | [パラメータシート](../../archive/build-package-ad/03-parameter-sheet.md)「バックアップ設計」、[構築手順書](../../archive/build-package-ad/05-build-procedure.md)復元節 | 受領(本人)。復元の実演は未実施 |
 | 変更 / rollback記録 | 本報告書2節のチェックポイント系譜。`Restore-VMSnapshot -VMName ad-dc01 -Name <name>`で復元 | 受領(本人) |
 | DSRMパスワードの受け渡し・再発行方法 | 本人のローカル秘密値メモ。再発行は`ntdsutil "set dsrm password"` | 受領(本人) |
 | その他の秘密値 | 組み込み管理者(RID 500)は2026-09-02に改名済み。新名称は本人のローカル秘密値メモのみ(このリポジトリには記載しない)。DSRM用アカウント名は`Administrator`のまま。WinRM証明書の秘密鍵はVM内ストアのみ | 受領(本人) |
@@ -160,7 +160,7 @@
 - [x] 一時設定・テストデータを撤去し、最終状態を採録した(検証用ユーザー削除、一時IP削除、pktmon停止、MSI削除、`phase1-complete`取得)
 - [x] ロールバックまたは復元の開始条件と連絡先を共有した(チェックポイント復元。連絡先は本人)
 - [x] DSRMパスワードの受け渡し・再発行方法を、値を記載せずに共有した
-- [ ] [引き渡しチェックリスト](../build-package-ad/07-handover-checklist.md)を完了した — 永続host・24h/72h・組織環境の項目が対象外のため、ラボ範囲の項目のみ確認
+- [ ] [引き渡しチェックリスト](../../archive/build-package-ad/07-handover-checklist.md)を完了した — 永続host・24h/72h・組織環境の項目が対象外のため、ラボ範囲の項目のみ確認
 
 | 判定 | 値 |
 | --- | --- |

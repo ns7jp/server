@@ -1,6 +1,6 @@
 # 実習一覧と検証範囲
 
-[作品の概要](../README.md) / [全件の検証証跡台帳](evidence/README.md) / [実装・設計・教材](project-reference.md)
+[作品の概要](../README.md) / [全件の検証証跡台帳](evidence/README.md) / [実装・設計・教材](../archive/project-reference.md)
 
 README に掲載した代表事例の背景と、従来の実習一覧・CI の確認範囲をまとめています。
 個々の実施日・環境・実行者を区別して読み、別々の演習を全構成の合格として合算しません。新しい記録は[検証証跡台帳](evidence/README.md)から確認できます。
@@ -43,7 +43,7 @@ AD の作業結果と、障害・課題 15 件（LAB-01〜15）の対処は[作�
 
 旧 VM が残っていないため、新しい Hyper-V ラボを用意しました。[新ラボの実行記録](evidence/2026-09-28-new-hyperv-lab-operations.md)には、本人の承認を受けて **Codex が操作・判定した結果**をまとめています。上記の本人による実習や、AI なしの独力再現とは分けています。
 
-Ubuntu の10サービス起動と OS 再起動後の33項目を確認しました。0・1・6時間の点検記録はありますが、記録の欠測と時計の不一致があり、24時間前に本人の指示で終了したため、**24時間試験は未完了・未合格**です。AD はフォレスト作成後の確認待ち、WSUS は起動準備まで、別 VM は復元先の OS・Docker 準備までです。バックアップ転送・別 VM 復元・第三者確認は未実施です。[続編の手順](partial-lab-continuation.md)では、これらの部分結果と残作業を区別しています。
+Ubuntu の10サービス起動と OS 再起動後の33項目を確認しました。0・1・6時間の点検記録はありますが、記録の欠測と時計の不一致があり、24時間前に本人の指示で終了したため、**24時間試験は未完了・未合格**です。AD はフォレスト作成後の確認待ち、WSUS は起動準備まで、別 VM は復元先の OS・Docker 準備までです。バックアップ転送・別 VM 復元・第三者確認は未実施です。[続編の手順](../archive/partial-lab-continuation.md)では、これらの部分結果と残作業を区別しています。
 
 ## CI での性能改善と保存済みデモ
 
@@ -58,9 +58,9 @@ Ubuntu の10サービス起動と OS 再起動後の33項目を確認しまし�
 | 実装済み | 認証付き Flask アプリ、Compose、監視、Ansible、復旧手順 | コードが存在することと各環境で動作することは別 |
 | 記録済みの CI 実測 | [2026-08-22 の E2E](evidence/2026-08-22-full-stack-e2e.md)：一括構築・冪等性・復旧・復元など 23 ID PASS | 当該 commit の使い捨て Ubuntu runner。最新差分や永続ホストの保証には使わない |
 | 記録済みの VM 実測 | [2026-09-04 Ubuntu の基盤構築](evidence/2026-09-04-ansible-foundation-build.md)と[AlmaLinux の基盤構築](evidence/2026-09-04-ansible-foundation-el9-build.md)：`foundation.yml` の `common` / `docker` role 適用・冪等性 | 監視全体の `site.yml` とは別。AlmaLinux は再利用 VM で、新規構築・最小公開の証明には未到達 |
-| 記録済みの手作業構築（2026-09） | [手元の VM で私が確認したこと](#手元の-vm-で私が確認したこと)の Ubuntu・Docker 最小構成・AD / WSUS の各記録。AD / WSUS は [AD 構築案件パック](build-package-ad/README.md)と [WSUS 構築案件パック](build-package-wsus/README.md)の手順書・試験仕様書に沿って構築・試験し、実機で見つけた手順書の誤り・欠落（AD 6 件・WSUS 9 件）を修正（[AD の作業結果](evidence/2026-09-02-work-result-SM-AD-001.md)・[WSUS の作業結果](evidence/2026-09-07-work-result-SM-WSUS-001.md)） | AI の手順案内を受けた手作業で、本リポジトリの Ansible（Windows 用 role を含む）は使っていない。監視全体の同時稼働と通知、組織 DNS・クライアント PC、中央 Prometheus からの収集（BLOCKED）、電源断からの復旧、独力での再現、長期稼働は `NOT RUN` |
+| 記録済みの手作業構築（2026-09） | [手元の VM で私が確認したこと](#手元の-vm-で私が確認したこと)の Ubuntu・Docker 最小構成・AD / WSUS の各記録。AD / WSUS は [AD 構築案件パック](../archive/build-package-ad/README.md)と [WSUS 構築案件パック](../archive/build-package-wsus/README.md)の手順書・試験仕様書に沿って構築・試験し、実機で見つけた手順書の誤り・欠落（AD 6 件・WSUS 9 件）を修正（[AD の作業結果](evidence/2026-09-02-work-result-SM-AD-001.md)・[WSUS の作業結果](evidence/2026-09-07-work-result-SM-WSUS-001.md)） | AI の手順案内を受けた手作業で、本リポジトリの Ansible（Windows 用 role を含む）は使っていない。監視全体の同時稼働と通知、組織 DNS・クライアント PC、中央 Prometheus からの収集（BLOCKED）、電源断からの復旧、独力での再現、長期稼働は `NOT RUN` |
 | AI が実行した新ラボ（2026-09-27〜28） | [実行記録](evidence/2026-09-28-new-hyperv-lab-operations.md)：Ubuntu10サービス、OS再起動後33項目、0・1・6時間点検 | 24時間試験は未完了・未合格、本人の独力再現ではない。新ADの受け入れ・WSUS通し試験・別VM復元も未完了 |
 | 記録済みの本人操作（2026-11） | [11月の確認結果](#11月の本人操作で確認したこと)：監視・ローカル通知・手動復旧の一巡、Nginx の復旧判断の説明、AD のクライアント利用とアクセス制御 | AI の案内付き。原画像・生ログは未収録で、独力再現や過去の未完了試験の合格には読み替えない |
-| 未実施・未達 | AWS の実適用・削除、Slack 実配信、D-2 ホスト障害復元は `NOT RUN`。新ラボの24時間観測は開始後に終了し未合格、72時間確認は `NOT RUN` | [実測計画](real-environment-validation-plan.md)と日付付き記録を参照 |
+| 未実施・未達 | AWS の実適用・削除、Slack 実配信、D-2 ホスト障害復元は `NOT RUN`。新ラボの24時間観測は開始後に終了し未合格、72時間確認は `NOT RUN` | [実測計画](../archive/real-environment-validation-plan.md)と日付付き記録を参照 |
 
 実行者が私・CI・AI 支援環境のどれかは、原則として各証跡に書いています。2026-08-19 の [D-1](drills/logs/2026-08-19-D-1.md) と[二セグメント障害ラボ](evidence/2026-08-19-network-drill.md)の記録には実行者の記載がなく、実行者不明として扱います。2026-09-07 の [dc02 の時刻同期](evidence/2026-09-07-ad-dc02-time-sync-fix.md)と [windows_exporter の最小権限化](evidence/2026-09-07-ad-windows-exporter-least-privilege.md)の記録も、本文には実行者の記載がありません。プロフィールでは 2026-09-01〜15 の VM の記録を、AI の手順案内を受けて私が操作したものとしており、この 2 本もその期間に入ります。そのことを各記録の冒頭に追記しています。

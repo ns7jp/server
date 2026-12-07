@@ -47,7 +47,7 @@ GP番号は本報告書専用。PASSは画像から確認できた観点に限�
 
 ## 計画からの変更
 
-[元の手順案](../../roadmap/lab-base01-git-next-exercises.md)ではlisten_portの変更を予定していたが、
+[元の手順案](../../../archive/roadmap/lab-base01-git-next-exercises.md)ではlisten_portの変更を予定していたが、
 開始時の実ファイルは`environment_name: staging`の1行だった（E01）。実物に合わせて
 環境名だけを変更し、ブランチ名も`practice/staging-name`とした。
 コンフリクト演習を先に行わず、既存の2コミットを使った履歴検索へ進んだ。

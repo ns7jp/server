@@ -72,7 +72,7 @@ flowchart LR
 ## SLO と SLI 計測経路
 
 `server-monitor` は社内向け監視ダッシュボードとして以下の SLO を定める（詳細は
-[docs/slo.md](slo.md) を参照）。
+[archive/slo.md](../archive/slo.md) を参照）。
 
 | SLO | 目標 | 計測 |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ flowchart LR
 （`slo:burn_rate:rate{5m,30m,1h,6h}`）で計算し、各アラートには対応するランブック URL
 を `annotations.runbook_url` で付与する。Alertmanager と blackbox-exporter 自身の
 `up` も監視対象に含め、監視の仕組み自体が止まっていないかも確認できるようにしている。
-詳細は [docs/slo.md](slo.md) を参照。
+詳細は [archive/slo.md](../archive/slo.md) を参照。
 
 ## ログ収集とラベル設計
 
@@ -124,7 +124,7 @@ OS 設定、Docker / Compose スタック、監視配付物、秘密値、バッ
 CI（`.github/workflows/ansible-check.yml`）で `ansible-lint` と Molecule scenario の
 構文を確認する。冪等性と verify を含む完全な `molecule test` は手動 workflow
 （`.github/workflows/ansible-integration.yml`）の実行結果を証跡として残す。
-詳細手順は [Ansible 配備手順](deployment-ansible.md) を参照。
+詳細手順は [Ansible 配備手順](../archive/deployment-ansible.md) を参照。
 
 ## 可用性と拡張
 

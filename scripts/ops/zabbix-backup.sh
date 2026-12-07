@@ -4,9 +4,9 @@
 # zbx-01 上で `docker compose -f compose.zabbix.yaml` によって起動している postgres
 # コンテナから `pg_dump` (custom format) を採取し、保持世代を超えた古いdumpを削除する。
 # systemd timer からの日次実行を想定している(設計値は毎日03:45 Asia/Tokyo、
-# docs/build-package-zabbix/05-build-procedure.md 参照)。
+# archive/build-package-zabbix/05-build-procedure.md 参照)。
 #
-# 復元手順はこのスクリプトの範囲外。docs/build-package-zabbix/08-change-rollback-plan.md
+# 復元手順はこのスクリプトの範囲外。archive/build-package-zabbix/08-change-rollback-plan.md
 # の手順に従い、別コンテナ/別DBへ `pg_restore` して確認する。
 #
 # 使い方:

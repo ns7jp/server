@@ -57,4 +57,4 @@ WSL の executable は存在したが、Linux distribution は未導入だった
 - Linux runtime、監視、障害復旧、対象ホスト受け入れ: **NOT RUN**
 - 案件の引き渡し判定: **`NOT READY`**
 
-次の有効な gate は、変更を commit した SHA に対する CI と Full-stack E2E、その後の独立した Ubuntu Server 24.04 LTS VM での[受け入れ手順](../build-package/10-host-bringup-and-acceptance.md)です。
+次の有効な gate は、変更を commit した SHA に対する CI と Full-stack E2E、その後の独立した Ubuntu Server 24.04 LTS VM での[受け入れ手順](../../archive/build-package/10-host-bringup-and-acceptance.md)です。

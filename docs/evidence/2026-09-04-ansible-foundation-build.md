@@ -1,6 +1,6 @@
 # Ansible自動化基盤 構築・試験結果票 — 2026-09-04
 
-[試験仕様書・結果票](../build-package-ansible/06-test-specification.md)の原本をコピーし、Hyper-V上に構築した`ans-01`(Ubuntu 24.04.4 LTS)へ`ansible/playbooks/foundation.yml`を適用した結果を記入したものです。原本は`NOT RUN`のまま保持し、実施結果はこの日付付きファイルへ記録します。
+[試験仕様書・結果票](../../archive/build-package-ansible/06-test-specification.md)の原本をコピーし、Hyper-V上に構築した`ans-01`(Ubuntu 24.04.4 LTS)へ`ansible/playbooks/foundation.yml`を適用した結果を記入したものです。原本は`NOT RUN`のまま保持し、実施結果はこの日付付きファイルへ記録します。
 
 > **この証跡が示す範囲**: 本人のホストPC(Windows、Hyper-V)上の仮想スイッチに接続したVM 1台（Ubuntu 24.04、Hyper-V Quick Create経由）へ、WSL2(Ubuntu-24.04)をAnsible controllerとして`foundation.yml`（`common` + `docker` role）を適用した記録です。実行者はAI支援セッションで手順を受け取り、コマンドと出力をスクリーンショットで確認しました。フェーズ2（AlmaLinux/Rocky 9実機）、CI（GitHub Actions）でのMolecule実行、恒久稼働・再起動後確認は対象外です。
 
@@ -34,7 +34,7 @@
 
 | ID | 確認対象 | 結果 | 実出力（要点）/ 備考 |
 | --- | --- | --- | --- |
-| — | 適用前確認（`--check --diff`） | 想定どおりの失敗 | `TASK [common : Ensure chrony is enabled and running]`で`fatal: Could not find the requested service chrony: host`。play recap `ok=11 changed=2 unreachable=0 failed=1 skipped=2`。check modeではchronyパッケージが実導入されないため後続moduleが前提を欠く、[詳細設計書](../build-package-ansible/02-detailed-design.md#check-modeの限界)に記載済みの制約どおりの挙動 |
+| — | 適用前確認（`--check --diff`） | 想定どおりの失敗 | `TASK [common : Ensure chrony is enabled and running]`で`fatal: Could not find the requested service chrony: host`。play recap `ok=11 changed=2 unreachable=0 failed=1 skipped=2`。check modeではchronyパッケージが実導入されないため後続moduleが前提を欠く、[詳細設計書](../../archive/build-package-ansible/02-detailed-design.md#check-modeの限界)に記載済みの制約どおりの挙動 |
 | AFIT-01 | 新規構築（Ubuntu） | PASS | `ansible-playbook -i inventory/foundation.local.yml playbooks/foundation.yml --ask-become-pass`。play recap `ok=55 changed=5 unreachable=0 failed=0 skipped=14 rescued=0 ignored=0` |
 | AFIT-02 | 冪等性 | PASS | 直後の再実行で`ok=54 changed=0 failed=0 skipped=14`。後述の欠陥修正（`common_admin_sudo_nopasswd: true`追加）後にも再実行し、`changed=1`（sudoersのみ）→再々実行で`changed=0`を再確認。2回、独立して冪等性を実測 |
 | AFIT-03 | Docker動作確認 | PASS | `ansible-admin`で`sudo docker version`（Client/Server共に`29.8.0`、containerd `v2.3.4`、runc `v1.5.1`）、`docker compose version`（`v5.5.1`）、`systemctl is-active docker`（`active`） |
@@ -43,7 +43,7 @@
 | AFIT-06 | RHEL系（フェーズ2）構築 | BLOCKED | 実VM未用意のため未着手（既存の状態を維持） |
 | AFIT-07 | 実ホストnetwork | PASS | 下表AFNW参照。AFNW-01〜05すべてPASS（AFNW-06は任意項目でNOT RUN） |
 
-> **2026-09-28 訂正**：AFIT-04の備考にある「NTPポート（`127.0.0.1:323`、`[::1]:323`）」は誤りです。323/udpは、`chronyc`コマンドが`chronyd`へ状態を問い合わせるための**制御用ポート（cmdport）**で、NTPの通信に使うポートは123/udpです。また、`chronyd`がポートを待ち受けていることは、時刻が同期していることを意味しません。この記録で確認できたのは「`chronyd`が起動している」ところまでで、**同期状態は記録されていません**。当時の期待結果（[試験仕様書](../build-package-ansible/06-test-specification.md)のAFIT-04、`systemctl is-active chrony`が`active`）に照らした判定としてPASSは残しますが、同期の確認にはなっていません。試験仕様書のAFIT-04は、`chronyc tracking`（`Leap status: Normal`）、`chronyc sources`（`^*`の行）、`timedatectl`（`System clock synchronized: yes`）で同期を確かめる形に改訂しました。`ans-01`での再確認は行っていません（同期まで確認した例は[lab-base01の初期構築](2026-09-08-lab-base01-initial-build.md)のT-03）。
+> **2026-09-28 訂正**：AFIT-04の備考にある「NTPポート（`127.0.0.1:323`、`[::1]:323`）」は誤りです。323/udpは、`chronyc`コマンドが`chronyd`へ状態を問い合わせるための**制御用ポート（cmdport）**で、NTPの通信に使うポートは123/udpです。また、`chronyd`がポートを待ち受けていることは、時刻が同期していることを意味しません。この記録で確認できたのは「`chronyd`が起動している」ところまでで、**同期状態は記録されていません**。当時の期待結果（[試験仕様書](../../archive/build-package-ansible/06-test-specification.md)のAFIT-04、`systemctl is-active chrony`が`active`）に照らした判定としてPASSは残しますが、同期の確認にはなっていません。試験仕様書のAFIT-04は、`chronyc tracking`（`Leap status: Normal`）、`chronyc sources`（`^*`の行）、`timedatectl`（`System clock synchronized: yes`）で同期を確かめる形に改訂しました。`ans-01`での再確認は行っていません（同期まで確認した例は[lab-base01の初期構築](2026-09-08-lab-base01-initial-build.md)のT-03）。
 
 ## セキュリティ試験（AFST）
 
@@ -76,7 +76,7 @@
 
 `common` roleが作る管理者アカウント（`ansible-admin`）は、SSH公開鍵は登録するがパスワードを一切設定しない。一方`common_admin_sudo_nopasswd`の既定値は`false`（sudoにpasswordを要求）のため、既定のままだと**そのアカウントのsudoが恒久的に成功しない**。`ansible-lint`・`--syntax-check`・sudoersの`visudo -cf`検証はいずれも構文レベルの検査であり、この意味論的な欠陥は捕まえない。実機で`ansible-admin`のsudoを試して初めて発覚した。
 
-対応として、`ansible/inventory/group_vars/foundation/main.yml`の既定値に`common_admin_sudo_nopasswd: true`を追加した（本PRに含む）。鍵認証をこのgroupの唯一の認証要素と位置づける設計判断で、[02-detailed-design.md](../build-package-ansible/02-detailed-design.md)の設計方針と整合する。
+対応として、`ansible/inventory/group_vars/foundation/main.yml`の既定値に`common_admin_sudo_nopasswd: true`を追加した（本PRに含む）。鍵認証をこのgroupの唯一の認証要素と位置づける設計判断で、[02-detailed-design.md](../../archive/build-package-ansible/02-detailed-design.md)の設計方針と整合する。
 
 ## 見つかった構築上のつまずき（欠陥ではないが記録する事実）
 
@@ -91,4 +91,4 @@
 - AFST-07（未対応OSでの安全停止、任意の追加確認）
 - フェーズ2（AlmaLinux/Rocky 9実機、AFIT-06・AFST-06）
 - CI（GitHub Actions）上での`ansible-lint`・`--syntax-check`の実行結果確認（この証跡はpipのcollection取得によるローカル代替。CI本来の実行結果とは別）
-- 再起動後の設定保持確認（[10-host-bringup-and-acceptance.md](../build-package-ansible/10-host-bringup-and-acceptance.md)の範囲）
+- 再起動後の設定保持確認（[10-host-bringup-and-acceptance.md](../../archive/build-package-ansible/10-host-bringup-and-acceptance.md)の範囲）

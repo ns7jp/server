@@ -1,6 +1,6 @@
 # WSUS構築・試験結果票（SM-WSUS-001 フェーズ1） — 2026-09-07
 
-[WSUS版案件パック](../build-package-wsus/README.md)（案件ID`SM-WSUS-001`）のフェーズ1（ホスト単体構築）を、手元Hyper-V上の検証用VM 1台で通しで実施した記録です。原本は[試験仕様書・結果票](../build-package-wsus/06-test-specification.md)であり、そちらは`NOT RUN`のまま保存しています。
+[WSUS版案件パック](../../archive/build-package-wsus/README.md)（案件ID`SM-WSUS-001`）のフェーズ1（ホスト単体構築）を、手元Hyper-V上の検証用VM 1台で通しで実施した記録です。原本は[試験仕様書・結果票](../../archive/build-package-wsus/06-test-specification.md)であり、そちらは`NOT RUN`のまま保存しています。
 
 > **この証跡が示す範囲**: Windows 11 Pro上のHyper-V（内部スイッチ`ADLab-Internal`）に立てたWindows Server 2022評価版VM 1台での結果です。ホストPCが管理端末とNATゲートウェイを兼ねており、独立した管理端末・組織DNS・実TLS証明書・他のドメインメンバーからの検証は含みません。24時間/72時間の連続稼働、実IPでのインターネット越しFirewall検証も含みません。
 
@@ -24,7 +24,7 @@
 | 依存ドメイン | `corp.example.test`（`ad-dc02`=`192.0.2.51`単独。`ad-dc01`は[2026-09-04のFSMO奪取](2026-09-04-ad-fsmo-seize.md)で削除済み） |
 | 手順書の誤り・欠落 | **9件**を実機で検出（下記「実機で見つけた手順書の誤り」節） |
 
-**総合判定を`FAIL`とした理由**: SIT-06（自動承認ルールの動作確認）が期待結果と一致しませんでした。[試験仕様書](../build-package-wsus/06-test-specification.md)の終了判定は「フェーズ1必須IDに`FAIL`・`BLOCKED`・`NOT RUN`が1件でも残る場合、フェーズ1は完了としない」と定めているため、26 IDが`PASS`であってもフェーズ1は未完了です。
+**総合判定を`FAIL`とした理由**: SIT-06（自動承認ルールの動作確認）が期待結果と一致しませんでした。[試験仕様書](../../archive/build-package-wsus/06-test-specification.md)の終了判定は「フェーズ1必須IDに`FAIL`・`BLOCKED`・`NOT RUN`が1件でも残る場合、フェーズ1は完了としない」と定めているため、26 IDが`PASS`であってもフェーズ1は未完了です。
 
 ## 実施環境
 
@@ -249,7 +249,7 @@ WSUSコンソールのGUIレポート機能（NFR-08が注記する「レポー�
 **設計どおりの手順では実施できなかった点が2つあります。**
 
 1. 手順書・パラメータシートは`sqlcmd`の使用を想定していますが、**WID単体構成には`sqlcmd.exe`が同梱されません**（誤り9）。.NET `System.Data.SqlClient`で名前付きパイプへ直接接続する方式に置き換えました。
-2. [試験仕様書](../build-package-wsus/06-test-specification.md)は「別ボリューム/別ホストへ復元し、内容が一致することを確認」としていますが、**WIDは別名データベースへの復元をスキーマ検証で拒否します**（`データベース 'SUSDB_RestoreTest' のスキーマの検証が失敗しました`）。WIDがMicrosoft製品専用の制限付きインスタンスであることによる制約です。そのため、実運用の復旧と同じ`SUSDB`自身への`WITH REPLACE`復元に切り替えて内容一致を確認しました。「別ボリューム/別ホスト」への復元は、外部SQL Server（系統B）でなければ成立しません。
+2. [試験仕様書](../../archive/build-package-wsus/06-test-specification.md)は「別ボリューム/別ホストへ復元し、内容が一致することを確認」としていますが、**WIDは別名データベースへの復元をスキーマ検証で拒否します**（`データベース 'SUSDB_RestoreTest' のスキーマの検証が失敗しました`）。WIDがMicrosoft製品専用の制限付きインスタンスであることによる制約です。そのため、実運用の復旧と同じ`SUSDB`自身への`WITH REPLACE`復元に切り替えて内容一致を確認しました。「別ボリューム/別ホスト」への復元は、外部SQL Server（系統B）でなければ成立しません。
 
 ### セキュリティ試験
 

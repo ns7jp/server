@@ -8,7 +8,7 @@
 | 演習スクリプト | [`scripts/drills/d8-latency-spike.sh`](../../../scripts/drills/d8-latency-spike.sh) |
 | 対応 runbook（復旧手順書） | [`docs/runbooks/latency-spike.md`](../../runbooks/latency-spike.md) |
 | 演習一覧 | [`docs/drills/README.md`](../README.md) |
-| 関連 SLO | [`docs/slo.md`](../../slo.md) |
+| 関連 SLO | [`archive/slo.md`](../../../archive/slo.md) |
 
 使い方: このファイルを `docs/drills/logs/<実施日>-D-5-latency-spike.md` という名前でコピーし、
 コピーしたほうへ記入します。このテンプレート自体は空のまま残してください。

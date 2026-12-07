@@ -9,11 +9,11 @@ L2（VLAN、同一セグメント内の到達）と L3（ルーティング、�
 
 ## 前提・安全ルール
 
-- [一本道ラーニングパス](../../docs/learning-path.md)のLevel 6（発展）に位置づけられるラボ。
+- [一本道ラーニングパス](../../archive/learning-path.md)のLevel 6（発展）に位置づけられるラボ。
   Level 0〜5 の必修範囲を先に終えてから取り組むことを推奨する。
 - 破棄できるDocker環境で実行する。会社や共有端末では実行しない。
 - ネットワーク名前空間の構築に `privileged` なコンテナを1台使う（用語は
-  [サーバー構築キーワード集](../../docs/server-building-keywords.md#privileged)参照）。
+  [サーバー構築キーワード集](../../archive/server-building-keywords.md#privileged)参照）。
   権限はそのコンテナ1台へ閉じてあり、host側のネットワークには何も残らない。
 - 実行していない確認は `NOT RUN` と記録し、PASSと書かない。
 

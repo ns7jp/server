@@ -1,5 +1,5 @@
 ---
-# docs/build-package-windows/05-build-procedure.md の0〜2節(コンピューター名、
+# archive/build-package-windows/05-build-procedure.md の0〜2節(コンピューター名、
 # WinRM HTTPSリスナーの有効化)は、対象ホストへのリモート接続経路がまだ無い
 # 状態から行う作業であり、Ansible(WinRMベース)では実行できない。必ず
 # ハイパーバイザーのコンソールから直接ログオンして先に済ませておくこと。

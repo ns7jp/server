@@ -36,7 +36,7 @@ ansible-playbook -i inventory/staging.local.yml playbooks/deploy.yml
 | memory 90%超過 | [memory-pressure.md](memory-pressure.md) | container別使用量、OOM、host process |
 | Alertmanager / blackbox停止 | [alertmanager-down.md](alertmanager-down.md) | 通知経路・SLI計測自体の欠損 |
 
-host停止から別hostへ戻すD-2は[設計・手順のみ](../roadmap/D-2-host-failure.md)で、実測は`NOT RUN`です。
+host停止から別hostへ戻すD-2は[設計・手順のみ](../../archive/roadmap/D-2-host-failure.md)で、実測は`NOT RUN`です。
 D-1は[日付付き証跡](../drills/logs/2026-08-19-D-1.md)がありますが、個々のrunbookを
 引き渡し対象hostで実施した証跡には読み替えません。
 

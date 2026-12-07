@@ -16,14 +16,14 @@
 #   クライアント側は IP を持たない（送信元 0.0.0.0）。Docker の既定 bridge は
 #   コンテナの IP を自分の IPAM で払い出してしまうため、コンテナ内から実際に
 #   DISCOVER を送って dhcpd に応答させる構成にはひと手間要る
-#   （docs/build-package-dhcp/README.md にも同じ理由を記載）。
+#   （archive/build-package-dhcp/README.md にも同じ理由を記載）。
 #
 #   bridge を経由しない veth の直結（point-to-point）にすれば、この問題は
 #   最初から発生しない。dhcp01 と client01 を 1 本の veth で直結し、
 #   その上で本物の DISCOVER/OFFER/REQUEST/ACK を流す。
 #
 # dhcp01 は「管理用 NIC」と「払い出し対象セグメント用 NIC」の 2 本を持つ。
-# これは docs/build-package-dhcp/04-network-ip-plan.md の設計（SSHは管理面、
+# これは archive/build-package-dhcp/04-network-ip-plan.md の設計（SSHは管理面、
 # DHCPペイロードは払い出し対象セグメント側interfaceだけに絞る）をそのまま
 # ネットワーク構成に反映したもの。
 #

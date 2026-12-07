@@ -120,7 +120,7 @@ if [[ "$MINIMAL" == false ]]; then
     pass "Ansible playbook: $(version_line ansible-playbook --version)"
   else
     warn "ansible/ansible-playbookがPATHにありません（一本道ラーニングパスのLevel 4で必要になります）"
-    next "Ubuntu: pipx install ansible-core（詳細はdocs/deployment-ansible.mdを参照）"
+    next "Ubuntu: pipx install ansible-core（詳細はarchive/deployment-ansible.mdを参照）"
   fi
 fi
 

@@ -63,6 +63,6 @@ free -h
 
 ## 参考
 
-- [SLO 定義](../slo.md)
+- [SLO 定義](../../archive/slo.md)
 - [レイテンシ Runbook](./latency-spike.md)
 - [対応する演習スクリプト（D-7 メモリ圧迫）](../../scripts/drills/d7-memory-pressure.sh)

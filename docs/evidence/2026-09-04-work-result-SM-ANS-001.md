@@ -1,6 +1,6 @@
 # 作業結果・引き渡し報告書 — SM-ANS-001（2026-09-04 記入版）
 
-[原本](../build-package-ansible/11-work-result-report.md)をコピーし、`ans-01`への`foundation.yml`初回構築の結果を記入したものです。
+[原本](../../archive/build-package-ansible/11-work-result-report.md)をコピーし、`ans-01`への`foundation.yml`初回構築の結果を記入したものです。
 
 ## 1. 案件概要
 
@@ -45,7 +45,7 @@
 
 | 発生日 | 内容 | 原因 | 対応 | 再発防止 |
 | --- | --- | --- | --- | --- |
-| 2026-09-04 | Hyper-V Quick CreateのVMが起動直後、`eth0`が`DOWN`でIPv4が付かなかった | VMイメージに`/etc/netplan/`設定が1つも存在せず、systemd-networkdが`eth0`を管理していなかった（`unmanaged`） | `dhcp4: true`のnetplan設定を手動作成し`netplan apply` | 案件パックの欠陥ではなくVMイメージ側の初期状態。[10-host-bringup-and-acceptance.md](../build-package-ansible/10-host-bringup-and-acceptance.md)への注記を検討 |
+| 2026-09-04 | Hyper-V Quick CreateのVMが起動直後、`eth0`が`DOWN`でIPv4が付かなかった | VMイメージに`/etc/netplan/`設定が1つも存在せず、systemd-networkdが`eth0`を管理していなかった（`unmanaged`） | `dhcp4: true`のnetplan設定を手動作成し`netplan apply` | 案件パックの欠陥ではなくVMイメージ側の初期状態。[10-host-bringup-and-acceptance.md](../../archive/build-package-ansible/10-host-bringup-and-acceptance.md)への注記を検討 |
 | 2026-09-04 | `common` roleが作る`ansible-admin`アカウントのsudoが恒久的に失敗する（パスワード未設定 + `common_admin_sudo_nopasswd`既定`false`） | roleの設計がVaultを使わない前提のため、鍵以外の認証要素を渡す手段が無いままsudoにpasswordを要求していた | `group_vars/foundation/main.yml`へ`common_admin_sudo_nopasswd: true`を追加 | [欠陥台帳](defects-found.md)#30に記録。同様の管理者アカウントを持つ他パックへの展開時は同じ確認をする |
 
 ## 6. 残存リスク
@@ -55,7 +55,7 @@
 | AlmaLinux/Rocky 9実機ホストでの構築が未実施 | RHEL系での動作保証がMoleculeのコンテナ検証にとどまる | フェーズ2としてVM用意後に着手 |
 | `foundation.yml`合成後のCI自動検証が無い | role単体は検証されるが、組み合わせた際の実コンテナ収束はこの日付付き証跡（人手実施）に依存 | `ansible-integration.yml`への追加を検討 |
 | AFNW-06（rate limit、任意）が未実施 | rate limit機能自体はUFW/firewalldの設定として確認済みだが、実際の発火は未確認 | 対象ホストへの負荷を許容できる場面で実施 |
-| 再起動後の設定保持は未確認 | 恒久稼働時の挙動が未実証 | [10-host-bringup-and-acceptance.md](../build-package-ansible/10-host-bringup-and-acceptance.md)の手順で別途確認 |
+| 再起動後の設定保持は未確認 | 恒久稼働時の挙動が未実証 | [10-host-bringup-and-acceptance.md](../../archive/build-package-ansible/10-host-bringup-and-acceptance.md)の手順で別途確認 |
 
 ## 7. 完了判定
 
