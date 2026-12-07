@@ -28,6 +28,13 @@ updates:
         patterns:
           - "boto3"
           - "botocore"
+    # CI の controller（ansible/controller-requirements.txt）は Python 3.12 に
+    # 固定している。ansible-core 2.22 は Python 3.12 にインストールできず、
+    # 2.22.0 への bump（PR #304）は "Fixed controller runtime" で必ず失敗した。
+    # Python を上げるまでは 2.21 系のパッチ更新だけを受け取る。
+    ignore:
+      - dependency-name: "ansible-core"
+        versions: [">=2.22"]
 
   # Dockerfile は root と labs/three-tier/ap に分散している。terraform の
   # provider 制約と同じ理由で、`directory: /` だけを監視していると labs 側の
